@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NX7 车主 90 天成长计划产品说明">
+  <title>产品说明 · NX7 90 天成长计划</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="document-page" data-page="document">
+  <header class="document-topbar">
+    <a class="document-brand" href="./index.html"><span>N</span><div><b>NX7 90 DAYS</b><small>PRODUCT SPEC</small></div></a>
+    <nav><a href="./h5.html">车主端 H5</a><a href="./admin.html">运营后台</a><a href="./confirmations.html">待确认事项</a><a href="./features.html">功能清单</a></nav>
+  </header>
+  <div class="document-layout">
+    <aside class="document-toc">
+      <p>产品说明</p>
+      <a href="#overview" class="active">项目概述</a>
+      <a href="#strategy">方案口径</a>
+      <a href="#journey">90 天用户旅程</a>
+      <a href="#rules">业务规则</a>
+      <a href="#system">系统与数据</a>
+      <a href="#acceptance">交付验收</a>
+      <div class="toc-source"><span>信息来源</span><a href="https://docs.qq.com/sheet/DUVpTSFpiWVVvWFFM?tab=f8jsc6" target="_blank" rel="noopener">腾讯文档任务清单</a><small>最后同步：2026-11-30</small></div>
+    </aside>
+
+    <main class="document-content">
+      <section class="doc-hero" id="overview">
+        <p class="eyebrow">PRODUCT REQUIREMENTS DOCUMENT</p>
+        <h1>NX7 车主 90 天成长计划</h1>
+        <p>在车主提车后 90 天内，以阶段化任务引导车主完成绑车、功能学习、用车挑战、社区共创与转化行为，通过积分、成长值与勋章构成持续陪伴。</p>
+        <div class="doc-meta"><span>版本 V1.0</span><span>状态 原型验收</span><span>策略 方案 B</span></div>
+      </section>
+
+      <section class="doc-section">
+        <h2>目标与范围</h2>
+        <div class="doc-goals">
+          <article><strong>建立连接</strong><p>提车首日完成 NX7 认证绑车和基础资料完善。</p></article>
+          <article><strong>降低门槛</strong><p>将复杂车机与驾驶能力拆成小任务，让车主逐步上手。</p></article>
+          <article><strong>促进活跃</strong><p>通过挑战、发帖、精选与达人认证激活社区。</p></article>
+          <article><strong>带动转化</strong><p>链接首保、转介绍、车品和保养套餐等业务场景。</p></article>
+        </div>
+      </section>
+
+      <section class="doc-section" id="strategy">
+        <div class="section-title-row"><div><p class="eyebrow">SOLUTION STRATEGY</p><h2>方案口径</h2></div><span class="recommended-tag">推荐 B</span></div>
+        <div class="strategy-grid">
+          <article><span>A</span><h3>原方案</h3><p>按理想任务设计全量上线，体验最完整，但受车机数据回传和多方接口制约。</p><small>适合长周期正式版</small></article>
+          <article class="selected"><span>B</span><h3>变通方案</h3><p>保留 90 天任务框架，优先复用现有能力；无数据的任务改为上传凭证或人工判定。</p><small>本次 H5 与后台原型口径</small></article>
+          <article><span>C</span><h3>最快方案</h3><p>在 30 个工作日内只保留已有数据源、可快速判定的任务。</p><small>不含联友接口对接周期</small></article>
+        </div>
+      </section>
+
+      <section class="doc-section" id="journey">
+        <p class="eyebrow">OWNER JOURNEY</p><h2>90 天用户旅程</h2>
+        <div class="journey-list">
+          <article><span>D0</span><div><h3>启 · 认证建联</h3><p>认证绑车、完善资料、视频首课和电话回访。</p></div><strong>积分 + 成长值</strong></article>
+          <article><span>D1–D7</span><div><h3>承 · 新手启程</h3><p>座舱设置、补能、智驾、语音、个性化和新手小测。</p></div><strong>任务引导</strong></article>
+          <article><span>W1–W4</span><div><h3>转 · 周主题挑战</h3><p>能耗挑战、功能探索、UGC 共创与安全驾驶。</p></div><strong>挑战 + 社区</strong></article>
+          <article><span>D30–D90</span><div><h3>合 · 共创与毕业</h3><p>30 天用车报告、首保、达人认证、转介绍与 90 天毕业礼。</p></div><strong>转化 + 勋章</strong></article>
+        </div>
+      </section>
+
+      <section class="doc-section" id="rules">
+        <p class="eyebrow">BUSINESS RULES</p><h2>业务规则</h2>
+        <div class="rule-table">
+          <div><strong>任务开启</strong><p>以车主提车日为 D0，按相对日期解锁任务；未开启任务可预览但不可提交。</p></div>
+          <div><strong>系统判定</strong><p>绑车、视频完播、问卷通过、充电数据等由已有系统自动判定。</p></div>
+          <div><strong>人工判定</strong><p>座舱设置、能耗截图、安全驾驶与部分 UGC 任务由用户上传凭证，后台审核。</p></div>
+          <div><strong>奖励发放</strong><p>审核或系统判定通过后发放；购物与套餐类需在可退期或退款规则明确后定稿。</p></div>
+          <div><strong>展示限制</strong><p>能耗或安全得分排名不直接向用户展示具体名次，避免数据误差引发客诉。</p></div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="system">
+        <p class="eyebrow">SYSTEM &amp; DATA</p><h2>系统与数据</h2>
+        <div class="system-flow">
+          <div><span>01</span><strong>H5 / APP / 小程序</strong><p>展示任务、上传凭证、跳转已有能力。</p></div>
+          <div><span>02</span><strong>活动中台</strong><p>管理任务、规则、用户状态和人工审核。</p></div>
+          <div><span>03</span><strong>数据与业务系统</strong><p>对接车联、CRM、社区、问卷、商城与积分系统。</p></div>
+        </div>
+        <div class="callout"><strong>原型边界</strong><p>本次 GitHub Pages 交付为高保真前端原型：任务完成、确认状态和备注使用浏览器 localStorage 持久化，不包含真实账号、服务端数据库和第三方业务接口。</p></div>
+      </section>
+
+      <section class="doc-section" id="acceptance">
+        <p class="eyebrow">DELIVERY ACCEPTANCE</p><h2>交付验收</h2>
+        <ul class="acceptance-list">
+          <li><span>✓</span>H5 可在移动端自适应，可切换阶段、查看任务详情并演示完成状态。</li>
+          <li><span>✓</span>后台可切换数据概览、任务配置、人工审核与待确认事项。</li>
+          <li><span>✓</span>H5 与后台均提供产品说明文档和待确认事项入口。</li>
+          <li><span>✓</span>待确认事项支持三种状态和备注编辑，并在同源页面之间同步。</li>
+          <li><span>✓</span>功能清单在线可查，包含功能说明、验收标准与完成状态。</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>
