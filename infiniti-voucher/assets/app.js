@@ -49,12 +49,6 @@
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
   }
 
-  function resetData() {
-    const data = initialData();
-    saveData(data);
-    return data;
-  }
-
   function escapeHtml(value) {
     return String(value == null ? "" : value).replace(/[&<>'"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#039;", '"': "&quot;" })[char]);
   }
@@ -141,28 +135,27 @@
     return `
       <section class="product-drawer__intro">
         <span>经销商发券端</span>
-        <strong>取送车券查询与发放说明</strong>
-        <p>供经销商用户登录后查询 VIN 发券记录、发放取送车券及维护本人登录密码。</p>
+        <strong>取送车券发放说明</strong>
+        <p>经销商使用活动管理员提供的账号和密码登录，按 VIN 发放取送车券。</p>
       </section>
       <nav class="product-drawer__quick" aria-label="文档章节"><a href="#dealerLogic">页面逻辑</a><a href="#dealerFields">字段来源</a><a href="#dealerRules">业务规则</a></nav>
       <section id="dealerLogic" class="product-drawer__section">
         <h3>页面逻辑</h3>
         <ol class="product-drawer__flow">
           <li><b>账号登录</b><p>按经销商编码匹配账号，依次校验密码与启用状态；禁用账号不可登录。</p></li>
-          <li><b>查券</b><p>校验 17 位 VIN 后，仅查询当前经销商向该 VIN 发放的卡券记录。</p></li>
           <li><b>发券</b><p>先校验 VIN、单车发放上限和剩余配额，通过后一次生成 2 张券并扣减 2 张配额。</p></li>
-          <li><b>密码修改</b><p>校验当前密码和新密码格式，保存后与后台经销商密码保持一致。</p></li>
+          <li><b>查看发放记录</b><p>发放成功后点击「查看记录」，可查看该 VIN 对应卡券的状态、发券时间和有效期。</p></li>
         </ol>
       </section>
       <section id="dealerFields" class="product-drawer__section">
         <h3>页面字段与来源</h3>
         <div class="product-drawer__table-wrap"><table class="product-drawer__table"><thead><tr><th>页面字段</th><th>来源出处</th><th>处理逻辑</th></tr></thead><tbody>
           <tr><td>经销商账号</td><td>后台经销商编码</td><td>新增或导入经销商时生成账号</td></tr>
-          <tr><td>登录密码</td><td>后台初始密码／编辑密码</td><td>前端修改后同步回后台</td></tr>
+          <tr><td>登录密码</td><td>活动管理员通过经销商管理后台提供</td><td>登录时校验后台配置的当前密码</td></tr>
           <tr><td>账号状态</td><td>后台启用／禁用设置</td><td>禁用时拦截登录及已有会话</td></tr>
           <tr><td>当前用户、经销商编码</td><td>当前登录经销商档案</td><td>登录成功后读取并展示</td></tr>
           <tr><td>VIN 码</td><td>经销商手工输入</td><td>转大写并校验 17 位规则</td></tr>
-          <tr><td>卡券列表、券编号</td><td>当前经销商的发券记录</td><td>按经销商编码和 VIN 联合筛选</td></tr>
+          <tr><td>卡券列表</td><td>当前经销商的发券记录</td><td>由发券成功页按本次 VIN 读取</td></tr>
           <tr><td>卡券状态</td><td>卡券／核销系统</td><td>展示未核销或已核销</td></tr>
           <tr><td>发券时间</td><td>发券成功时的系统时间</td><td>生成卡券记录时写入</td></tr>
           <tr><td>有效期</td><td>活动卡券有效期规则</td><td>原型按发券日顺延 6 个月</td></tr>
@@ -177,7 +170,7 @@
           <li>同一 VIN 每期最多发放 2 张，不允许重复发放。</li>
           <li>剩余配额不足 2 张时，“发券”按钮不可用。</li>
           <li>VIN 为 17 位字母与数字组合，不包含 I、O、Q。</li>
-          <li>发券时间不限制；卡券有效期以查询结果为准。</li>
+          <li>发券操作不设时间限制，卡券有效期可在发放记录中查看。</li>
         </ul>
       </section>
       <aside class="product-drawer__notice"><b>原型数据说明</b><p>当前账号、配额和发券记录取自同域浏览器本地存储；正式系统需对接经销商主数据、卡券服务与核销系统。</p></aside>`;
@@ -206,7 +199,7 @@
           <tr><td>经销商名称</td><td>经销商主数据／新增／CSV 导入</td><td>作为名单展示及名称筛选条件</td></tr>
           <tr><td>大区、小区</td><td>经销商组织归属</td><td>新增或导入时录入</td></tr>
           <tr><td>经销商编码</td><td>经销商主数据</td><td>唯一值，同时作为前端登录账号</td></tr>
-          <tr><td>登录密码</td><td>新增随机密码／导入值</td><td>后台编辑或前端修改后同步更新</td></tr>
+          <tr><td>登录密码</td><td>后台新增、导入或编辑</td><td>活动管理员统一维护和提供，用于发券端登录</td></tr>
           <tr><td>账号状态</td><td>后台启用／禁用操作</td><td>直接控制前端登录权限</td></tr>
           <tr><td>可发券数量</td><td>本期活动配额配置</td><td>须为非负偶数且不小于已发数</td></tr>
           <tr><td>已发券数量</td><td>该经销商发券记录</td><td>按经销商编码统计记录数量</td></tr>
@@ -317,9 +310,9 @@
     }
 
     document.getElementById("fillDemo").addEventListener("click", () => {
-      document.getElementById("loginCode").value = "SH-IF-001";
-      const demo = loadData().dealers.find((d) => d.code === "SH-IF-001");
-      document.getElementById("loginPassword").value = demo ? demo.password : "A7K9M2Q4";
+      const demo = sampleDealers[0];
+      document.getElementById("loginCode").value = demo.code;
+      document.getElementById("loginPassword").value = demo.password;
     });
 
     document.getElementById("loginForm").addEventListener("submit", (event) => {
@@ -348,54 +341,16 @@
       document.getElementById("loginPassword").value = "";
     });
 
-    document.getElementById("changePasswordBtn").addEventListener("click", () => {
-      openModal(`${modalHeader("账号安全", "修改登录密码")}
-        <form id="passwordForm" class="modal__body">
-          <p class="modal-copy">修改后的密码将同步至经销商管理后台。</p>
-          <label class="field"><span>当前密码</span><input id="oldPassword" type="password" required placeholder="请输入当前密码" /></label>
-          <label class="field"><span>新密码</span><input id="newPassword" type="password" minlength="8" maxlength="20" required placeholder="8–20 位字母与数字" /></label>
-          <label class="field"><span>确认新密码</span><input id="confirmPassword" type="password" minlength="8" maxlength="20" required placeholder="请再次输入新密码" /></label>
-          <p id="passwordError" class="form-error"></p>
-          <div class="modal__actions"><button type="button" class="button button--ghost" data-close-modal>取消</button><button class="button button--dark" type="submit">确认修改</button></div>
-        </form>`);
-      document.getElementById("passwordForm").addEventListener("submit", (event) => {
-        event.preventDefault();
-        const oldValue = document.getElementById("oldPassword").value;
-        const nextValue = document.getElementById("newPassword").value;
-        const confirmValue = document.getElementById("confirmPassword").value;
-        const error = document.getElementById("passwordError");
-        if (oldValue !== currentDealer.password) return void (error.textContent = "当前密码不正确");
-        if (!/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,20}$/.test(nextValue)) return void (error.textContent = "新密码需为 8–20 位字母与数字组合");
-        if (nextValue !== confirmValue) return void (error.textContent = "两次输入的新密码不一致");
-        data = loadData();
-        const dealer = data.dealers.find((d) => d.code === currentDealer.code);
-        dealer.password = nextValue;
-        saveData(data);
-        currentDealer = dealer;
-        closeModal();
-        showToast("密码已修改，并同步至管理后台", "success");
-      });
-    });
-
     function showVoucherResult(vin) {
       data = loadData();
       const records = data.vouchers.filter((item) => item.dealerCode === currentDealer.code && item.vin === vin);
       const body = records.length ? `<div class="voucher-list">${records.map((record, index) => `
         <article class="voucher-record">
           <div class="voucher-record__head"><span>取送车券 ${index + 1}</span><span class="status status--${record.status}">${record.status === "unused" ? "未核销" : "已核销"}</span></div>
-          <strong>${escapeHtml(record.id)}</strong>
           <dl><div><dt>发券时间</dt><dd>${escapeHtml(record.issuedAt)}</dd></div><div><dt>有效期至</dt><dd>${escapeHtml(record.validUntil)}</dd></div>${record.redeemedAt ? `<div><dt>核销时间</dt><dd>${escapeHtml(record.redeemedAt)}</dd></div>` : ""}</dl>
         </article>`).join("")}</div>` : `<div class="empty-state"><div class="empty-state__icon"><svg viewBox="0 0 48 48"><path d="M10 14h28v23H10zM15 9h18v5M17 22h14M17 28h10"></path></svg></div><strong>暂无发券记录</strong><p>该 VIN 码尚未发放过取送车券</p></div>`;
       openModal(`${modalHeader("发放记录", "VIN 查询结果")}<div class="modal__body"><div class="vin-summary"><span>VIN 码</span><strong>${escapeHtml(vin)}</strong><small>${records.length ? `共找到 ${records.length} 张券` : "未查询到券"}</small></div>${body}<div class="modal__actions"><button class="button button--dark" type="button" data-close-modal>完成</button></div></div>`, "wide");
     }
-
-    document.getElementById("searchForm").addEventListener("submit", (event) => {
-      event.preventDefault();
-      const vin = normalizeVin(document.getElementById("searchVin").value);
-      if (!isValidVin(vin)) return showToast("请输入正确的 17 位 VIN 码", "error");
-      document.getElementById("searchVin").value = vin;
-      showVoucherResult(vin);
-    });
 
     function openIssueModal() {
       openModal(`${modalHeader("发放权益", "发放取送车券")}
@@ -449,11 +404,26 @@
 
     document.getElementById("issueBtn").addEventListener("click", openIssueModal);
     document.getElementById("resetDemo").addEventListener("click", () => {
-      data = resetData();
-      currentDealer = data.dealers.find((d) => d.code === currentDealer.code) || data.dealers[0];
+      refreshCurrentDealer();
+      if (!currentDealer || !currentDealer.enabled) {
+        updateDashboard();
+        return;
+      }
+
+      const sampleIds = new Set(sampleVouchers.map((voucher) => voucher.id));
+      const previousCount = data.vouchers.length;
+      data.vouchers = data.vouchers.filter((voucher) => (
+        voucher.dealerCode !== currentDealer.code || sampleIds.has(voucher.id)
+      ));
+      const removedCount = previousCount - data.vouchers.length;
+      if (removedCount > 0) {
+        currentDealer.issued = Math.max(0, currentDealer.issued - removedCount);
+        saveData(data);
+      }
+
       document.getElementById("demoScenario").value = "auto";
       updateDashboard();
-      showToast("演示数据已重置", "success");
+      showToast("当前经销商的发券演示已重置", "success");
     });
     window.addEventListener("storage", updateDashboard);
   }

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0b0b0d" />
     <title>经销商发券中心 | INFINITI</title>
-    <link rel="stylesheet" href="../assets/styles.css?v=20261123-3" />
+    <link rel="stylesheet" href="../assets/styles.css?v=20261130" />
   </head>
   <body data-page="dealer">
     <section id="loginView" class="login-page">
@@ -18,7 +18,7 @@
           <div class="brand-mark brand-mark--white"><span class="brand-emblem"><i></i></span><strong>INFINITI</strong></div>
           <p class="eyebrow">经销商服务平台</p>
           <h1>让每一次取送，<br />都更从容。</h1>
-          <p>统一管理取送车券发放与查询，为车主提供精致、高效的服务体验。</p>
+          <p>按车辆 VIN 发放取送车权益券，发放成功后可查看本次记录。</p>
         </div>
         <span class="login-visual__line"></span>
       </div>
@@ -27,7 +27,7 @@
           <div class="mobile-brand brand-mark"><span class="brand-emblem"><i></i></span><strong>INFINITI</strong></div>
           <p class="eyebrow">欢迎使用</p>
           <h2>经销商登录</h2>
-          <p class="subtle">请使用经销商编码与密码登录</p>
+          <p class="subtle">请使用活动管理员提供的经销商编码与密码登录</p>
           <label class="field">
             <span>经销商账号</span>
             <input id="loginCode" autocomplete="username" value="SH-IF-001" placeholder="请输入经销商编码" required />
@@ -61,7 +61,6 @@
             <span class="user-chip__avatar" id="dealerInitial">永</span>
             <div><small>当前用户</small><strong id="dealerName">—</strong></div>
           </div>
-          <button class="topbar-action" id="changePasswordBtn">修改密码</button>
           <button class="topbar-action topbar-action--muted" id="logoutBtn">退出登录</button>
         </div>
       </header>
@@ -71,28 +70,13 @@
           <div>
             <p class="eyebrow">取送车券中心</p>
             <h1>上午好，<span id="welcomeDealer">—</span></h1>
-            <p>查询或发放车主取送车权益券。</p>
+            <p>为车主发放取送车权益券。</p>
           </div>
           <div class="quota-summary">
             <span>本期剩余</span>
             <strong><b id="remainingTimes">0</b> 次</strong>
             <small><span id="remainingCards">0</span> 张券，每次发放 2 张</small>
           </div>
-        </section>
-
-        <section class="function-card search-card">
-          <div class="section-heading">
-            <span class="section-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>
-            </span>
-            <div><p class="eyebrow">查询记录</p><h2>查券</h2></div>
-          </div>
-          <p class="section-copy">输入车辆 VIN 码，查看该车辆的取送车券发放记录与当前状态。</p>
-          <form id="searchForm" class="inline-form">
-            <label class="field field--inline"><span>VIN 码</span><input id="searchVin" maxlength="17" autocomplete="off" placeholder="例如：LGBM4AE49MD012345" /></label>
-            <button class="button button--dark" type="submit">查询</button>
-          </form>
-          <p class="input-hint">VIN 码为 17 位字母与数字组合，不含 I、O、Q</p>
         </section>
 
         <section class="function-card issue-card">
@@ -133,6 +117,6 @@
 
     <div id="modalRoot"></div>
     <div id="toast" class="toast" role="status"></div>
-    <script src="../assets/app.js?v=20261123-3"></script>
+    <script src="../assets/app.js?v=20261130"></script>
   </body>
 </html>

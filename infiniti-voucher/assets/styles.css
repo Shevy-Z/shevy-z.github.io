@@ -124,12 +124,7 @@ svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-wi
 .section-icon { width: 3.15rem; height: 3.15rem; display: grid; place-items: center; background: #18191d; color: white; }
 .section-icon--warm { background: #a88c68; }
 .section-icon svg { width: 1.4rem; height: 1.4rem; }
-.section-copy { margin: 1.4rem 0 1.2rem 4.2rem; color: var(--muted); font-size: .9rem; }
-.inline-form { display: grid; grid-template-columns: 1fr auto; gap: .8rem; margin-left: 4.2rem; }
-.field--inline { margin: 0; }
-.inline-form .button { align-self: flex-end; min-width: 120px; height: 3.25rem; }
 .input-hint { color: #96979c; font-size: .73rem; }
-.search-card > .input-hint { margin: .55rem 0 0 4.2rem; }
 .issue-card__top { display: flex; align-items: center; justify-content: space-between; }
 .availability { padding: .35rem .65rem; background: #edf7f2; color: var(--green); font-size: .72rem; font-weight: 600; }
 .availability.is-disabled { background: #eeeef0; color: #88898f; }
@@ -223,7 +218,6 @@ body.product-doc-open > #loginView, body.product-doc-open > #dealerApp, body.pro
 .voucher-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: .8rem; }
 .voucher-record { padding: 1.1rem; border: 1px solid var(--line); }
 .voucher-record__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: .8rem; font-size: .76rem; font-weight: 600; }
-.voucher-record > strong { font-family: monospace; font-size: .85rem; }
 .voucher-record dl { margin: 1rem 0 0; padding-top: .7rem; border-top: 1px solid var(--line); }
 .voucher-record dl div { display: flex; justify-content: space-between; margin-top: .4rem; font-size: .68rem; }
 .voucher-record dt { color: var(--muted); }
@@ -369,8 +363,6 @@ td code { padding: .25rem .4rem; background: #f0f0f1; color: #38393e; font-size:
   .welcome-row { align-items: flex-start; flex-direction: column; }
   .quota-summary { width: 100%; padding: 1rem 0 0; border-left: 0; border-top: 1px solid #d6d6d9; }
   .function-card { padding: 1.25rem; }
-  .section-copy, .inline-form, .search-card > .input-hint { margin-left: 0; }
-  .inline-form { grid-template-columns: 1fr; }
   .voucher-product { grid-template-columns: 1fr; }
   .demo-bar { align-items: flex-start; flex-direction: column; gap: .8rem; }
   .demo-bar label { width: 100%; justify-content: space-between; }
