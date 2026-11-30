@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#101722">
+  <meta name="description" content="NX7 车主 90 天成长计划 H5">
+  <title>NX7 · 90 天成长计划</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="h5-page" data-page="h5">
+  <div class="h5-shell">
+    <header class="h5-header">
+      <a class="h5-logo" href="./index.html" aria-label="返回项目首页"><span>N</span><b>NX7</b></a>
+      <nav class="h5-utils" aria-label="资料入口">
+        <a href="./product-doc.html">产品说明</a>
+        <a href="./confirmations.html">待确认 <i id="h5PendingCount">0</i></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="h5-hero">
+        <div class="h5-ambient h5-ambient-one"></div>
+        <div class="h5-ambient h5-ambient-two"></div>
+        <p class="h5-welcome">早上好，NX7 车主</p>
+        <h1>开启你的<br><strong>90 天车主成长计划</strong></h1>
+        <p class="h5-hero-copy">从认证绑车到车友共创，每一次探索都会让你更懂 NX7。</p>
+        <div class="vehicle-stage" aria-hidden="true">
+          <div class="vehicle-glow"></div>
+          <div class="vehicle-body"><i></i><i></i><b></b><b></b></div>
+          <div class="road-lines"></div>
+        </div>
+        <div class="growth-overview">
+          <div class="day-ring"><strong>18</strong><span>DAY</span></div>
+          <div class="growth-copy"><span>当前阶段</span><strong>功能探索周</strong><small id="h5ProgressText">已完成 0 / 0 个任务</small></div>
+          <div class="points"><span>已获得</span><strong id="h5Points">0</strong><small>积分 / 成长值</small></div>
+        </div>
+      </section>
+
+      <section class="h5-content">
+        <div class="section-intro">
+          <div><p class="eyebrow">成长地图</p><h2>今日建议与全部任务</h2></div>
+          <button class="quiet-button" id="resetProgress" type="button">重置演示</button>
+        </div>
+
+        <article class="daily-feature" data-task-open="week2-course">
+          <div class="daily-date"><span>DAY</span><strong>18</strong></div>
+          <div class="daily-copy"><span>今日建议</span><h3>会员体系小课</h3><p>5 分钟完播，快速了解专属权益</p></div>
+          <div class="daily-reward"><span>预计 5min</span><button type="button">去完成</button></div>
+        </article>
+
+        <div class="stage-tabs" id="stageTabs" role="tablist" aria-label="任务阶段">
+          <button class="active" data-stage="all" type="button">全部</button>
+          <button data-stage="start" type="button">D0–D7</button>
+          <button data-stage="week" type="button">WEEK 1–4</button>
+          <button data-stage="co-create" type="button">共创</button>
+          <button data-stage="graduate" type="button">毕业礼</button>
+        </div>
+
+        <div class="task-list" id="h5TaskList" aria-live="polite"></div>
+
+        <section class="h5-reference">
+          <a href="./product-doc.html"><span>≡</span><div><strong>产品说明文档</strong><small>了解方案口径与任务规则</small></div></a>
+          <a href="./confirmations.html"><span>○</span><div><strong>待确认事项</strong><small>查看确认状态并填写备注</small></div></a>
+        </section>
+      </section>
+    </main>
+
+    <nav class="h5-bottom-nav" aria-label="H5 底部导航">
+      <button class="active" type="button"><span>◉</span>成长</button>
+      <button type="button" id="benefitDemo"><span>◇</span>权益</button>
+      <button type="button" id="profileDemo"><span>◎</span>我的</button>
+    </nav>
+  </div>
+
+  <div class="dialog-layer" id="taskDialog" aria-hidden="true">
+    <div class="dialog-card task-dialog-card" role="dialog" aria-modal="true" aria-labelledby="taskDialogTitle">
+      <button class="dialog-close" id="taskDialogClose" type="button" aria-label="关闭">×</button>
+      <div id="taskDialogBody"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
