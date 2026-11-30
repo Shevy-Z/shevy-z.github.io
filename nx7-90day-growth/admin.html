@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NX7 车主 90 天成长计划运营后台">
+  <title>NX7 90 天成长计划 · 运营后台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="admin-page" data-page="admin">
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <a class="admin-brand" href="./index.html"><span>N</span><div><b>NISSAN</b><small>Growth Console</small></div></a>
+      <div class="campaign-label"><span>当前项目</span><strong>NX7 车主 90 天成长计划</strong></div>
+      <nav class="admin-nav" aria-label="后台功能">
+        <button class="active" data-admin-view="dashboard" type="button"><span>▦</span>数据概览</button>
+        <button data-admin-view="tasks" type="button"><span>≡</span>任务配置</button>
+        <button data-admin-view="reviews" type="button"><span>✓</span>人工审核 <i>3</i></button>
+        <button data-admin-view="confirmations" type="button"><span>○</span>待确认事项 <i id="adminPendingCount">0</i></button>
+      </nav>
+      <div class="admin-materials">
+        <p>项目资料</p>
+        <a href="./h5.html"><span>□</span>车主端 H5</a>
+        <a href="./product-doc.html"><span>≡</span>产品说明文档</a>
+        <a href="./features.html"><span>✓</span>功能清单</a>
+      </div>
+      <div class="admin-user"><span>SC</span><div><strong>Shevy Chou</strong><small>项目管理员</small></div></div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div><p id="adminBreadcrumb">运营后台 / 数据概览</p><h1 id="adminTitle">数据概览</h1></div>
+        <div class="admin-actions">
+          <a class="outline-link" href="./product-doc.html">产品说明</a>
+          <a class="outline-link" href="./confirmations.html">待确认事项</a>
+          <button class="primary-action" id="publishConfig" type="button">保存并发布</button>
+        </div>
+      </header>
+
+      <section class="admin-view active" id="dashboardView">
+        <div class="status-banner"><div><span class="live-dot"></span><strong>活动运行中</strong><small>2026.11.30 — 2027.02.27 · 方案 B</small></div><p>最近更新：今天 15:00</p></div>
+        <div class="metric-grid">
+          <article><span>参与车主</span><strong>12,680</strong><small><i>+18.4%</i> 较上周</small></article>
+          <article><span>任务完成次数</span><strong>48,326</strong><small><i>+12.7%</i> 较上周</small></article>
+          <article><span>平均完成率</span><strong>63.8%</strong><small><i>+5.2%</i> 较上周</small></article>
+          <article><span>待人工审核</span><strong>136</strong><small><em>需尽快处理</em></small></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="admin-panel trend-panel">
+            <div class="panel-head"><div><h2>任务参与趋势</h2><p>近 14 日参与人数与完成人数</p></div><span>日</span></div>
+            <div class="line-chart" aria-label="近 14 日任务参与趋势示意图">
+              <div class="chart-gridlines"><i></i><i></i><i></i><i></i></div>
+              <svg viewBox="0 0 720 220" preserveAspectRatio="none" aria-hidden="true">
+                <defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e64b3c" stop-opacity=".25"/><stop offset="1" stop-color="#e64b3c" stop-opacity="0"/></linearGradient></defs>
+                <path class="area" d="M0,178 C55,168 76,130 130,139 S220,90 268,108 S356,56 408,78 S497,38 548,58 S650,16 720,28 L720,220 L0,220 Z"/>
+                <path class="line primary" d="M0,178 C55,168 76,130 130,139 S220,90 268,108 S356,56 408,78 S497,38 548,58 S650,16 720,28"/>
+                <path class="line secondary" d="M0,198 C60,190 88,167 140,173 S224,130 282,149 S370,103 424,119 S506,80 566,96 S653,64 720,72"/>
+              </svg>
+              <div class="chart-legend"><span><i class="legend-red"></i>参与人数</span><span><i class="legend-blue"></i>完成人数</span></div>
+            </div>
+          </article>
+          <article class="admin-panel stage-panel">
+            <div class="panel-head"><div><h2>阶段完成率</h2><p>按成长阶段统计</p></div></div>
+            <div class="stage-bars">
+              <div><span>D0–D7 新手启程</span><strong>82%</strong><i><b style="width:82%"></b></i></div>
+              <div><span>WEEK 1 能耗挑战</span><strong>68%</strong><i><b style="width:68%"></b></i></div>
+              <div><span>WEEK 2 功能探索</span><strong>64%</strong><i><b style="width:64%"></b></i></div>
+              <div><span>WEEK 3 内容共创</span><strong>46%</strong><i><b style="width:46%"></b></i></div>
+              <div><span>WEEK 4 安全驾驶</span><strong>51%</strong><i><b style="width:51%"></b></i></div>
+              <div><span>D90 毕业礼</span><strong>23%</strong><i><b style="width:23%"></b></i></div>
+            </div>
+          </article>
+        </div>
+        <article class="admin-panel recent-panel">
+          <div class="panel-head"><div><h2>高参与任务</h2><p>当前周期完成人数排名</p></div><button type="button" data-jump-view="tasks">查看全部</button></div>
+          <div class="compact-table" id="topTaskTable"></div>
+        </article>
+      </section>
+
+      <section class="admin-view" id="tasksView">
+        <div class="list-toolbar">
+          <div class="search-box"><span>⌕</span><input id="taskSearch" type="search" placeholder="搜索任务名称或类型"></div>
+          <select id="taskStageFilter" aria-label="筛选任务阶段"><option value="all">全部阶段</option><option value="start">D0–D7</option><option value="week">WEEK 1–4</option><option value="co-create">共创</option><option value="graduate">毕业礼</option></select>
+          <button class="primary-action" id="newTaskDemo" type="button">新建任务</button>
+        </div>
+        <article class="admin-panel table-panel">
+          <div class="data-table-wrap"><table class="data-table"><thead><tr><th>任务</th><th>阶段</th><th>奖励</th><th>判定方式</th><th>实现状态</th><th>操作</th></tr></thead><tbody id="adminTaskBody"></tbody></table></div>
+        </article>
+      </section>
+
+      <section class="admin-view" id="reviewsView">
+        <div class="review-summary"><div><strong>136</strong><span>待审核</span></div><div><strong>2h 18m</strong><span>平均处理时长</span></div><div><strong>94.6%</strong><span>审核通过率</span></div></div>
+        <article class="admin-panel table-panel">
+          <div class="panel-head"><div><h2>待审核任务</h2><p>用户提交的截图、照片与 UGC 内容</p></div></div>
+          <div class="review-list" id="reviewList"></div>
+        </article>
+      </section>
+
+      <section class="admin-view" id="confirmationsView">
+        <div class="confirmation-headline"><div><p class="eyebrow">DECISION TRACKER</p><h2>待确认事项</h2><p>确认状态与备注会保存在当前浏览器，与独立待确认页面同步。</p></div><a class="outline-link" href="./confirmations.html">打开完整视图</a></div>
+        <div class="confirmation-admin-list" id="adminConfirmationList"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
