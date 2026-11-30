@@ -167,7 +167,7 @@ a { color: inherit; }
 .task-dialog-action.completed { background: var(--green); }
 
 /* Admin */
-.admin-page { min-width: 1080px; background: #f3f4f6; }
+.admin-page { background: #f3f4f6; }
 .admin-shell { min-height: 100vh; display: flex; }
 .admin-sidebar { width: 250px; flex: 0 0 250px; min-height: 100vh; padding: 24px 16px; display: flex; flex-direction: column; color: #fff; background: #111925; }
 .admin-brand { display: flex; align-items: center; gap: 11px; padding: 0 8px 22px; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.08); }
@@ -408,6 +408,88 @@ a { color: inherit; }
 .done-badge { display: inline-flex; align-items: center; gap: 6px; color: var(--green); font-weight: 800; font-size: 12px; }
 .done-badge::before { content: "✓"; }
 
+/* Owner reporting and review workflow */
+.metric-grid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+.metric-grid article { padding: 16px; }
+.metric-grid strong { display: flex; align-items: baseline; gap: 5px; margin-bottom: 0; }
+.metric-grid strong small { font-weight: 500; letter-spacing: 0; }
+.owner-panel { margin-top: 16px; }
+.panel-head > button.outline-link { border: 1px solid #dfe2e7; color: #404857; }
+button:disabled { cursor: default; opacity: .58; }
+.owner-toolbar, .owner-filters, .daily-export { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 10px; }
+.owner-toolbar { justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.owner-toolbar label, .review-form label { display: grid; gap: 6px; color: #505a68; font-size: 14px; font-weight: 650; }
+.owner-toolbar input, .owner-toolbar select, .review-form textarea, .review-form input {
+  min-height: 40px;
+  max-width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #dce0e5;
+  border-radius: 9px;
+  color: var(--ink);
+  background: #fff;
+  font-size: 14px;
+}
+#ownerSearch { width: 250px; }
+.owner-table { min-width: 940px; }
+.owner-table td { white-space: nowrap; }
+.owner-phone { font-variant-numeric: tabular-nums; }
+.owner-progress span, .owner-rewards small { display: block; }
+.owner-progress progress { width: 65px; height: 7px; accent-color: var(--blue); }
+.owner-rewards small { margin-top: 4px; font-size: 12px; color: var(--muted); }
+.owner-empty { text-align: center; color: var(--muted); }
+.task-state { display: inline-block; padding: 4px 8px; border-radius: 7px; white-space: nowrap; background: #edf0f4; color: #526071; font-size: 12px; font-weight: 700; }
+.task-state.completed { color: #126148; background: #e5f5ed; }
+.task-state.pending, .task-state.active { color: #254f9a; background: #eaf1ff; }
+.task-state.rejected { color: #a6251c; background: #fde7e4; }
+.task-card.pending { border-color: #c5d6f8; }
+.task-card.rejected { border-color: #eeb3ad; background: #fff6f5; }
+.task-card.rejected .task-card-copy p { color: #9e372f; }
+.task-reward .task-state { display: inline-block; font-size: 12px; }
+.task-reward > small { display: block; margin-top: 5px; color: #9e372f; font-size: 11px; }
+.rejection-note { margin: 0 0 16px; padding: 12px 14px; border: 1px solid #efbab4; border-radius: 10px; background: #fff2f0; color: #942a22; overflow-wrap: anywhere; }
+.rejection-note p { margin: 5px 0; color: inherit; white-space: pre-wrap; }
+.rejection-note small { font-size: 13px; }
+.review-form { display: grid; gap: 13px; }
+.review-form textarea { resize: vertical; }
+.review-form .form-error { margin: 0; color: #9e2d23; font-size: 14px; }
+.task-dialog-card { max-height: 90vh; overflow: auto; }
+.points strong { font-size: 15px; }
+.points strong b { font-size: 22px; }
+.points small { font-size: 12px; white-space: nowrap; }
+.admin-dialog { width: min(740px, calc(100% - 28px)); max-height: 87vh; padding: 24px; border: 0; border-radius: 14px; color: var(--ink); box-shadow: var(--shadow); }
+.admin-dialog::backdrop { background: rgba(8,13,20,.62); }
+.admin-dialog h2 { padding-right: 40px; margin: 0 0 8px; }
+.owner-detail-meta { color: var(--muted); font-size: 14px; }
+.owner-detail-table { min-width: 480px; }
+.owner-detail-table td { overflow-wrap: anywhere; }
+.proof-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.review-image { display: block; max-width: 100%; max-height: 270px; margin: 12px 0; object-fit: contain; border-radius: 8px; }
+.review-proof { justify-self: start; }
+.demo-owner-tag { display: inline-block; color: #254f9a; font-size: 12px; }
+
+@media (max-width: 1000px) {
+  .admin-sidebar { width: 190px; flex-basis: 190px; }
+  .admin-topbar, .admin-view { padding-left: 16px; padding-right: 16px; }
+  .dashboard-grid { grid-template-columns: 1fr; }
+  .admin-confirmation-card { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 720px) {
+  .admin-shell { display: block; }
+  .admin-sidebar { width: 100%; min-height: 0; padding: 12px 14px; gap: 8px; }
+  .admin-brand { padding: 0 4px 8px; }
+  .admin-sidebar .campaign-label, .admin-sidebar .admin-user, .admin-materials p { display: none; }
+  .admin-nav, .admin-materials { display: flex; flex-wrap: wrap; }
+  .admin-nav button { padding: 0 8px; }
+  .admin-materials { margin-top: 0; }
+  .admin-topbar { min-height: 86px; height: auto; gap: 10px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
+  .admin-actions { flex-wrap: wrap; }
+  .confirmation-headline { align-items: start; flex-direction: column; gap: 10px; }
+  .review-row { grid-template-columns: 36px 1fr; padding: 10px 0; gap: 8px; }
+  .review-row > :nth-child(n+3) { grid-column: 2; }
+  .review-avatar { width: 34px; height: 34px; }
+}
+
 @media (max-width: 900px) {
   .portal-grid { grid-template-columns: 1fr 1fr; }
   .portal-card-featured { grid-row: span 1; min-height: 340px; }
@@ -443,7 +525,7 @@ a { color: inherit; }
   .points small { max-width: none; }
   .daily-feature { grid-template-columns: 58px 1fr; }
   .daily-reward { grid-column: 2; flex-direction: row; align-items: center; }
-  .task-detail-grid { grid-template-columns: 1fr; }
+  .task-detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .document-topbar, .workspace-header { padding: 0 17px; }
   .document-content { padding: 42px 20px 70px; }
   .doc-hero h1 { font-size: 38px; }

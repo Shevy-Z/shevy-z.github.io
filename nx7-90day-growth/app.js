@@ -35,30 +35,24 @@ const CONFIRMATIONS = [
 ];
 
 const FEATURES = [
-  ['项目门户', '在线入口', '展示 H5、后台、产品文档、待确认事项和功能清单入口。', '五个入口可正常打开。'],
-  ['H5', '活动首屏', '展示 NX7 品牌感首屏、当前日期、阶段、积分与进度。', '移动端布局完整，关键信息清晰。'],
+  ['H5', '活动首屏', '展示当前节点、任务进度、积分和成长值。', '任务完成后，进度与两类奖励分别更新。'],
   ['H5', '成长地图', '按 D0–D7、WEEK 1–4、共创、毕业礼切换任务。', '阶段筛选与任务列表正确联动。'],
-  ['H5', '任务详情', '展示任务说明、奖励、判定方式与实现状态。', '点击卡片弹出详情，支持关闭。'],
-  ['H5', '完成状态演示', '支持演示完成 / 取消完成，更新进度与积分。', '刷新后状态仍保留，支持重置。'],
-  ['H5', '产品资料入口', 'H5 顶部和底部均提供产品说明和待确认事项入口。', '入口可见且可正常跳转。'],
-  ['运营后台', '数据概览', '展示参与车主、完成次数、完成率、待审核数与趋势。', '指标、趋势、阶段完成率和高参与任务完整展示。'],
-  ['运营后台', '任务配置列表', '支持搜索、阶段筛选，展示奖励、判定方式与实现状态。', '筛选和搜索结果准确。'],
-  ['运营后台', '人工审核', '展示上传照片、截图和 UGC 凭证，支持通过或驳回演示。', '审核操作有清晰反馈。'],
-  ['运营后台', '页面导航', '左侧导航在数据、任务、审核、待确认视图间切换。', '四个视图可切换，标题同步更新。'],
-  ['待确认事项', '状态管理', '每条事项支持待确认、确认中、已确认三种状态。', '修改后即时保存并更新统计。'],
-  ['待确认事项', '备注编辑', '每条事项支持备注输入，自动保存到浏览器。', '页面刷新后备注仍保留。'],
-  ['待确认事项', '搜索与筛选', '支持按事项、模块、责任人搜索并按状态筛选。', '搜索和状态筛选可组合使用。'],
-  ['待确认事项', '数据导出', '导出包含当前状态与备注的 JSON 文件。', '点击后可下载文件并正确解析。'],
-  ['产品文档', '方案说明', '展示项目概述、A/B/C 方案口径、90 天旅程和业务规则。', '文档结构完整且与需求表口径一致。'],
-  ['产品文档', '原型边界', '明确 GitHub Pages 静态原型、localStorage 和第三方接口范围。', '交付边界有明确文字说明。'],
-  ['功能清单', '在线清单', '按功能域展示说明、验收标准与状态。', '可搜索、可按功能域筛选。'],
-  ['交付发布', '响应式适配', 'H5 适配移动端，资料页适配桌面端与窄屏。', '主要页面在目标宽度无重大遮挡。'],
-  ['交付发布', 'GitHub Pages', '将所有页面与资源发布到用户 GitHub Pages 仓库的独立目录。', '前端 H5、后台与功能清单均有可访问链接。']
+  ['H5', '任务详情', '展示任务说明、奖励、判定方式和当前任务状态。', '可从任务卡片打开详情。'],
+  ['H5', '驳回反馈与重新提交', '显示已驳回状态及原因，车主可重新做任务并提交新凭证。', '再次提交后回到待审核，审核通过后计入进度与奖励。'],
+  ['运营后台', '数据概览', '展示累计参与、今日参与、任务完成次数、平均完成率、待审核数及累计发放积分和成长值。', '指标与车主记录、任务状态一致。'],
+  ['运营后台', '参与车主列表', '展示脱敏手机号和姓名、车架号后 4 位、提车日期、当前节点、任务进度、积分、成长值与状态。', '姓名、手机号或车架号后 4 位可与进行中 / 已完成状态组合筛选。'],
+  ['运营后台', '车主任务明细', '从车主列表查看个人任务及其未完成、待审核、已驳回或已完成状态。', '打开任一车主明细可查看对应任务和审核结果。'],
+  ['运营后台', '车主明细与每日名单导出', '下载当前筛选结果，或按北京时间日期导出当日参与车主名单。', 'CSV 明细与筛选结果一致，每日名单按日期去重且两个文件均脱敏。'],
+  ['运营后台', '人工审核', '可查看提交凭证、通过审核或填写原因后驳回。', '审核结果可在 H5 和车主任务明细查看，刷新后保留。'],
+  ['运营后台', '页面导航', '在数据概览、人工审核和待确认事项间切换。', '三个视图可切换，标题同步更新。'],
+  ['交付发布', '响应式适配', 'H5 适配移动端，后台表格在窄屏内可横向滚动。', '页面操作可达，表格滚动局限于表格区域。']
 ];
 
 const storageKeys = {
   progress: 'nx7-90day-progress-v1',
-  confirmations: 'nx7-90day-confirmations-v1'
+  confirmations: 'nx7-90day-confirmations-v1',
+  ownerActivity: 'nx7-90day-owner-activity-v1',
+  sampleDate: 'nx7-90day-sample-date-v1'
 };
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -70,8 +64,8 @@ function readJSON(key, fallback) {
 }
 
 function writeJSON(key, value) {
-  try { localStorage.setItem(key, JSON.stringify(value)); }
-  catch { /* Prototype still works without persistence. */ }
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+  catch { return false; }
 }
 
 function escapeHTML(value = '') {
@@ -120,66 +114,244 @@ function statusLabel(status) {
   return ({ pending: '待确认', discussing: '确认中', confirmed: '已确认' })[status] || '待确认';
 }
 
+const SAMPLE_OWNERS = [
+  { id: '86021', name: '李晴', phone: '19900008621', vin: 'A621', days: 18, visits: [0, 2, 5, 10], done: 0 },
+  { id: '86022', name: '周宇', phone: '19900008622', vin: 'B622', days: 12, visits: [0, 1, 7], done: 6 },
+  { id: '86023', name: '林默', phone: '19900008623', vin: 'C623', days: 25, visits: [1, 3, 8, 12], done: 10 },
+  { id: '86024', name: '陈可', phone: '19900008624', vin: 'D624', days: 6, visits: [0, 2, 4], done: 4 },
+  { id: '86025', name: '王宁', phone: '19900008625', vin: 'E625', days: 93, visits: [0, 3, 6, 9, 13], done: TASKS.length },
+  { id: '86026', name: '赵雨', phone: '19900008626', vin: 'F626', days: 42, visits: [2, 6, 11], done: 13 }
+];
+const DEMO_OWNER = SAMPLE_OWNERS[0].id;
+const SAMPLE_REVIEWS = [
+  ['86021', 'd1-cockpit', '示例凭证：车机设置照片'],
+  ['86022', 'week1-energy', '示例凭证：行车管家能耗截图'],
+  ['86023', 'week3-ugc', '示例凭证：功能探索攻略']
+];
+const TASK_STATES = {
+  todo: '未完成', pending: '待审核', rejected: '已驳回', completed: '已完成'
+};
+const shanghaiDate = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit'
+});
+function todayInShanghai() {
+  const parts = Object.fromEntries(shanghaiDate.formatToParts(new Date()).map(part => [part.type, part.value]));
+  return `${parts.year}-${parts.month}-${parts.day}`;
+}
+const formatNumber = new Intl.NumberFormat('zh-CN');
+
+function dateOffset(date, days) {
+  const shifted = new Date(`${date}T00:00:00Z`);
+  shifted.setUTCDate(shifted.getUTCDate() + days);
+  return shifted.toISOString().slice(0, 10);
+}
+
+function sampleDate() {
+  const saved = readJSON(storageKeys.sampleDate, null);
+  if (saved) return saved;
+  const today = todayInShanghai();
+  writeJSON(storageKeys.sampleDate, today);
+  return today;
+}
+
+function activity() {
+  const saved = readJSON(storageKeys.ownerActivity, {});
+  const legacy = readJSON(storageKeys.progress, []);
+  return { reviews: {}, automatic: {}, visits: [], legacy, ...saved };
+}
+
+function reviewKey(ownerId, taskId) {
+  return `${ownerId}:${taskId}`;
+}
+
+function reviewRecords(state) {
+  const initial = Object.fromEntries(SAMPLE_REVIEWS.map(([ownerId, taskId, text], index) => [
+    reviewKey(ownerId, taskId),
+    { ownerId, taskId, status: 'pending', text, attempt: 1, submittedDate: dateOffset(sampleDate(), index === 2 ? -1 : 0) }
+  ]));
+  return { ...initial, ...state.reviews };
+}
+
+function taskState(owner, task, state, reviews) {
+  const review = reviews[reviewKey(owner.id, task.id)];
+  if (review) return review.status;
+  if (owner.id === DEMO_OWNER) {
+    return (state.automatic[task.id] || state.legacy.includes(task.id)) ? 'completed' : 'todo';
+  }
+  return TASKS.indexOf(task) < owner.done ? 'completed' : 'todo';
+}
+
+function ownerSnapshot(owner, state, reviews) {
+  const delivered = dateOffset(sampleDate(), -owner.days);
+  const day = Math.max(0, Math.round((Date.parse(todayInShanghai()) - Date.parse(delivered)) / 86400000));
+  const tasks = TASKS.map((task, index) => {
+    const review = reviews[reviewKey(owner.id, task.id)];
+    const status = taskState(owner, task, state, reviews);
+    let completedDate = null;
+    if (status === 'completed') {
+      completedDate = review?.decidedDate || (owner.id === DEMO_OWNER ? state.automatic[task.id] : null);
+      if (!completedDate) completedDate = dateOffset(sampleDate(), -owner.visits[index % owner.visits.length]);
+    }
+    return { task, status, review, completedDate };
+  });
+  const completed = tasks.filter(item => item.status === 'completed');
+  const rewards = completed.reduce((total, { task }) => {
+    if (task.id !== 'co-shop') total.points += Number(task.reward.match(/\+(\d+) 积分/)?.[1] || 0);
+    total.growth += Number(task.reward.match(/\+(\d+) 成长值/)?.[1] || 0);
+    return total;
+  }, { points: 0, growth: 0 });
+  return {
+    ...owner, delivered, tasks, rewards, completed: completed.length,
+    maskedName: owner.name.slice(0, 1) + '*'.repeat(owner.name.length - 1),
+    maskedPhone: owner.phone.slice(0, 3) + '****' + owner.phone.slice(-4),
+    status: completed.length === TASKS.length ? 'completed' : 'active',
+    node: day >= 90 ? 'D90 · 毕业礼' : `D${day}`,
+    visits: new Set([...owner.visits.map(offset => dateOffset(sampleDate(), -offset)), ...(owner.id === DEMO_OWNER ? state.visits : [])])
+  };
+}
+
+function saveActivity(state, message, onSuccess) {
+  if (!writeJSON(storageKeys.ownerActivity, state)) {
+    showToast('保存失败，当前浏览器存储空间不足或不可用。');
+    return;
+  }
+  onSuccess();
+  showToast(message);
+}
+
 function initH5() {
   const list = $('#h5TaskList');
   if (!list) return;
   let stage = 'all';
-  let progress = new Set(readJSON(storageKeys.progress, []));
   const dialog = $('#taskDialog');
-  let activeTask = null;
-
-  const scoreFor = task => {
-    const match = task.reward.match(/\+(\d+)/);
-    return match ? Number(match[1]) : 20;
-  };
-
-  const updateOverview = () => {
-    const points = TASKS.filter(task => progress.has(task.id)).reduce((sum, task) => sum + scoreFor(task), 0);
-    $('#h5ProgressText').textContent = `已完成 ${progress.size} / ${TASKS.length} 个任务`;
-    $('#h5Points').textContent = points.toLocaleString('zh-CN');
+  let openedTaskId = null;
+  const demoSnapshot = () => {
+    const state = activity();
+    return ownerSnapshot(SAMPLE_OWNERS[0], state, reviewRecords(state));
   };
 
   const render = () => {
-    const rows = TASKS.filter(task => stage === 'all' || task.stage === stage);
-    list.innerHTML = rows.map(task => `
-      <article class="task-card ${progress.has(task.id) ? 'completed' : ''}" data-task-open="${task.id}" tabindex="0" role="button" aria-label="查看${escapeHTML(task.title)}">
+    const owner = demoSnapshot();
+    const rows = owner.tasks.filter(({ task }) => stage === 'all' || task.stage === stage);
+    list.innerHTML = rows.map(({ task, status, review }) => `
+      <article class="task-card ${status}" data-task-open="${task.id}" tabindex="0" role="button" aria-label="${escapeHTML(task.title)}，${TASK_STATES[status]}">
         <span class="task-mode ${task.modeKey === 'manual' ? 'manual' : ''}" title="${escapeHTML(task.mode)}"></span>
-        <div class="task-icon">${progress.has(task.id) ? '✓' : escapeHTML(task.icon)}</div>
-        <div class="task-card-copy"><span>${escapeHTML(task.stageLabel)} · ${escapeHTML(task.type)}</span><h3>${escapeHTML(task.title)}</h3><p>${escapeHTML(task.desc)}</p></div>
-        <div class="task-reward"><strong>${escapeHTML(task.reward)}</strong><span>${progress.has(task.id) ? '已完成' : '查看任务'}</span></div>
+        <div class="task-icon">${status === 'completed' ? '✓' : escapeHTML(task.icon)}</div>
+        <div class="task-card-copy"><span>${escapeHTML(task.stageLabel)} · ${escapeHTML(task.type)}</span><h3>${escapeHTML(task.title)}</h3><p>${status === 'rejected' ? '驳回原因：' + escapeHTML(review.reason) : escapeHTML(task.desc)}</p></div>
+        <div class="task-reward"><strong>${escapeHTML(task.reward)}</strong><span class="task-state ${status}">${status === 'todo' ? '查看任务' : TASK_STATES[status]}</span>${status === 'rejected' ? '<small>可重新提交</small>' : ''}</div>
       </article>`).join('');
     $$('[data-task-open]', list).forEach(card => {
       card.addEventListener('click', () => openTask(card.dataset.taskOpen));
-      card.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') openTask(card.dataset.taskOpen); });
+      card.addEventListener('keydown', event => {
+        if (!['Enter', ' '].includes(event.key)) return;
+        event.preventDefault();
+        openTask(card.dataset.taskOpen);
+      });
     });
-    updateOverview();
+    $('#h5ProgressText').textContent = `已完成 ${owner.completed} / ${TASKS.length} 个任务`;
+    $('#h5Points').textContent = formatNumber.format(owner.rewards.points);
+    $('#h5Growth').textContent = `${formatNumber.format(owner.rewards.growth)} 成长值`;
+  };
+
+  const closeTask = () => {
+    dialog.classList.remove('open');
+    dialog.setAttribute('aria-hidden', 'true');
+    openedTaskId = null;
   };
 
   const openTask = id => {
-    activeTask = TASKS.find(task => task.id === id);
-    if (!activeTask) return;
-    const isDone = progress.has(id);
+    const { task, status, review } = demoSnapshot().tasks.find(item => item.task.id === id);
+    openedTaskId = id;
+    const manual = task.modeKey === 'manual';
+    const manualAction = {
+      todo: '填写凭证', rejected: '重新做任务', pending: '等待审核', completed: '审核已通过'
+    }[status];
     $('#taskDialogBody').innerHTML = `
-      <span class="task-dialog-tag">${escapeHTML(activeTask.stageLabel)} · ${escapeHTML(activeTask.type)}</span>
-      <h2 id="taskDialogTitle">${escapeHTML(activeTask.title)}</h2>
-      <p>${escapeHTML(activeTask.desc)}</p>
+      <span class="task-dialog-tag">${escapeHTML(task.stageLabel)} · ${escapeHTML(task.type)}</span>
+      <h2 id="taskDialogTitle">${escapeHTML(task.title)}</h2>
+      <p>${escapeHTML(task.desc)}</p>
       <div class="task-detail-grid">
-        <div><span>任务奖励</span><strong>${escapeHTML(activeTask.reward)}</strong></div>
-        <div><span>判定方式</span><strong>${escapeHTML(activeTask.mode)}</strong></div>
-        <div><span>实现状态</span><strong>${escapeHTML(activeTask.status)}</strong></div>
-        <div><span>任务阶段</span><strong>${escapeHTML(activeTask.stageLabel)}</strong></div>
+        <div><span>任务奖励</span><strong>${escapeHTML(task.reward)}</strong></div>
+        <div><span>判定方式</span><strong>${escapeHTML(task.mode)}</strong></div>
+        <div><span>任务状态</span><strong>${TASK_STATES[status]}</strong></div>
+        <div><span>任务阶段</span><strong>${escapeHTML(task.stageLabel)}</strong></div>
       </div>
-      <button class="task-dialog-action ${isDone ? 'completed' : ''}" id="toggleTaskComplete" type="button">${isDone ? '已完成，点击取消' : activeTask.action}</button>`;
+      ${status === 'rejected' ? `<div class="rejection-note"><strong>审核未通过</strong><p>${escapeHTML(review.reason)}</p><small>请按原因补充材料，并重新提交审核。</small></div>` : ''}
+      <button class="task-dialog-action ${status === 'completed' ? 'completed' : ''}" id="toggleTaskComplete" type="button" ${manual && ['pending', 'completed'].includes(status) ? 'disabled' : ''}>${manual ? manualAction : (status === 'completed' ? '已完成，点击取消' : escapeHTML(task.action))}</button>`;
     $('#toggleTaskComplete').addEventListener('click', () => {
-      if (progress.has(id)) { progress.delete(id); showToast('已取消完成状态'); }
-      else { progress.add(id); showToast(`任务完成：${activeTask.title}`); }
-      writeJSON(storageKeys.progress, [...progress]);
-      render();
-      dialog.classList.remove('open');
-      dialog.setAttribute('aria-hidden', 'true');
+      if (manual) {
+        renderSubmission(task, status === 'rejected');
+        return;
+      }
+      const state = activity();
+      if (status === 'completed') {
+        delete state.automatic[id];
+        state.legacy = state.legacy.filter(taskId => taskId !== id);
+      } else {
+        state.automatic[id] = todayInShanghai();
+        state.visits = [...new Set([...state.visits, todayInShanghai()])];
+      }
+      saveActivity(state, status === 'completed' ? '已取消完成状态' : '任务已完成', () => {
+        render();
+        closeTask();
+      });
     });
     dialog.classList.add('open');
     dialog.setAttribute('aria-hidden', 'false');
+    $('#taskDialogClose').focus();
+  };
+
+  const renderSubmission = (task, retry) => {
+    $('#taskDialogBody').innerHTML = `
+      <h2 id="taskDialogTitle">${retry ? '重新做任务' : '提交任务凭证'}</h2>
+      <p>${escapeHTML(task.title)} · 请填写凭证说明或上传图片（最大 1 MB）。</p>
+      <form class="review-form" id="taskSubmission">
+        <label>凭证说明<textarea name="proof" rows="3" maxlength="500" placeholder="填写完成情况或提供作品链接"></textarea></label>
+        <label>照片或截图<input name="image" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <p class="form-error" role="alert" hidden></p>
+        <button type="submit" class="task-dialog-action">${retry ? '重新提交审核' : '提交审核'}</button>
+      </form>`;
+    const form = $('#taskSubmission');
+    $('textarea', form).focus();
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const formData = new FormData(form);
+      const proof = String(formData.get('proof')).trim();
+      const file = formData.get('image');
+      const error = $('.form-error', form);
+      error.hidden = true;
+      const fail = message => { error.textContent = message; error.hidden = false; };
+      if (!proof && !file.size) return fail('请填写凭证说明或上传图片。');
+      if (file.size && (file.size > 1024 * 1024 || !['image/jpeg', 'image/png', 'image/webp'].includes(file.type))) {
+        return fail('请选择 1 MB 以内的 JPG、PNG 或 WebP 图片。');
+      }
+      const submit = $('button', form);
+      submit.disabled = true;
+      try {
+        const image = file.size ? await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        }) : '';
+        const state = activity();
+        const reviews = reviewRecords(state);
+        const key = reviewKey(DEMO_OWNER, task.id);
+        if (!['todo', 'rejected'].includes(taskState(SAMPLE_OWNERS[0], task, state, reviews))) {
+          render();
+          return openTask(task.id);
+        }
+        const date = todayInShanghai();
+        state.reviews[key] = { ownerId: DEMO_OWNER, taskId: task.id, status: 'pending', text: proof,
+          image, submittedDate: date, attempt: (reviews[key]?.attempt || 0) + 1 };
+        state.visits = [...new Set([...state.visits, date])];
+        saveActivity(state, '任务已提交，等待审核', () => { render(); openTask(task.id); });
+      } catch {
+        fail('无法读取图片，请重新选择。');
+      } finally {
+        submit.disabled = false;
+      }
+    });
   };
 
   $$('#stageTabs button').forEach(button => button.addEventListener('click', () => {
@@ -188,23 +360,28 @@ function initH5() {
     render();
   }));
   $('.daily-feature')?.addEventListener('click', () => openTask('week2-course'));
-  $('#taskDialogClose')?.addEventListener('click', () => dialog.classList.remove('open'));
-  dialog?.addEventListener('click', event => { if (event.target === dialog) dialog.classList.remove('open'); });
+  $('#taskDialogClose').addEventListener('click', closeTask);
+  dialog.addEventListener('click', event => { if (event.target === dialog) closeTask(); });
   $('#resetProgress')?.addEventListener('click', () => {
-    progress = new Set();
-    writeJSON(storageKeys.progress, []);
-    render();
-    showToast('演示进度已重置');
+    const state = activity();
+    state.automatic = {};
+    state.legacy = state.legacy.filter(id => TASKS.some(task => task.id === id && task.modeKey === 'manual'));
+    saveActivity(state, '自动任务进度已重置', render);
   });
   $('#benefitDemo')?.addEventListener('click', () => showToast('权益中心为业务系统跳转示意'));
   $('#profileDemo')?.addEventListener('click', () => showToast('个人中心为 APP 原生页跳转示意'));
-  document.addEventListener('keydown', event => { if (event.key === 'Escape') dialog?.classList.remove('open'); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeTask(); });
+  window.addEventListener('storage', event => {
+    if (event.key !== storageKeys.ownerActivity) return;
+    render();
+    if (openedTaskId && !$('#taskSubmission')) openTask(openedTaskId);
+  });
   render();
 }
 
 function initAdmin() {
   if (!$('#dashboardView')) return;
-  const titles = { dashboard: '数据概览', tasks: '任务配置', reviews: '人工审核', confirmations: '待确认事项' };
+  const titles = { dashboard: '数据概览', reviews: '人工审核', confirmations: '待确认事项' };
 
   const showView = name => {
     $$('.admin-view').forEach(view => view.classList.toggle('active', view.id === `${name}View`));
@@ -214,42 +391,7 @@ function initAdmin() {
     if (name === 'confirmations') renderAdminConfirmations();
   };
   $$('[data-admin-view]').forEach(button => button.addEventListener('click', () => showView(button.dataset.adminView)));
-  $$('[data-jump-view]').forEach(button => button.addEventListener('click', () => showView(button.dataset.jumpView)));
-
-  const topTasks = TASKS.slice(0, 4);
-  $('#topTaskTable').innerHTML = topTasks.map((task, index) => `<div class="compact-row"><span>${index + 1}</span><strong>${escapeHTML(task.title)}</strong><small>${escapeHTML(task.stageLabel)} · ${escapeHTML(task.mode)}</small><small>${(8640 - index * 1120).toLocaleString('zh-CN')} 人完成</small></div>`).join('');
-
-  const renderTaskTable = () => {
-    const query = ($('#taskSearch').value || '').trim().toLowerCase();
-    const stage = $('#taskStageFilter').value;
-    const items = TASKS.filter(task => (stage === 'all' || task.stage === stage) && `${task.title}${task.type}${task.desc}`.toLowerCase().includes(query));
-    $('#adminTaskBody').innerHTML = items.map(task => `
-      <tr>
-        <td class="task-name-cell"><strong>${escapeHTML(task.title)}</strong><small>${escapeHTML(task.desc.slice(0, 34))}…</small></td>
-        <td><span class="table-tag">${escapeHTML(task.stageLabel)}</span></td>
-        <td>${escapeHTML(task.reward)}</td>
-        <td><span class="table-tag">${escapeHTML(task.mode)}</span></td>
-        <td><span class="table-status ${['待确认', '接口依赖'].includes(task.status) ? 'risk' : ''}">${escapeHTML(task.status)}</span></td>
-        <td><button class="table-action" data-edit-task="${task.id}" type="button">编辑</button></td>
-      </tr>`).join('') || '<tr><td colspan="6">没有匹配的任务。</td></tr>';
-    $$('[data-edit-task]').forEach(button => button.addEventListener('click', () => showToast(`已打开任务配置：${TASKS.find(task => task.id === button.dataset.editTask)?.title || ''}`)));
-  };
-  $('#taskSearch').addEventListener('input', renderTaskTable);
-  $('#taskStageFilter').addEventListener('change', renderTaskTable);
-  renderTaskTable();
-
-  const reviews = [
-    ['李晴', '座舱基础设置', '上传 3 张车机设置照片', '12 分钟前'],
-    ['周宇', '能耗挑战周', '上传行车管家能耗截图', '28 分钟前'],
-    ['林默', '隐藏功能探索赛', '提交 UGC 攻略帖子', '1 小时前']
-  ];
-  $('#reviewList').innerHTML = reviews.map((item, index) => `<div class="review-row" data-review-row><span class="review-avatar">${item[0][0]}${item[0].slice(-1)}</span><div><strong>${item[0]}</strong><small>NX7 车主 · ID ${86021 + index}</small></div><div><strong>${item[1]}</strong><small>${item[3]}</small></div><div class="review-proof">${item[2]}</div><div class="review-actions"><button class="review-pass" type="button">通过</button><button class="review-reject" type="button">驳回</button></div></div>`).join('');
-  $$('.review-actions button').forEach(button => button.addEventListener('click', () => {
-    const row = button.closest('[data-review-row]');
-    row.classList.add('done');
-    row.querySelector('.review-actions').innerHTML = `<span class="table-status ${button.classList.contains('review-reject') ? 'risk' : ''}">${button.textContent === '通过' ? '已通过' : '已驳回'}</span>`;
-    showToast(`审核结果已记录：${button.textContent}`);
-  }));
+  initOwnerDashboard();
 
   function renderAdminConfirmations() {
     const items = currentConfirmations();
@@ -274,8 +416,221 @@ function initAdmin() {
     });
   }
   renderAdminConfirmations();
-  $('#publishConfig').addEventListener('click', () => showToast('配置已保存并发布到演示环境'));
-  $('#newTaskDemo').addEventListener('click', () => showToast('新建任务面板为原型演示功能'));
+}
+
+function initOwnerDashboard() {
+  const dialog = $('#adminDialog');
+  const dialogBody = $('#adminDialogBody');
+  const dateInput = $('#participationDate');
+  const statusInput = $('#ownerStatus');
+  const searchInput = $('#ownerSearch');
+  let selectedOwnerId = null;
+  let owners = [];
+  let reviews = {};
+  dateInput.max = todayInShanghai();
+  dateInput.value = dateInput.max;
+
+  const ownerStatus = owner => owner.status === 'completed' ? '已完成' : '进行中';
+  const countForDate = date => owners.filter(owner => owner.visits.has(date)).length;
+  const filteredOwners = () => {
+    const query = searchInput.value.trim().toLowerCase();
+    const phoneQuery = query.replace(/[\s()-]/g, '');
+    return owners.filter(owner => {
+      const matches = !query || owner.name.includes(query) || owner.maskedName.includes(query) ||
+        owner.vin.toLowerCase().includes(query) || (phoneQuery &&
+          (owner.phone.includes(phoneQuery) || owner.maskedPhone.includes(phoneQuery)));
+      return matches && (statusInput.value === 'all' || owner.status === statusInput.value);
+    });
+  };
+  const renderOwners = () => {
+    const visible = filteredOwners();
+    $('#ownerResultCount').textContent = `显示 ${visible.length} / ${owners.length} 位车主`;
+    $('#exportOwners').disabled = !visible.length;
+    $('#ownerTableBody').innerHTML = visible.map(owner => `<tr>
+      <td class="owner-phone">${owner.maskedPhone}</td><td>${escapeHTML(owner.maskedName)}</td><td>${owner.vin}</td>
+      <td>${owner.delivered}</td><td>${owner.node}</td>
+      <td class="owner-progress"><span>${owner.completed} / ${TASKS.length}</span><progress value="${owner.completed}" max="${TASKS.length}" aria-label="任务进度"></progress></td>
+      <td class="owner-rewards"><span>${formatNumber.format(owner.rewards.points)} 积分</span><small>${formatNumber.format(owner.rewards.growth)} 成长值</small></td>
+      <td><span class="task-state ${owner.status}">${ownerStatus(owner)}</span></td>
+      <td><button class="table-action" type="button" data-owner-tasks="${owner.id}" aria-label="查看 ${escapeHTML(owner.maskedName)} 的任务">查看任务</button></td>
+    </tr>`).join('') || '<tr><td colspan="9" class="owner-empty">没有符合筛选条件的车主。</td></tr>';
+  };
+
+  const ownerDetails = owner => {
+    selectedOwnerId = owner.id;
+    dialogBody.innerHTML = `<h2 id="adminDialogTitle">${escapeHTML(owner.maskedName)}的任务</h2>
+      <p class="owner-detail-meta">${owner.maskedPhone} · 车架尾号 ${owner.vin} · ${owner.node} · ${owner.completed} / ${TASKS.length} 已完成</p>
+      <div class="data-table-wrap"><table class="data-table owner-detail-table"><thead><tr><th>任务</th><th>节点</th><th>状态</th><th>驳回原因</th></tr></thead>
+      <tbody>${owner.tasks.map(({ task, status, review }) => `<tr><td>${escapeHTML(task.title)}</td><td>${task.stageLabel}</td><td><span class="task-state ${status}">${TASK_STATES[status]}</span></td><td>${status === 'rejected' ? escapeHTML(review.reason) : '—'}</td></tr>`).join('')}</tbody></table></div>`;
+    if (!dialog.open) dialog.showModal();
+  };
+
+  const renderMetrics = () => {
+    const totals = owners.reduce((total, owner) => ({
+      completed: total.completed + owner.completed,
+      points: total.points + owner.rewards.points,
+      growth: total.growth + owner.rewards.growth
+    }), { completed: 0, points: 0, growth: 0 });
+    const pending = Object.values(reviews).filter(item => item.status === 'pending').length;
+    const metrics = [
+      ['累计参与车主', owners.length, '人'],
+      ['今日参与车主', countForDate(todayInShanghai()), '人'],
+      ['累计发放积分', totals.points, '积分'],
+      ['累计发放成长值', totals.growth, '成长值'],
+      ['任务完成次数', totals.completed, '次'],
+      ['平均完成率', Math.round(totals.completed / (owners.length * TASKS.length) * 100), '%'],
+      ['待人工审核', pending, '条']
+    ];
+    $('#dashboardMetrics').innerHTML = metrics.map(([label, value, unit]) =>
+      `<article><span>${label}</span><strong>${formatNumber.format(value)}<small>${unit}</small></strong></article>`).join('');
+    $('#reviewBadge').textContent = pending;
+  };
+
+  const renderCharts = () => {
+    const completedCount = task => owners.filter(owner => owner.tasks.some(item => item.task === task && item.status === 'completed')).length;
+    const stages = [
+      ['D0–D7 新手启程', 'start'], ['WEEK 1–4 周挑战', 'week'], ['D30–D90 共创', 'co-create'], ['D90 毕业礼', 'graduate']
+    ];
+    $('#stageCompletion').innerHTML = stages.map(([label, stage]) => {
+      const tasks = TASKS.filter(task => task.stage === stage);
+      const result = Math.round(tasks.reduce((sum, task) => sum + completedCount(task), 0) / (tasks.length * owners.length) * 100);
+      return `<div><span>${label}</span><strong>${result}%</strong><i><b style="width:${result}%"></b></i></div>`;
+    }).join('');
+    $('#topTaskTable').innerHTML = TASKS.map(task => ({ task, count: completedCount(task) }))
+      .sort((a, b) => b.count - a.count).slice(0, 4).map(({ task, count }, index) =>
+        `<div class="compact-row"><span>${index + 1}</span><strong>${escapeHTML(task.title)}</strong><small>${task.stageLabel} · ${task.mode}</small><small>${count} 人完成</small></div>`).join('');
+    const today = todayInShanghai();
+    const dates = Array.from({ length: 14 }, (_, index) => dateOffset(today, index - 13));
+    const participants = dates.map(countForDate);
+    const completions = dates.map(date => owners.filter(owner => owner.tasks.some(task => task.completedDate === date)).length);
+    const pathFor = values => values.map((count, index) =>
+      `${index ? 'L' : 'M'}${Math.round(index * 720 / 13)},${220 - Math.round(count * 200 / owners.length)}`).join(' ');
+    const line = pathFor(participants);
+    $('#trendArea').setAttribute('d', line + ' L720,220 L0,220 Z');
+    $('#trendParticipants').setAttribute('d', line);
+    $('#trendCompletions').setAttribute('d', pathFor(completions));
+    $('#ownerTrend').setAttribute('aria-label', `近 14 日任务参与趋势。今日参与 ${participants.at(-1)} 人，完成人数 ${completions.at(-1)} 人。`);
+  };
+
+  const reviewDetails = (key, reject) => {
+    const record = reviews[key];
+    const owner = owners.find(item => item.id === record.ownerId);
+    const task = TASKS.find(item => item.id === record.taskId);
+    const title = reject ? '驳回任务' : '查看凭证';
+    dialogBody.innerHTML = `<h2 id="adminDialogTitle">${title}</h2>
+      <p class="owner-detail-meta">${escapeHTML(owner.maskedName)} · ${escapeHTML(task.title)} · 第 ${record.attempt} 次提交</p>
+      <p class="proof-text">${escapeHTML(record.text || '已提交图片凭证')}</p>
+      ${record.image && /^data:image\/(?:jpeg|png|webp);base64,/.test(record.image) ? `<img class="review-image" alt="任务提交凭证" src="${escapeHTML(record.image)}">` : ''}
+      ${record.reason ? `<div class="rejection-note"><strong>驳回原因</strong><p>${escapeHTML(record.reason)}</p></div>` : ''}
+      ${reject ? '<form class="review-form" id="rejectReviewForm"><label>驳回原因<textarea name="reason" required maxlength="300" rows="3" placeholder="请填写车主需要补充或修改的内容"></textarea></label><button class="primary-action" type="submit">确认驳回</button></form>' : ''}`;
+    dialog.showModal();
+    $('#rejectReviewForm')?.addEventListener('submit', event => {
+      event.preventDefault();
+      const field = event.currentTarget.elements.reason;
+      const reason = field.value.trim();
+      if (!reason) {
+        field.value = '';
+        field.reportValidity();
+        return;
+      }
+      decideReview(key, 'rejected', reason, record);
+    });
+  };
+
+  const decideReview = (key, status, reason, expected) => {
+    const state = activity();
+    const current = reviewRecords(state)[key];
+    if (!current || current.status !== 'pending' || current.attempt !== expected.attempt) {
+      if (dialog.open) dialog.close();
+      refresh();
+      return showToast('审核记录已更新，请重新查看。');
+    }
+    state.reviews[key] = { ...current, status, reason, decidedDate: todayInShanghai() };
+    saveActivity(state, status === 'completed' ? '审核已通过' : '任务已驳回', () => {
+      if (dialog.open) dialog.close();
+      refresh();
+    });
+  };
+
+  const renderReviews = () => {
+    const records = Object.entries(reviews).sort(([, a], [, b]) =>
+      Number(b.status === 'pending') - Number(a.status === 'pending') || b.submittedDate.localeCompare(a.submittedDate));
+    const pending = records.filter(([, item]) => item.status === 'pending').length;
+    const passed = records.filter(([, item]) => item.status === 'completed').length;
+    const rejected = records.length - pending - passed;
+    $('#reviewSummary').innerHTML = [[pending, '待审核'], [passed, '已通过'], [rejected, '已驳回']].map(([count, label]) =>
+      `<div><strong>${count}</strong><span>${label}</span></div>`).join('');
+    $('#reviewList').innerHTML = records.map(([key, record]) => {
+      const owner = owners.find(item => item.id === record.ownerId);
+      const task = TASKS.find(item => item.id === record.taskId);
+      return `<div class="review-row" data-review-key="${key}">
+        <span class="review-avatar" aria-hidden="true">${escapeHTML(owner.maskedName[0])}</span>
+        <div><strong>${escapeHTML(owner.maskedName)}${owner.id === DEMO_OWNER ? ' <span class="demo-owner-tag">H5 体验车主</span>' : ''}</strong><small>${owner.maskedPhone} · ${owner.vin}</small></div>
+        <div><strong>${escapeHTML(task.title)}</strong><small>${record.submittedDate} · 第 ${record.attempt} 次提交</small></div>
+        <button class="table-action review-proof" data-review-action="proof" type="button">查看凭证</button>
+        <div class="review-actions">${record.status === 'pending'
+          ? '<button class="review-pass" data-review-action="approve" type="button">通过</button><button class="review-reject" data-review-action="reject" type="button">驳回</button>'
+          : `<span class="task-state ${record.status}">${record.status === 'completed' ? '已通过' : TASK_STATES[record.status]}</span>`}</div>
+      </div>`;
+    }).join('');
+  };
+
+  function refresh() {
+    const state = activity();
+    reviews = reviewRecords(state);
+    owners = SAMPLE_OWNERS.map(owner => ownerSnapshot(owner, state, reviews));
+    renderMetrics();
+    renderOwners();
+    renderCharts();
+    renderReviews();
+    if (selectedOwnerId && dialog.open) ownerDetails(owners.find(owner => owner.id === selectedOwnerId));
+  }
+
+  const downloadCsv = (filename, rows) => {
+    const content = rows.map(row => row.map(value => '"' + String(value).replaceAll('"', '""') + '"').join(',')).join('\r\n');
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob(['\uFEFF', content], { type: 'text/csv;charset=utf-8' }));
+    link.download = filename;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    showToast('已导出 CSV');
+  };
+  searchInput.addEventListener('input', renderOwners);
+  statusInput.addEventListener('change', renderOwners);
+  $('#ownerTableBody').addEventListener('click', event => {
+    const button = event.target.closest('[data-owner-tasks]');
+    if (button) ownerDetails(owners.find(owner => owner.id === button.dataset.ownerTasks));
+  });
+  $('#exportOwners').addEventListener('click', () => {
+    downloadCsv(`NX7-车主明细-${todayInShanghai()}.csv`, [
+      ['手机号（脱敏）', '姓名（脱敏）', '车架号后4位', '提车日期', '当前节点', '任务进度', '累计积分', '累计成长值', '状态'],
+      ...filteredOwners().map(owner => [owner.maskedPhone, owner.maskedName, owner.vin, owner.delivered, owner.node,
+        `${owner.completed} / ${TASKS.length}`, owner.rewards.points, owner.rewards.growth, ownerStatus(owner)])
+    ]);
+  });
+  $('#dailyExportForm').addEventListener('submit', event => {
+    event.preventDefault();
+    const date = dateInput.value;
+    const participants = owners.filter(owner => owner.visits.has(date));
+    if (!participants.length) return showToast('所选日期没有参与记录。');
+    downloadCsv(`NX7-每日参与名单-${date}.csv`, [
+      ['参与日期（北京时间）', '手机号（脱敏）', '姓名（脱敏）', '车架号后4位'],
+      ...participants.map(owner => [date, owner.maskedPhone, owner.maskedName, owner.vin])
+    ]);
+  });
+  $('#reviewList').addEventListener('click', event => {
+    const button = event.target.closest('[data-review-action]');
+    if (!button) return;
+    const key = button.closest('[data-review-key]').dataset.reviewKey;
+    const action = button.dataset.reviewAction;
+    if (action === 'approve') decideReview(key, 'completed', '', reviews[key]);
+    else reviewDetails(key, action === 'reject');
+  });
+  dialog.addEventListener('close', () => { selectedOwnerId = null; });
+  window.addEventListener('storage', event => {
+    if (event.key === storageKeys.ownerActivity) refresh();
+  });
+  refresh();
 }
 
 function initConfirmations() {
@@ -346,7 +701,7 @@ function initFeatures() {
     const domain = $('#featureDomain').value;
     const rows = FEATURES.filter(item => (domain === 'all' || item[0] === domain) && item.join('').toLowerCase().includes(query));
     $('#featureBody').innerHTML = rows.map((item, index) => `<tr><td>${String(index + 1).padStart(2, '0')}</td><td><span class="table-tag">${escapeHTML(item[0])}</span></td><td><strong>${escapeHTML(item[1])}</strong></td><td>${escapeHTML(item[2])}</td><td>${escapeHTML(item[3])}</td><td><span class="done-badge">已完成</span></td></tr>`).join('');
-    $('#featureSummary').innerHTML = `<article><strong>${FEATURES.length}</strong><span>全部功能</span></article><article><strong>${domains.length}</strong><span>功能域</span></article><article><strong>${rows.length}</strong><span>当前筛选结果</span></article><article><strong>V1.0</strong><span>交付版本</span></article>`;
+    $('#featureSummary').innerHTML = `<article><strong>${FEATURES.length}</strong><span>全部功能</span></article><article><strong>${domains.length}</strong><span>功能域</span></article><article><strong>${rows.length}</strong><span>当前筛选结果</span></article><article><strong>V1.1</strong><span>交付版本</span></article>`;
   };
   $('#featureSearch').addEventListener('input', render);
   $('#featureDomain').addEventListener('change', render);

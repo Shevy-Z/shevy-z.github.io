@@ -7,7 +7,7 @@
   <meta name="description" content="NX7 车主 90 天成长计划 H5">
   <title>NX7 · 90 天成长计划</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=2">
 </head>
 <body class="h5-page" data-page="h5">
   <div class="h5-shell">
@@ -34,14 +34,14 @@
         <div class="growth-overview">
           <div class="day-ring"><strong>18</strong><span>DAY</span></div>
           <div class="growth-copy"><span>当前阶段</span><strong>功能探索周</strong><small id="h5ProgressText">已完成 0 / 0 个任务</small></div>
-          <div class="points"><span>已获得</span><strong id="h5Points">0</strong><small>积分 / 成长值</small></div>
+          <div class="points"><span>已获得</span><strong><b id="h5Points">0</b> 积分</strong><small id="h5Growth">0 成长值</small></div>
         </div>
       </section>
 
       <section class="h5-content">
         <div class="section-intro">
           <div><p class="eyebrow">成长地图</p><h2>今日建议与全部任务</h2></div>
-          <button class="quiet-button" id="resetProgress" type="button">重置演示</button>
+          <button class="quiet-button" id="resetProgress" type="button">重置自动任务</button>
         </div>
 
         <article class="daily-feature" data-task-open="week2-course">
@@ -81,6 +81,6 @@
     </div>
   </div>
   <div class="toast" id="toast" role="status"></div>
-  <script src="./app.js"></script>
+  <script src="./app.js?v=2"></script>
 </body>
 </html>

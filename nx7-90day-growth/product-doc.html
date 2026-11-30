@@ -30,7 +30,7 @@
         <p class="eyebrow">PRODUCT REQUIREMENTS DOCUMENT</p>
         <h1>NX7 车主 90 天成长计划</h1>
         <p>在车主提车后 90 天内，以阶段化任务引导车主完成绑车、功能学习、用车挑战、社区共创与转化行为，通过积分、成长值与勋章构成持续陪伴。</p>
-        <div class="doc-meta"><span>版本 V1.0</span><span>状态 原型验收</span><span>策略 方案 B</span></div>
+        <div class="doc-meta"><span>版本 V1.1</span><span>状态 原型验收</span><span>策略 方案 B</span></div>
       </section>
 
       <section class="doc-section">
@@ -80,14 +80,16 @@
           <div><span>02</span><strong>活动中台</strong><p>管理任务、规则、用户状态和人工审核。</p></div>
           <div><span>03</span><strong>数据与业务系统</strong><p>对接车联、CRM、社区、问卷、商城与积分系统。</p></div>
         </div>
-        <div class="callout"><strong>原型边界</strong><p>本次 GitHub Pages 交付为高保真前端原型：任务完成、确认状态和备注使用浏览器 localStorage 持久化，不包含真实账号、服务端数据库和第三方业务接口。</p></div>
+        <div class="callout"><strong>原型数据</strong><p>车主名单与历史参与记录为示例数据。提交、审核结果、确认状态和备注存储在当前浏览器。同一浏览器的 H5 与后台会同步，换用设备或浏览器时会使用各自的记录。</p></div>
+        <div class="rule-table"><div><strong>统计口径</strong><p>每日参与按北京时间统计，同一天每位车主只计一次。完成任务或提交审核会记为参与。累计积分和成长值仅统计完成任务中额度已明确的固定奖励。</p></div></div>
       </section>
 
       <section class="doc-section" id="acceptance">
         <p class="eyebrow">DELIVERY ACCEPTANCE</p><h2>交付验收</h2>
         <ul class="acceptance-list">
           <li><span>✓</span>H5 可在移动端自适应，可切换阶段、查看任务详情并演示完成状态。</li>
-          <li><span>✓</span>后台可切换数据概览、任务配置、人工审核与待确认事项。</li>
+          <li><span>✓</span>后台可切换数据概览、人工审核与待确认事项。数据概览可筛选参与车主、查看任务状态、导出筛选明细及指定日期的参与名单。</li>
+          <li><span>✓</span>人工任务提交后进入待审核。驳回时车主可查看原因并重新提交，审核通过后计入完成进度和已确定的奖励。</li>
           <li><span>✓</span>H5 与后台均提供产品说明文档和待确认事项入口。</li>
           <li><span>✓</span>待确认事项支持三种状态和备注编辑，并在同源页面之间同步。</li>
           <li><span>✓</span>功能清单在线可查，包含功能说明、验收标准与完成状态。</li>
