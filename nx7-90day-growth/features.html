@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NX7 90 天成长计划功能清单">
+  <title>功能清单 · NX7 90 天成长计划</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="workspace-page" data-page="features">
+  <header class="workspace-header">
+    <a class="workspace-brand" href="./index.html"><span>N</span><div><b>NX7 90 DAYS</b><small>DELIVERY SCOPE</small></div></a>
+    <nav><a href="./h5.html">车主端 H5</a><a href="./admin.html">运营后台</a><a href="./product-doc.html">产品说明</a><a href="./confirmations.html">待确认</a></nav>
+  </header>
+  <main class="workspace-main">
+    <section class="workspace-hero feature-hero">
+      <div><p class="eyebrow">DELIVERY SCOPE &amp; ACCEPTANCE</p><h1>功能清单</h1><p>用于对照 H5、运营后台、产品资料和在线发布范围的交付验收清单。</p></div>
+      <div class="feature-score"><strong>100%</strong><span>原型交付完成</span></div>
+    </section>
+    <section class="feature-summary" id="featureSummary"></section>
+    <section class="feature-toolbar">
+      <div class="search-box"><span>⌕</span><input id="featureSearch" type="search" placeholder="搜索功能、说明或验收标准"></div>
+      <select id="featureDomain" aria-label="功能域筛选"><option value="all">全部功能域</option></select>
+    </section>
+    <section class="feature-table-card">
+      <div class="data-table-wrap"><table class="data-table feature-data-table"><thead><tr><th>编号</th><th>功能域</th><th>功能项</th><th>功能说明</th><th>验收标准</th><th>状态</th></tr></thead><tbody id="featureBody"></tbody></table></div>
+    </section>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
