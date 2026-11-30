@@ -144,7 +144,7 @@
         <ol class="product-drawer__flow">
           <li><b>账号登录</b><p>按经销商编码匹配账号，依次校验密码与启用状态；禁用账号不可登录。</p></li>
           <li><b>发券</b><p>先校验 VIN、单车发放上限和剩余配额，通过后一次生成 2 张券并扣减 2 张配额。</p></li>
-          <li><b>查看发放记录</b><p>发放成功后点击「查看记录」，可查看该 VIN 对应卡券的状态、发券时间和有效期。</p></li>
+          <li><b>查看发放记录</b><p>发放成功或失败后，均可点击「查看记录」，查看本次 VIN 的卡券状态、发券时间和有效期。没有记录时显示「暂无发券记录」。</p></li>
         </ol>
       </section>
       <section id="dealerFields" class="product-drawer__section">
@@ -155,7 +155,7 @@
           <tr><td>账号状态</td><td>后台启用／禁用设置</td><td>禁用时拦截登录及已有会话</td></tr>
           <tr><td>当前用户、经销商编码</td><td>当前登录经销商档案</td><td>登录成功后读取并展示</td></tr>
           <tr><td>VIN 码</td><td>经销商手工输入</td><td>转大写并校验 17 位规则</td></tr>
-          <tr><td>卡券列表</td><td>当前经销商的发券记录</td><td>由发券成功页按本次 VIN 读取</td></tr>
+          <tr><td>卡券列表</td><td>当前经销商的发券记录</td><td>由发放结果弹窗按本次 VIN 读取</td></tr>
           <tr><td>卡券状态</td><td>卡券／核销系统</td><td>展示未核销或已核销</td></tr>
           <tr><td>发券时间</td><td>发券成功时的系统时间</td><td>生成卡券记录时写入</td></tr>
           <tr><td>有效期</td><td>活动卡券有效期规则</td><td>原型按发券日顺延 6 个月</td></tr>
@@ -370,7 +370,16 @@
 
     function resultModal(success, title, message, vin) {
       const icon = success ? "✓" : "!";
-      openModal(`<div class="result-modal"><div class="result-icon ${success ? "result-icon--success" : "result-icon--error"}">${icon}</div><h2>${escapeHtml(title)}</h2><p>${escapeHtml(message)}</p>${vin ? `<span class="result-vin">VIN　${escapeHtml(vin)}</span>` : ""}<div class="modal__actions"><button class="button ${success ? "button--dark" : "button--ghost"}" type="button" data-close-modal>我知道了</button>${success ? `<button class="button button--outline" type="button" id="viewIssued">查看记录</button>` : ""}</div></div>`);
+      openModal(`<div class="result-modal">
+        <div class="result-icon ${success ? "result-icon--success" : "result-icon--error"}">${icon}</div>
+        <h2>${escapeHtml(title)}</h2>
+        <p>${escapeHtml(message)}</p>
+        ${vin ? `<span class="result-vin">VIN　${escapeHtml(vin)}</span>` : ""}
+        <div class="modal__actions">
+          <button class="button ${success ? "button--dark" : "button--ghost"}" type="button" data-close-modal>我知道了</button>
+          ${vin ? `<button class="button button--outline" type="button" id="viewIssued">查看记录</button>` : ""}
+        </div>
+      </div>`);
       const view = document.getElementById("viewIssued");
       if (view) view.addEventListener("click", () => showVoucherResult(vin));
     }
