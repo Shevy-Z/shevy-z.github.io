@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NX7 90 天成长计划待确认事项">
+  <title>待确认事项 · NX7 90 天成长计划</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="workspace-page" data-page="confirmations">
+  <header class="workspace-header">
+    <a class="workspace-brand" href="./index.html"><span>N</span><div><b>NX7 90 DAYS</b><small>DECISION TRACKER</small></div></a>
+    <nav><a href="./h5.html">车主端 H5</a><a href="./admin.html">运营后台</a><a href="./product-doc.html">产品说明</a><a href="./features.html">功能清单</a></nav>
+  </header>
+  <main class="workspace-main">
+    <section class="workspace-hero">
+      <div><p class="eyebrow">DECISION TRACKER</p><h1>待确认事项</h1><p>集中跟踪接口、规则、人工流程和奖励口径。修改状态或备注后即时保存在当前浏览器。</p></div>
+      <button class="outline-link button-like" id="exportConfirmations" type="button">导出 JSON</button>
+    </section>
+    <section class="confirmation-stats" id="confirmationStats"></section>
+    <section class="confirmation-toolbar">
+      <div class="search-box"><span>⌕</span><input id="confirmationSearch" type="search" placeholder="搜索事项、责任人或模块"></div>
+      <div class="status-filter" id="confirmationFilters">
+        <button class="active" data-status="all" type="button">全部</button>
+        <button data-status="pending" type="button">待确认</button>
+        <button data-status="discussing" type="button">确认中</button>
+        <button data-status="confirmed" type="button">已确认</button>
+      </div>
+    </section>
+    <section class="confirmation-list" id="confirmationList" aria-live="polite"></section>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
