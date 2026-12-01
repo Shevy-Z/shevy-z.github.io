@@ -82,7 +82,17 @@ a { color: inherit; }
 .h5-utils { display: flex; gap: 7px; }
 .h5-utils a { padding: 7px 9px; text-decoration: none; color: #c8ced7; border: 1px solid rgba(255,255,255,.12); border-radius: 999px; font-size: 12px; white-space: nowrap; }
 .h5-utils a:hover { color: #fff; border-color: rgba(255,255,255,.3); }
+.h5-utils .h5-demo-link { color: #ffd2cd; border-color: #94534f; }
+.h5-utils .h5-demo-link:hover { color: #fff; border-color: #ffc1b8; }
 .h5-utils i { min-width: 17px; height: 17px; display: inline-grid; place-items: center; margin-left: 2px; color: #fff; border-radius: 50%; background: var(--red); font-style: normal; font-size: 10px; }
+@media (max-width: 360px) {
+  .h5-header { padding-inline: 10px; }
+  .h5-logo { gap: 5px; }
+  .h5-logo span { width: 25px; height: 25px; }
+  .h5-logo b { font-size: 12px; letter-spacing: .06em; }
+  .h5-utils { gap: 4px; }
+  .h5-utils a { padding-inline: 5px; }
+}
 .h5-hero { position: relative; min-height: 590px; padding: 42px 24px 24px; overflow: hidden; color: #fff; background: linear-gradient(160deg, #172334 0%, #101722 58%, #0c121a 100%); }
 .h5-hero::after { content: ""; position: absolute; inset: 0; opacity: .08; background-image: linear-gradient(115deg, transparent 48%, rgba(255,255,255,.2) 49%, transparent 50%); background-size: 40px 40px; pointer-events: none; }
 .h5-ambient { position: absolute; border-radius: 50%; filter: blur(4px); }
