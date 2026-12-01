@@ -7,7 +7,7 @@
   <meta name="description" content="NX7 车主 90 天成长计划 H5">
   <title>NX7 · 90 天成长计划</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./styles.css?v=6">
+  <link rel="stylesheet" href="./styles.css?v=7">
 </head>
 <body class="h5-page" data-page="h5">
   <div class="h5-shell" hidden>
@@ -20,7 +20,7 @@
       </nav>
     </header>
 
-    <main>
+    <main id="h5ActivityView">
       <section class="h5-hero">
         <div class="h5-ambient h5-ambient-one"></div>
         <div class="h5-ambient h5-ambient-two"></div>
@@ -40,6 +40,19 @@
       </section>
 
       <section class="h5-content">
+        <div class="h5-preview-controls">
+          <fieldset class="h5-preview-options" id="h5WeekOptions">
+            <legend>周状态</legend>
+            <button type="button" data-week-mode="first">仅第一周开启</button>
+            <button type="button" data-week-mode="all">全部开启</button>
+          </fieldset>
+          <fieldset class="h5-preview-options" id="h5TaskOptions">
+            <legend>任务状态</legend>
+            <button type="button" data-task-mode="todo">未完成</button>
+            <button type="button" data-task-mode="claim">待领取</button>
+            <button type="button" data-task-mode="completed">已完成</button>
+          </fieldset>
+        </div>
         <div class="section-intro">
           <div><p class="eyebrow">成长地图</p><h2 id="weeklyTasksHeading">每周任务</h2></div>
           <button class="quiet-button" id="resetProgress" type="button">重置自动任务</button>
@@ -48,7 +61,7 @@
         <article class="daily-feature" hidden>
           <div class="daily-date"><span>DAY</span><strong id="dailyDay"></strong></div>
           <div class="daily-copy"><span>今日建议</span><h3 id="dailyTitle"></h3><p id="dailyReward"></p></div>
-          <div class="daily-reward"><button id="dailyTaskButton" type="button">查看任务</button></div>
+          <div class="daily-reward" id="dailyTaskAction"></div>
         </article>
 
         <div class="stage-tabs" id="stageTabs" role="group" aria-label="任务周次">
@@ -61,6 +74,10 @@
 
         <div class="task-list" id="h5TaskList" role="region" aria-labelledby="weeklyTasksHeading" aria-live="polite"></div>
       </section>
+    </main>
+    <main class="h5-task-destination" id="h5TaskDestination" hidden>
+      <a class="outline-link" href="./h5.html#weeklyTasksHeading">返回任务列表</a>
+      <section id="h5TaskDestinationContent"></section>
     </main>
   </div>
 
@@ -79,6 +96,6 @@
     </div>
   </div>
   <div class="toast" id="toast" role="status"></div>
-  <script src="./app.js?v=5"></script>
+  <script src="./app.js?v=7"></script>
 </body>
 </html>

@@ -75,7 +75,8 @@ const storageKeys = {
   confirmations: 'nx7-90day-confirmations-v1',
   ownerActivity: 'nx7-90day-owner-activity-v1',
   sampleDate: 'nx7-90day-sample-date-v1',
-  h5FirstVisit: 'nx7-90day-h5-first-visit-v1'
+  h5FirstVisit: 'nx7-90day-h5-first-visit-v1',
+  h5Preview: 'nx7-90day-h5-preview-v1'
 };
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -204,6 +205,14 @@ function taskState(owner, task, state, reviews) {
   return TASKS.indexOf(task) < owner.done ? 'completed' : 'todo';
 }
 
+function rewardTotals(tasks) {
+  return tasks.reduce((total, { task }) => {
+    if (task.id !== 'co-shop') total.points += Number(task.reward.match(/\+(\d+) 积分/)?.[1] || 0);
+    total.growth += Number(task.reward.match(/\+(\d+) 成长值/)?.[1] || 0);
+    return total;
+  }, { points: 0, growth: 0 });
+}
+
 function ownerSnapshot(owner, state, reviews) {
   const delivered = dateOffset(sampleDate(), -owner.days);
   const day = Math.max(0, Math.round((Date.parse(todayInShanghai()) - Date.parse(delivered)) / 86400000));
@@ -218,11 +227,7 @@ function ownerSnapshot(owner, state, reviews) {
     return { task, status, review, completedDate };
   });
   const completed = tasks.filter(item => item.status === 'completed');
-  const rewards = completed.reduce((total, { task }) => {
-    if (task.id !== 'co-shop') total.points += Number(task.reward.match(/\+(\d+) 积分/)?.[1] || 0);
-    total.growth += Number(task.reward.match(/\+(\d+) 成长值/)?.[1] || 0);
-    return total;
-  }, { points: 0, growth: 0 });
+  const rewards = rewardTotals(completed);
   return {
     ...owner, delivered, tasks, rewards, completed: completed.length,
     maskedName: owner.name.slice(0, 1) + '*'.repeat(owner.name.length - 1),
@@ -251,13 +256,15 @@ const H5_WEEK_BY_GROUP = {
   'co-create': 5,
   graduate: 5
 };
+const H5_DEFAULT_PREVIEW = { weeks: 'first', taskMode: 'todo', week: 1, claimed: [] };
 
 function initH5() {
   const list = $('#h5TaskList');
   if (!list) return;
 
   // URL-provided vehicle model supports the prototype's two entry states.
-  const vehicleModel = new URLSearchParams(window.location.search).get('vehicleModel');
+  const params = new URLSearchParams(window.location.search);
+  const vehicleModel = params.get('vehicleModel');
   if (vehicleModel !== null && vehicleModel.trim().toUpperCase() !== 'NX7') {
     const eligibilityDialog = $('#ownerEligibilityDialog');
     eligibilityDialog.addEventListener('cancel', event => event.preventDefault());
@@ -271,66 +278,69 @@ function initH5() {
     .filter(task => task.id !== 'co-report')
     .map(task => [task.id, H5_WEEK_BY_GROUP[task.stage === 'week' ? task.stageLabel : task.stage]]));
   const weekButtons = $$('#stageTabs [data-week]');
+  const weekModeButtons = $$('#h5WeekOptions [data-week-mode]');
+  const taskModeButtons = $$('#h5TaskOptions [data-task-mode]');
+  let preview = { ...H5_DEFAULT_PREVIEW, ...readJSON(storageKeys.h5Preview, {}) };
+  const lastUnlockedWeek = () => preview.weeks === 'all' ? weekButtons.length : 1;
+  const savePreview = () => writeJSON(storageKeys.h5Preview, preview);
   const today = todayInShanghai();
   const savedVisit = readJSON(storageKeys.h5FirstVisit, null);
   const firstVisit = Number.isFinite(Date.parse(savedVisit)) ? savedVisit : today;
   if (firstVisit !== savedVisit) writeJSON(storageKeys.h5FirstVisit, firstVisit);
   const elapsedDay = () => 1 + Math.max(0, Math.floor((Date.parse(todayInShanghai()) - Date.parse(firstVisit)) / 86400000));
-  const weekForDay = day => Math.min(weekButtons.length, 1 + Math.floor((day - 1) / 7));
   let day = elapsedDay();
-  let currentWeek = weekForDay(day);
-  let selectedWeek = currentWeek;
   const dialog = $('#taskDialog');
   const dailyFeature = $('.daily-feature');
-  const dailyTaskButton = $('#dailyTaskButton');
+  const dailyTaskAction = $('#dailyTaskAction');
   let openedTaskId = null;
   const demoSnapshot = () => {
     const state = activity();
     return ownerSnapshot(SAMPLE_OWNERS[0], state, reviewRecords(state));
   };
 
+  const taskAction = ({ task, status }) => {
+    if (status === 'completed') return '<span class="task-done">已完成</span>';
+    if (status === 'claim') return `<button class="task-card-action" type="button" data-claim-task="${task.id}">立即领取</button>`;
+    return `<a class="task-card-action" href="./h5.html?task=${task.id}">去完成</a>`;
+  };
+
   const render = () => {
-    const owner = demoSnapshot();
-    const visibleTasks = owner.tasks.filter(({ task }) => h5TaskWeeks.has(task.id));
+    const selectedWeek = Math.max(1, Math.min(lastUnlockedWeek(), preview.week));
+    const visibleTasks = TASKS.filter(task => h5TaskWeeks.has(task.id)).map(task => ({
+      task, status: preview.claimed.includes(task.id) ? 'completed' : preview.taskMode
+    }));
     const rows = visibleTasks.filter(({ task }) => h5TaskWeeks.get(task.id) === selectedWeek);
-    const weekName = weekButtons[currentWeek - 1].textContent;
+    const weekName = weekButtons[selectedWeek - 1].textContent;
+    weekModeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.weekMode === preview.weeks)));
+    taskModeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.taskMode === preview.taskMode)));
     weekButtons.forEach(button => {
       const week = Number(button.dataset.week);
-      button.setAttribute('aria-current', String(week === currentWeek));
+      button.setAttribute('aria-current', String(week === selectedWeek));
       button.setAttribute('aria-pressed', String(week === selectedWeek));
-      button.setAttribute('aria-disabled', String(week > currentWeek));
+      button.setAttribute('aria-disabled', String(week > lastUnlockedWeek()));
     });
     $('#h5Day').textContent = day;
     $('#h5CurrentWeek').textContent = weekName;
-    const currentTasks = visibleTasks.filter(({ task }) => h5TaskWeeks.get(task.id) === currentWeek);
-    const suggestion = currentTasks.find(({ status }) => status === 'rejected') ||
-      currentTasks.find(({ status }) => status === 'todo');
+    const suggestion = rows.find(({ status }) => status !== 'completed');
     dailyFeature.hidden = !suggestion;
+    dailyTaskAction.innerHTML = suggestion ? taskAction(suggestion) : '';
     if (suggestion) {
       $('#dailyDay').textContent = day;
       $('#dailyTitle').textContent = suggestion.task.title;
       $('#dailyReward').textContent = suggestion.task.reward;
-      dailyTaskButton.dataset.taskId = suggestion.task.id;
     }
-    list.innerHTML = rows.map(({ task, status, review }) => `
-      <article class="task-card ${status}" data-task-open="${task.id}" tabindex="0" role="button" aria-label="${escapeHTML(task.title)}，${TASK_STATES[status]}">
+    list.innerHTML = rows.map(({ task, status }) => `
+      <article class="task-card ${status}" data-task-id="${task.id}">
         <span class="task-mode ${task.modeKey === 'manual' ? 'manual' : ''}" title="${escapeHTML(task.mode)}"></span>
         <div class="task-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="${TASK_ICON_PATHS[task.icon]}"/></svg></div>
-        <div class="task-card-copy"><span>${weekButtons[selectedWeek - 1].textContent} · ${escapeHTML(task.type)}</span><h3>${escapeHTML(task.title)}</h3><p>${status === 'rejected' ? '驳回原因：' + escapeHTML(review.reason) : escapeHTML(task.desc)}</p></div>
-        <div class="task-reward"><strong>${escapeHTML(task.reward)}</strong><span class="task-state ${status}">${status === 'todo' ? '查看任务' : TASK_STATES[status]}</span>${status === 'rejected' ? '<small>可重新提交</small>' : ''}</div>
+        <div class="task-card-copy"><span>${weekName} · ${escapeHTML(task.type)}</span><h3>${escapeHTML(task.title)}</h3><p>${escapeHTML(task.desc)}</p></div>
+        <div class="task-reward"><strong>${escapeHTML(task.reward)}</strong>${taskAction({ task, status })}</div>
       </article>`).join('');
-    $$('[data-task-open]', list).forEach(card => {
-      card.addEventListener('click', () => openTask(card.dataset.taskOpen));
-      card.addEventListener('keydown', event => {
-        if (!['Enter', ' '].includes(event.key)) return;
-        event.preventDefault();
-        openTask(card.dataset.taskOpen);
-      });
-    });
-    const completed = visibleTasks.filter(({ status }) => status === 'completed').length;
-    $('#h5ProgressText').textContent = `已完成 ${completed} / ${visibleTasks.length} 个任务`;
-    $('#h5Points').textContent = formatNumber.format(owner.rewards.points);
-    $('#h5Growth').textContent = `${formatNumber.format(owner.rewards.growth)} 成长值`;
+    const completed = visibleTasks.filter(({ status }) => status === 'completed');
+    const rewards = rewardTotals(completed);
+    $('#h5ProgressText').textContent = `已完成 ${completed.length} / ${visibleTasks.length} 个任务`;
+    $('#h5Points').textContent = formatNumber.format(rewards.points);
+    $('#h5Growth').textContent = `${formatNumber.format(rewards.growth)} 成长值`;
   };
 
   const closeTask = () => {
@@ -341,7 +351,7 @@ function initH5() {
 
   const openTask = id => {
     const week = h5TaskWeeks.get(id);
-    if (!week || week > currentWeek) return;
+    if (!week || week > lastUnlockedWeek()) return;
     const { task, status, review } = demoSnapshot().tasks.find(item => item.task.id === id);
     const weekName = weekButtons[week - 1].textContent;
     openedTaskId = id;
@@ -440,21 +450,47 @@ function initH5() {
   const syncCalendar = () => {
     const nextDay = elapsedDay();
     if (nextDay === day) return;
-    const previousWeek = currentWeek;
     day = nextDay;
-    currentWeek = weekForDay(day);
-    if (selectedWeek === previousWeek || selectedWeek > currentWeek) selectedWeek = currentWeek;
     render();
   };
 
+  weekModeButtons.forEach(button => button.addEventListener('click', () => {
+    preview.weeks = button.dataset.weekMode;
+    if (preview.weeks === 'first') preview.week = 1;
+    savePreview();
+    render();
+  }));
+  taskModeButtons.forEach(button => button.addEventListener('click', () => {
+    if (preview.taskMode === button.dataset.taskMode) return;
+    preview.taskMode = button.dataset.taskMode;
+    preview.claimed = [];
+    savePreview();
+    render();
+  }));
   weekButtons.forEach(button => button.addEventListener('click', () => {
     syncCalendar();
     const week = Number(button.dataset.week);
-    if (week > currentWeek) return showToast('敬请期待');
-    selectedWeek = week;
+    if (week > lastUnlockedWeek()) return showToast('敬请期待');
+    preview.week = week;
+    savePreview();
     render();
   }));
-  dailyTaskButton.addEventListener('click', () => openTask(dailyTaskButton.dataset.taskId));
+  const claimTask = event => {
+    const button = event.target.closest('[data-claim-task]');
+    if (!button || preview.taskMode !== 'claim') return;
+    const id = button.dataset.claimTask;
+    if (preview.claimed.includes(id)) return;
+    const week = h5TaskWeeks.get(id);
+    if (!week || week > lastUnlockedWeek()) return;
+    preview.claimed = [...preview.claimed, id];
+    savePreview();
+    render();
+    const task = TASKS.find(item => item.id === id);
+    const { points, growth } = rewardTotals([{ task }]);
+    showToast(points || growth ? `领取成功 · ${points ? `${points} 积分` : `${growth} 成长值`}` : '领取成功');
+  };
+  list.addEventListener('click', claimTask);
+  dailyTaskAction.addEventListener('click', claimTask);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) syncCalendar(); });
   setInterval(syncCalendar, 60_000);
   $('#taskDialogClose').addEventListener('click', closeTask);
@@ -463,15 +499,54 @@ function initH5() {
     const state = activity();
     state.automatic = {};
     state.legacy = state.legacy.filter(id => TASKS.some(task => task.id === id && task.modeKey === 'manual'));
-    saveActivity(state, '自动任务进度已重置', render);
+    saveActivity(state, '自动任务进度已重置', () => {
+      preview.taskMode = 'todo';
+      preview.claimed = [];
+      savePreview();
+      render();
+    });
   });
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeTask(); });
   window.addEventListener('storage', event => {
+    if (event.key === storageKeys.h5Preview) {
+      preview = { ...H5_DEFAULT_PREVIEW, ...readJSON(storageKeys.h5Preview, {}) };
+      render();
+      return;
+    }
     if (event.key !== storageKeys.ownerActivity) return;
     render();
     if (openedTaskId && !$('#taskSubmission')) openTask(openedTaskId);
   });
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    preview = { ...H5_DEFAULT_PREVIEW, ...readJSON(storageKeys.h5Preview, {}) };
+    syncCalendar();
+    render();
+  });
   render();
+
+  if (params.has('task')) {
+    const id = params.get('task');
+    const week = h5TaskWeeks.get(id);
+    const task = TASKS.find(item => item.id === id);
+    const destination = $('#h5TaskDestination');
+    const content = $('#h5TaskDestinationContent');
+    $('#h5ActivityView').hidden = true;
+    destination.hidden = false;
+    if (!task || !week || week > lastUnlockedWeek()) {
+      content.innerHTML = `<h1>${week ? '敬请期待' : '任务暂不可用'}</h1>`;
+      return;
+    }
+    document.title = `${task.title} · NX7 成长计划`;
+    content.innerHTML = `
+      <p class="eyebrow">${weekButtons[week - 1].textContent} · ${escapeHTML(task.type)}</p>
+      <h1>${escapeHTML(task.title)}</h1>
+      <p>${escapeHTML(task.desc)}</p>
+      <p>任务奖励：${escapeHTML(task.reward)}</p>
+      <p>此页为任务跳转演示，正式办理说明待补充。</p>
+      <button class="outline-link" type="button" id="h5TaskRecord">查看任务记录</button>`;
+    $('#h5TaskRecord').addEventListener('click', () => openTask(id));
+  }
 }
 
 function initAdmin() {
