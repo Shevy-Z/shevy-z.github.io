@@ -7,7 +7,7 @@
   <meta name="description" content="NX7 车主 90 天成长计划 H5">
   <title>NX7 · 90 天成长计划</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./styles.css?v=3">
+  <link rel="stylesheet" href="./styles.css?v=4">
 </head>
 <body class="h5-page" data-page="h5">
   <div class="h5-shell">
@@ -32,33 +32,33 @@
           <div class="road-lines"></div>
         </div>
         <div class="growth-overview">
-          <div class="day-ring"><strong>18</strong><span>DAY</span></div>
-          <div class="growth-copy"><span>当前阶段</span><strong>功能探索周</strong><small id="h5ProgressText">已完成 0 / 0 个任务</small></div>
+          <div class="day-ring"><strong id="h5Day">1</strong><span>DAY</span></div>
+          <div class="growth-copy"><span>当前阶段</span><strong id="h5CurrentWeek">第一周</strong><small id="h5ProgressText"></small></div>
           <div class="points"><span>已获得</span><strong><b id="h5Points">0</b> 积分</strong><small id="h5Growth">0 成长值</small></div>
         </div>
       </section>
 
       <section class="h5-content">
         <div class="section-intro">
-          <div><p class="eyebrow">成长地图</p><h2>今日建议与全部任务</h2></div>
+          <div><p class="eyebrow">成长地图</p><h2 id="weeklyTasksHeading">每周任务</h2></div>
           <button class="quiet-button" id="resetProgress" type="button">重置自动任务</button>
         </div>
 
-        <article class="daily-feature" data-task-open="week2-course">
-          <div class="daily-date"><span>DAY</span><strong>18</strong></div>
-          <div class="daily-copy"><span>今日建议</span><h3>会员体系小课</h3><p>5 分钟完播，快速了解专属权益</p></div>
-          <div class="daily-reward"><span>预计 5min</span><button type="button">去完成</button></div>
+        <article class="daily-feature" hidden>
+          <div class="daily-date"><span>DAY</span><strong id="dailyDay"></strong></div>
+          <div class="daily-copy"><span>今日建议</span><h3 id="dailyTitle"></h3><p id="dailyReward"></p></div>
+          <div class="daily-reward"><button id="dailyTaskButton" type="button">查看任务</button></div>
         </article>
 
-        <div class="stage-tabs" id="stageTabs" role="tablist" aria-label="任务阶段">
-          <button class="active" data-stage="all" type="button">全部</button>
-          <button data-stage="start" type="button">D0–D7</button>
-          <button data-stage="week" type="button">WEEK 1–4</button>
-          <button data-stage="co-create" type="button">共创</button>
-          <button data-stage="graduate" type="button">毕业礼</button>
+        <div class="stage-tabs" id="stageTabs" role="group" aria-label="任务周次">
+          <button data-week="1" type="button" aria-controls="h5TaskList">第一周</button>
+          <button data-week="2" type="button" aria-controls="h5TaskList">第二周</button>
+          <button data-week="3" type="button" aria-controls="h5TaskList">第三周</button>
+          <button data-week="4" type="button" aria-controls="h5TaskList">第四周</button>
+          <button data-week="5" type="button" aria-controls="h5TaskList">第五周</button>
         </div>
 
-        <div class="task-list" id="h5TaskList" aria-live="polite"></div>
+        <div class="task-list" id="h5TaskList" role="region" aria-labelledby="weeklyTasksHeading" aria-live="polite"></div>
       </section>
     </main>
   </div>
@@ -70,6 +70,6 @@
     </div>
   </div>
   <div class="toast" id="toast" role="status"></div>
-  <script src="./app.js?v=3"></script>
+  <script src="./app.js?v=4"></script>
 </body>
 </html>

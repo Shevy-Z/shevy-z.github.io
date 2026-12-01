@@ -58,7 +58,7 @@ const CONFIRMATIONS = [
 
 const FEATURES = [
   ['H5', '活动首屏', '展示当前节点、任务进度、积分和成长值。', '任务完成后，进度与两类奖励分别更新。'],
-  ['H5', '成长地图', '按 D0–D7、WEEK 1–4、共创、毕业礼切换任务。', '阶段筛选与任务列表正确联动。'],
+  ['H5', '成长地图', '按首次进入日期分五周解锁任务，车主可查看已解锁周次。', '每 7 天高亮下一周，点击未解锁周次提示“敬请期待”。'],
   ['H5', '任务详情', '展示任务说明、奖励、判定方式和当前任务状态。', '可从任务卡片打开详情。'],
   ['H5', '驳回反馈与重新提交', '显示已驳回状态及原因，车主可重新做任务并提交新凭证。', '再次提交后回到待审核，审核通过后计入进度与奖励。'],
   ['运营后台', '数据概览', '展示累计参与、今日参与、任务完成次数、平均完成率、待审核数及累计发放积分和成长值。', '指标与车主记录、任务状态一致。'],
@@ -74,7 +74,8 @@ const storageKeys = {
   progress: 'nx7-90day-progress-v1',
   confirmations: 'nx7-90day-confirmations-v1',
   ownerActivity: 'nx7-90day-owner-activity-v1',
-  sampleDate: 'nx7-90day-sample-date-v1'
+  sampleDate: 'nx7-90day-sample-date-v1',
+  h5FirstVisit: 'nx7-90day-h5-first-visit-v1'
 };
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -241,11 +242,35 @@ function saveActivity(state, message, onSuccess) {
   showToast(message);
 }
 
+const H5_WEEK_BY_GROUP = {
+  start: 1,
+  'WEEK 1': 2,
+  'WEEK 2': 3,
+  'WEEK 3': 3,
+  'WEEK 4': 4,
+  'co-create': 5,
+  graduate: 5
+};
+
 function initH5() {
   const list = $('#h5TaskList');
   if (!list) return;
-  let stage = 'all';
+  const h5TaskWeeks = new Map(TASKS
+    .filter(task => task.id !== 'co-report')
+    .map(task => [task.id, H5_WEEK_BY_GROUP[task.stage === 'week' ? task.stageLabel : task.stage]]));
+  const weekButtons = $$('#stageTabs [data-week]');
+  const today = todayInShanghai();
+  const savedVisit = readJSON(storageKeys.h5FirstVisit, null);
+  const firstVisit = Number.isFinite(Date.parse(savedVisit)) ? savedVisit : today;
+  if (firstVisit !== savedVisit) writeJSON(storageKeys.h5FirstVisit, firstVisit);
+  const elapsedDay = () => 1 + Math.max(0, Math.floor((Date.parse(todayInShanghai()) - Date.parse(firstVisit)) / 86400000));
+  const weekForDay = day => Math.min(weekButtons.length, 1 + Math.floor((day - 1) / 7));
+  let day = elapsedDay();
+  let currentWeek = weekForDay(day);
+  let selectedWeek = currentWeek;
   const dialog = $('#taskDialog');
+  const dailyFeature = $('.daily-feature');
+  const dailyTaskButton = $('#dailyTaskButton');
   let openedTaskId = null;
   const demoSnapshot = () => {
     const state = activity();
@@ -254,12 +279,32 @@ function initH5() {
 
   const render = () => {
     const owner = demoSnapshot();
-    const rows = owner.tasks.filter(({ task }) => stage === 'all' || task.stage === stage);
+    const visibleTasks = owner.tasks.filter(({ task }) => h5TaskWeeks.has(task.id));
+    const rows = visibleTasks.filter(({ task }) => h5TaskWeeks.get(task.id) === selectedWeek);
+    const weekName = weekButtons[currentWeek - 1].textContent;
+    weekButtons.forEach(button => {
+      const week = Number(button.dataset.week);
+      button.setAttribute('aria-current', String(week === currentWeek));
+      button.setAttribute('aria-pressed', String(week === selectedWeek));
+      button.setAttribute('aria-disabled', String(week > currentWeek));
+    });
+    $('#h5Day').textContent = day;
+    $('#h5CurrentWeek').textContent = weekName;
+    const currentTasks = visibleTasks.filter(({ task }) => h5TaskWeeks.get(task.id) === currentWeek);
+    const suggestion = currentTasks.find(({ status }) => status === 'rejected') ||
+      currentTasks.find(({ status }) => status === 'todo');
+    dailyFeature.hidden = !suggestion;
+    if (suggestion) {
+      $('#dailyDay').textContent = day;
+      $('#dailyTitle').textContent = suggestion.task.title;
+      $('#dailyReward').textContent = suggestion.task.reward;
+      dailyTaskButton.dataset.taskId = suggestion.task.id;
+    }
     list.innerHTML = rows.map(({ task, status, review }) => `
       <article class="task-card ${status}" data-task-open="${task.id}" tabindex="0" role="button" aria-label="${escapeHTML(task.title)}，${TASK_STATES[status]}">
         <span class="task-mode ${task.modeKey === 'manual' ? 'manual' : ''}" title="${escapeHTML(task.mode)}"></span>
         <div class="task-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="${TASK_ICON_PATHS[task.icon]}"/></svg></div>
-        <div class="task-card-copy"><span>${escapeHTML(task.stageLabel)} · ${escapeHTML(task.type)}</span><h3>${escapeHTML(task.title)}</h3><p>${status === 'rejected' ? '驳回原因：' + escapeHTML(review.reason) : escapeHTML(task.desc)}</p></div>
+        <div class="task-card-copy"><span>${weekButtons[selectedWeek - 1].textContent} · ${escapeHTML(task.type)}</span><h3>${escapeHTML(task.title)}</h3><p>${status === 'rejected' ? '驳回原因：' + escapeHTML(review.reason) : escapeHTML(task.desc)}</p></div>
         <div class="task-reward"><strong>${escapeHTML(task.reward)}</strong><span class="task-state ${status}">${status === 'todo' ? '查看任务' : TASK_STATES[status]}</span>${status === 'rejected' ? '<small>可重新提交</small>' : ''}</div>
       </article>`).join('');
     $$('[data-task-open]', list).forEach(card => {
@@ -270,7 +315,8 @@ function initH5() {
         openTask(card.dataset.taskOpen);
       });
     });
-    $('#h5ProgressText').textContent = `已完成 ${owner.completed} / ${TASKS.length} 个任务`;
+    const completed = visibleTasks.filter(({ status }) => status === 'completed').length;
+    $('#h5ProgressText').textContent = `已完成 ${completed} / ${visibleTasks.length} 个任务`;
     $('#h5Points').textContent = formatNumber.format(owner.rewards.points);
     $('#h5Growth').textContent = `${formatNumber.format(owner.rewards.growth)} 成长值`;
   };
@@ -282,21 +328,24 @@ function initH5() {
   };
 
   const openTask = id => {
+    const week = h5TaskWeeks.get(id);
+    if (!week || week > currentWeek) return;
     const { task, status, review } = demoSnapshot().tasks.find(item => item.task.id === id);
+    const weekName = weekButtons[week - 1].textContent;
     openedTaskId = id;
     const manual = task.modeKey === 'manual';
     const manualAction = {
       todo: '填写凭证', rejected: '重新做任务', pending: '等待审核', completed: '审核已通过'
     }[status];
     $('#taskDialogBody').innerHTML = `
-      <span class="task-dialog-tag">${escapeHTML(task.stageLabel)} · ${escapeHTML(task.type)}</span>
+      <span class="task-dialog-tag">${weekName} · ${escapeHTML(task.type)}</span>
       <h2 id="taskDialogTitle">${escapeHTML(task.title)}</h2>
       <p>${escapeHTML(task.desc)}</p>
       <div class="task-detail-grid">
         <div><span>任务奖励</span><strong>${escapeHTML(task.reward)}</strong></div>
         <div><span>判定方式</span><strong>${escapeHTML(task.mode)}</strong></div>
         <div><span>任务状态</span><strong>${TASK_STATES[status]}</strong></div>
-        <div><span>任务阶段</span><strong>${escapeHTML(task.stageLabel)}</strong></div>
+        <div><span>任务阶段</span><strong>${weekName}</strong></div>
       </div>
       ${status === 'rejected' ? `<div class="rejection-note"><strong>审核未通过</strong><p>${escapeHTML(review.reason)}</p><small>请按原因补充材料，并重新提交审核。</small></div>` : ''}
       <button class="task-dialog-action ${status === 'completed' ? 'completed' : ''}" id="toggleTaskComplete" type="button" ${manual && ['pending', 'completed'].includes(status) ? 'disabled' : ''}>${manual ? manualAction : (status === 'completed' ? '已完成，点击取消' : escapeHTML(task.action))}</button>`;
@@ -376,12 +425,26 @@ function initH5() {
     });
   };
 
-  $$('#stageTabs button').forEach(button => button.addEventListener('click', () => {
-    stage = button.dataset.stage;
-    $$('#stageTabs button').forEach(item => item.classList.toggle('active', item === button));
+  const syncCalendar = () => {
+    const nextDay = elapsedDay();
+    if (nextDay === day) return;
+    const previousWeek = currentWeek;
+    day = nextDay;
+    currentWeek = weekForDay(day);
+    if (selectedWeek === previousWeek || selectedWeek > currentWeek) selectedWeek = currentWeek;
+    render();
+  };
+
+  weekButtons.forEach(button => button.addEventListener('click', () => {
+    syncCalendar();
+    const week = Number(button.dataset.week);
+    if (week > currentWeek) return showToast('敬请期待');
+    selectedWeek = week;
     render();
   }));
-  $('.daily-feature')?.addEventListener('click', () => openTask('week2-course'));
+  dailyTaskButton.addEventListener('click', () => openTask(dailyTaskButton.dataset.taskId));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) syncCalendar(); });
+  setInterval(syncCalendar, 60_000);
   $('#taskDialogClose').addEventListener('click', closeTask);
   dialog.addEventListener('click', event => { if (event.target === dialog) closeTask(); });
   $('#resetProgress')?.addEventListener('click', () => {
