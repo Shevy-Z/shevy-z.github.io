@@ -1,25 +1,47 @@
 const TASKS = [
-  { id: 'd0-bind', stage: 'start', stageLabel: 'D0', icon: '认', title: 'NX7 认证绑车首见礼', reward: '+300 积分', type: '建联', mode: '系统自动', modeKey: 'auto', status: '可复用', desc: '完成 NX7 认证绑车后发放首见礼；车型差异化奖励待后续能力完善。', action: '去认证' },
-  { id: 'd0-profile', stage: 'start', stageLabel: 'D0', icon: '档', title: '新手报到', reward: '+30 成长值', type: '资料填充', mode: '系统自动', modeKey: 'auto', status: '需开发', desc: '完善昵称、性别、城市三项基础资料，提交时校验完整性。', action: '完善资料' },
-  { id: 'd0-course', stage: 'start', stageLabel: 'D0', icon: '课', title: '新手第一课', reward: '+20 成长值', type: '视频学习', mode: '系统自动', modeKey: 'auto', status: '需开发', desc: '完播要点视频即完成，方案 B 取消 3 题小测，降低实现成本。', action: '开始学习' },
-  { id: 'd1-cockpit', stage: 'start', stageLabel: 'D1', icon: '舱', title: '座舱基础设置', reward: '奖励待确认', type: '图片上传', mode: '人工审核', modeKey: 'manual', status: '变通实现', desc: '原计划根据车机座椅、后视镜与账号设置回传判定；变通为拍照上传后人工审核。', action: '上传照片' },
-  { id: 'd3-energy', stage: 'start', stageLabel: 'D3', icon: '电', title: '补能打卡', reward: '+50 成长值', type: '首次充电', mode: '系统自动', modeKey: 'auto', status: '接口依赖', desc: '通过首次充电数据回传判定；需 APP 与大数据团队协同完成数据传输。', action: '查看进度' },
-  { id: 'd4-adas', stage: 'start', stageLabel: 'D4', icon: '驾', title: '智驾体验', reward: '成长值', type: '遥控泊车', mode: '系统自动', modeKey: 'auto', status: '方案调整', desc: '由车道居中 / 自适应巡航调整为遥控泊车，优先使用可回传的现有数据。', action: '体验功能' },
-  { id: 'd5-voice', stage: 'start', stageLabel: 'D5', icon: '控', title: '远程空调体验', reward: '成长值', type: 'APP 远控', mode: '系统自动', modeKey: 'auto', status: '方案调整', desc: '原语音导航 / 音乐 / 空调任务替换为 APP 远程开启空调，以可回传能力完成判定。', action: '打开远控' },
-  { id: 'd6-custom', stage: 'start', stageLabel: 'D6', icon: '哨', title: '哨兵模式体验', reward: '成长值', type: '个性化', mode: '系统自动', modeKey: 'auto', status: '方案调整', desc: '原氛围灯 / 驾驶模式任务替换为哨兵模式，以现有车联数据回传判定。', action: '查看指引' },
-  { id: 'd7-quiz', stage: 'start', stageLabel: 'D7', icon: '测', title: '新手小测', reward: '+50 积分', type: '问卷类', mode: '系统自动', modeKey: 'auto', status: '可复用', desc: '沿用现有问卷能力，完成 10 题并达到通过标准后发放积分。', action: '开始答题' },
-  { id: 'week1-energy', stage: 'week', stageLabel: 'WEEK 1', icon: '能', title: '能耗挑战周', reward: '周挑战奖励', type: '数据 / 截图', mode: '人工审核', modeKey: 'manual', status: '待确认', desc: '平均电耗达标；若车联数据可稳定获取则自动判定，否则上传行车管家截图。', action: '参与挑战' },
-  { id: 'week2-course', stage: 'week', stageLabel: 'WEEK 2', icon: '课', title: '会员体系小课', reward: '成长值', type: '视频学习', mode: '系统自动', modeKey: 'auto', status: '需开发', desc: '完播 5 分钟会员体系课程，复用单视频播放 / 阅读任务能力。', action: '开始学习' },
-  { id: 'week3-ugc', stage: 'week', stageLabel: 'WEEK 3', icon: '享', title: '隐藏功能探索赛', reward: '+200 积分', type: 'UGC 发布', mode: '人工审核', modeKey: 'manual', status: '可复用', desc: '发布功能探索攻略，内容审核通过后发放积分，沿用社区 UGC 能力。', action: '发布攻略' },
-  { id: 'week3-featured', stage: 'week', stageLabel: 'WEEK 3', icon: '精', title: '功能探索内容精选', reward: '+400 积分', type: '社区加精', mode: '人工审核', modeKey: 'manual', status: '可复用', desc: '攻略内容获得社区加精后发放额外奖励，奖励额度待与社区现有规则确认。', action: '查看进度' },
-  { id: 'week4-safe', stage: 'week', stageLabel: 'WEEK 4', icon: '安', title: '安全驾驶挑战赛', reward: '挑战奖励', type: '截图 / 评选', mode: '人工审核', modeKey: 'manual', status: '变通实现', desc: '安全得分或连续无急加急转挑战，以行车管家截图作为凭证，不展示具体排名。', action: '上传截图' },
-  { id: 'co-report', stage: 'co-create', stageLabel: 'D30', icon: '报', title: '30 天用车报告', reward: '成长值', type: '消息查看', mode: '系统自动', modeKey: 'auto', status: '接口依赖', desc: '在固定时间节点生成并推送 30 天用车报告，用户查看消息后完成任务。', action: '查看报告' },
-  { id: 'co-maintenance', stage: 'co-create', stageLabel: 'D30+', icon: '保', title: '首保打卡', reward: '首保权益', type: '首保提醒', mode: '系统自动', modeKey: 'auto', status: '可复用', desc: '变通方案为查看首保回厂提醒，减少对到店和评价数据的依赖。', action: '查看提醒' },
-  { id: 'co-creator', stage: 'co-create', stageLabel: 'D30–D90', icon: '达', title: 'NX7 达人认证', reward: '+1000 积分 + 勋章', type: '社区活跃', mode: '系统自动', modeKey: 'auto', status: '需开发', desc: '90 天内累计发布 5 篇有效内容，系统在周期内判定内容存在性并发放勋章。', action: '查看进度' },
-  { id: 'co-referral', stage: 'co-create', stageLabel: 'D30–D90', icon: '荐', title: '转介绍共创', reward: '试驾 ¥500 / 购车 ¥2000', type: '推荐购', mode: '系统自动', modeKey: 'auto', status: '需开发', desc: '基于推荐记录和 NX7 车主身份判定，推荐试驾与购车分别获得对应奖励。', action: '去推荐' },
-  { id: 'co-shop', stage: 'co-create', stageLabel: 'D30–D90', icon: '购', title: '积分首购任务', reward: '+100 / +300 积分', type: '商城购物', mode: '系统自动', modeKey: 'auto', status: '接口依赖', desc: '首次购买车品发放 100 积分，首次购买保养套餐发放 300 积分，需新商城回传数据。', action: '前往商城' },
-  { id: 'graduate', stage: 'graduate', stageLabel: 'D90', icon: '章', title: '90 天毕业礼', reward: '全勤证书 + 成长值', type: '固定节点', mode: '系统自动', modeKey: 'auto', status: '需开发', desc: '在提车后第 90 天定时触发，按任务完成情况发放全勤或普通毕业勋章。', action: '预览证书' }
+  { id: 'd0-bind', stage: 'start', stageLabel: 'D0', icon: 'carVerified', title: 'NX7 认证绑车首见礼', reward: '+300 积分', type: '建联', mode: '系统自动', modeKey: 'auto', status: '可复用', desc: '完成 NX7 认证绑车后发放首见礼；车型差异化奖励待后续能力完善。', action: '去认证' },
+  { id: 'd0-profile', stage: 'start', stageLabel: 'D0', icon: 'profile', title: '新手报到', reward: '+30 成长值', type: '资料填充', mode: '系统自动', modeKey: 'auto', status: '需开发', desc: '完善昵称、性别、城市三项基础资料，提交时校验完整性。', action: '完善资料' },
+  { id: 'd0-course', stage: 'start', stageLabel: 'D0', icon: 'video', title: '新手第一课', reward: '+20 成长值', type: '视频学习', mode: '系统自动', modeKey: 'auto', status: '需开发', desc: '完播要点视频即完成，方案 B 取消 3 题小测，降低实现成本。', action: '开始学习' },
+  { id: 'd1-cockpit', stage: 'start', stageLabel: 'D1', icon: 'settings', title: '座舱基础设置', reward: '奖励待确认', type: '图片上传', mode: '人工审核', modeKey: 'manual', status: '变通实现', desc: '原计划根据车机座椅、后视镜与账号设置回传判定；变通为拍照上传后人工审核。', action: '上传照片' },
+  { id: 'd3-energy', stage: 'start', stageLabel: 'D3', icon: 'charge', title: '补能打卡', reward: '+50 成长值', type: '首次充电', mode: '系统自动', modeKey: 'auto', status: '接口依赖', desc: '通过首次充电数据回传判定；需 APP 与大数据团队协同完成数据传输。', action: '查看进度' },
+  { id: 'd4-adas', stage: 'start', stageLabel: 'D4', icon: 'parking', title: '智驾体验', reward: '成长值', type: '遥控泊车', mode: '系统自动', modeKey: 'auto', status: '方案调整', desc: '由车道居中 / 自适应巡航调整为遥控泊车，优先使用可回传的现有数据。', action: '体验功能' },
+  { id: 'd5-voice', stage: 'start', stageLabel: 'D5', icon: 'temperature', title: '远程空调体验', reward: '成长值', type: 'APP 远控', mode: '系统自动', modeKey: 'auto', status: '方案调整', desc: '原语音导航 / 音乐 / 空调任务替换为 APP 远程开启空调，以可回传能力完成判定。', action: '打开远控' },
+  { id: 'd6-custom', stage: 'start', stageLabel: 'D6', icon: 'sentry', title: '哨兵模式体验', reward: '成长值', type: '个性化', mode: '系统自动', modeKey: 'auto', status: '方案调整', desc: '原氛围灯 / 驾驶模式任务替换为哨兵模式，以现有车联数据回传判定。', action: '查看指引' },
+  { id: 'd7-quiz', stage: 'start', stageLabel: 'D7', icon: 'quiz', title: '新手小测', reward: '+50 积分', type: '问卷类', mode: '系统自动', modeKey: 'auto', status: '可复用', desc: '沿用现有问卷能力，完成 10 题并达到通过标准后发放积分。', action: '开始答题' },
+  { id: 'week1-energy', stage: 'week', stageLabel: 'WEEK 1', icon: 'efficiency', title: '能耗挑战周', reward: '周挑战奖励', type: '数据 / 截图', mode: '人工审核', modeKey: 'manual', status: '待确认', desc: '平均电耗达标；若车联数据可稳定获取则自动判定，否则上传行车管家截图。', action: '参与挑战' },
+  { id: 'week2-course', stage: 'week', stageLabel: 'WEEK 2', icon: 'video', title: '会员体系小课', reward: '成长值', type: '视频学习', mode: '系统自动', modeKey: 'auto', status: '需开发', desc: '完播 5 分钟会员体系课程，复用单视频播放 / 阅读任务能力。', action: '开始学习' },
+  { id: 'week3-ugc', stage: 'week', stageLabel: 'WEEK 3', icon: 'explore', title: '隐藏功能探索赛', reward: '+200 积分', type: 'UGC 发布', mode: '人工审核', modeKey: 'manual', status: '可复用', desc: '发布功能探索攻略，内容审核通过后发放积分，沿用社区 UGC 能力。', action: '发布攻略' },
+  { id: 'week3-featured', stage: 'week', stageLabel: 'WEEK 3', icon: 'featured', title: '功能探索内容精选', reward: '+400 积分', type: '社区加精', mode: '人工审核', modeKey: 'manual', status: '可复用', desc: '攻略内容获得社区加精后发放额外奖励，奖励额度待与社区现有规则确认。', action: '查看进度' },
+  { id: 'week4-safe', stage: 'week', stageLabel: 'WEEK 4', icon: 'safety', title: '安全驾驶挑战赛', reward: '挑战奖励', type: '截图 / 评选', mode: '人工审核', modeKey: 'manual', status: '变通实现', desc: '安全得分或连续无急加急转挑战，以行车管家截图作为凭证，不展示具体排名。', action: '上传截图' },
+  { id: 'co-report', stage: 'co-create', stageLabel: 'D30', icon: 'report', title: '30 天用车报告', reward: '成长值', type: '消息查看', mode: '系统自动', modeKey: 'auto', status: '接口依赖', desc: '在固定时间节点生成并推送 30 天用车报告，用户查看消息后完成任务。', action: '查看报告' },
+  { id: 'co-maintenance', stage: 'co-create', stageLabel: 'D30+', icon: 'service', title: '首保打卡', reward: '首保权益', type: '首保提醒', mode: '系统自动', modeKey: 'auto', status: '可复用', desc: '变通方案为查看首保回厂提醒，减少对到店和评价数据的依赖。', action: '查看提醒' },
+  { id: 'co-creator', stage: 'co-create', stageLabel: 'D30–D90', icon: 'creator', title: 'NX7 达人认证', reward: '+1000 积分 + 勋章', type: '社区活跃', mode: '系统自动', modeKey: 'auto', status: '需开发', desc: '90 天内累计发布 5 篇有效内容，系统在周期内判定内容存在性并发放勋章。', action: '查看进度' },
+  { id: 'co-referral', stage: 'co-create', stageLabel: 'D30–D90', icon: 'referral', title: '转介绍共创', reward: '试驾 ¥500 / 购车 ¥2000', type: '推荐购', mode: '系统自动', modeKey: 'auto', status: '需开发', desc: '基于推荐记录和 NX7 车主身份判定，推荐试驾与购车分别获得对应奖励。', action: '去推荐' },
+  { id: 'co-shop', stage: 'co-create', stageLabel: 'D30–D90', icon: 'shopping', title: '积分首购任务', reward: '+100 / +300 积分', type: '商城购物', mode: '系统自动', modeKey: 'auto', status: '接口依赖', desc: '首次购买车品发放 100 积分，首次购买保养套餐发放 300 积分，需新商城回传数据。', action: '前往商城' },
+  { id: 'graduate', stage: 'graduate', stageLabel: 'D90', icon: 'graduation', title: '90 天毕业礼', reward: '全勤证书 + 成长值', type: '固定节点', mode: '系统自动', modeKey: 'auto', status: '需开发', desc: '在提车后第 90 天定时触发，按任务完成情况发放全勤或普通毕业勋章。', action: '预览证书' }
 ];
+
+const TASK_ICON_PATHS = {
+  carVerified: 'M4 16v3m16-3v3M5 11l1.5-4h5M4 16h16v-3a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3Zm3-2h.01m9.99 0h.01M14 6l2 2 4-4',
+  profile: 'M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm3 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm-3 5a3 3 0 0 1 6 0m2-7h3m-3 5h3',
+  video: 'M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm5 4 5 3-5 3V9Z',
+  settings: 'M6 3v5m0 4v9m6-18v10m0 4v4m6-18v3m0 4v11M6 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm6 5a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm6-7a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z',
+  charge: 'M6 6h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Zm16 4v4m-9-6-3 5h4l-3 3',
+  parking: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm4 14V7h4a2.5 2.5 0 1 1 0 5H9',
+  temperature: 'M12 3v18m-3-16 3 3 3-3m-6 14 3-3 3 3M4.2 7.5l15.6 9m-15.4-6 4.1-1.1-1.1-4.1m9.2 13.4-1.1-4.1 4.1-1.1M4.2 16.5l15.6-9m-15.4 6 4.1 1.1-1.1 4.1m9.2-13.4-1.1 4.1 4.1 1.1',
+  sentry: 'M3 12s3.5-5.5 9-5.5 9 5.5 9 5.5-3.5 5.5-9 5.5S3 12 3 12Zm9 2.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z',
+  quiz: 'M9 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3M9 3h6v4H9zM8 13l2 2 5-5m-7 8h8',
+  efficiency: 'M4 18a8 8 0 1 1 16 0H4Zm8-3 4-4M7 12l1 1m4-4v1m4 5h1',
+  explore: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm3.5 5.5-2 5-5 2 2-5 5-2Z',
+  featured: 'm12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z',
+  safety: 'M12 3c2.5 2 4.5 2.8 8 3v5c0 4.7-2.5 7.7-8 10-5.5-2.3-8-5.3-8-10V6c3.5-.2 5.5-1 8-3Zm-3.5 9 2.4 2.4 4.6-4.6',
+  report: 'M6 3h8l4 4v14H6V3Zm8 0v5h4m-9 9v-3m3 3v-6m3 6v-4',
+  service: 'M14.2 6.8a5 5 0 0 1 5.2-2.6l-3 3 .6 2.1 2.1.6 3-3a5 5 0 0 1-6.2 5.7L8 20.5a2.1 2.1 0 0 1-3-3l7.9-7.9a5 5 0 0 1 1.3-2.8Z',
+  creator: 'M12 3 15 5l3.5.4.9 3.4L22 12l-2.6 3.2-.9 3.4-3.5.4-3 2-3-2-3.5-.4-.9-3.4L2 12l2.6-3.2.9-3.4L9 5l3-2Zm-3 9 2 2 4-4',
+  referral: 'M6 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm12-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm0 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM8 11l8-4m-8 6 8 4',
+  shopping: 'M5 8h14l1 13H4L5 8Zm4 1V6a3 3 0 0 1 6 0v3',
+  graduation: 'm2 10 10-5 10 5-10 5-10-5Zm5 3v4c3 2.7 7 2.7 10 0v-4m5-3v6'
+};
 
 const CONFIRMATIONS = [
   { id: 'reward-model', module: '奖励规则', title: 'NX7 绑车是否配置差异化 300 积分', detail: '现有系统不支持单车型差异化奖励；可先沿用通用绑车奖励。', owner: '古跃华', due: '上线前', status: 'pending', note: '' },
@@ -236,7 +258,7 @@ function initH5() {
     list.innerHTML = rows.map(({ task, status, review }) => `
       <article class="task-card ${status}" data-task-open="${task.id}" tabindex="0" role="button" aria-label="${escapeHTML(task.title)}，${TASK_STATES[status]}">
         <span class="task-mode ${task.modeKey === 'manual' ? 'manual' : ''}" title="${escapeHTML(task.mode)}"></span>
-        <div class="task-icon">${status === 'completed' ? '✓' : escapeHTML(task.icon)}</div>
+        <div class="task-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="${TASK_ICON_PATHS[task.icon]}"/></svg></div>
         <div class="task-card-copy"><span>${escapeHTML(task.stageLabel)} · ${escapeHTML(task.type)}</span><h3>${escapeHTML(task.title)}</h3><p>${status === 'rejected' ? '驳回原因：' + escapeHTML(review.reason) : escapeHTML(task.desc)}</p></div>
         <div class="task-reward"><strong>${escapeHTML(task.reward)}</strong><span class="task-state ${status}">${status === 'todo' ? '查看任务' : TASK_STATES[status]}</span>${status === 'rejected' ? '<small>可重新提交</small>' : ''}</div>
       </article>`).join('');
@@ -368,8 +390,6 @@ function initH5() {
     state.legacy = state.legacy.filter(id => TASKS.some(task => task.id === id && task.modeKey === 'manual'));
     saveActivity(state, '自动任务进度已重置', render);
   });
-  $('#benefitDemo')?.addEventListener('click', () => showToast('权益中心为业务系统跳转示意'));
-  $('#profileDemo')?.addEventListener('click', () => showToast('个人中心为 APP 原生页跳转示意'));
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeTask(); });
   window.addEventListener('storage', event => {
     if (event.key !== storageKeys.ownerActivity) return;
@@ -700,7 +720,7 @@ function initFeatures() {
     const query = ($('#featureSearch').value || '').trim().toLowerCase();
     const domain = $('#featureDomain').value;
     const rows = FEATURES.filter(item => (domain === 'all' || item[0] === domain) && item.join('').toLowerCase().includes(query));
-    $('#featureBody').innerHTML = rows.map((item, index) => `<tr><td>${String(index + 1).padStart(2, '0')}</td><td><span class="table-tag">${escapeHTML(item[0])}</span></td><td><strong>${escapeHTML(item[1])}</strong></td><td>${escapeHTML(item[2])}</td><td>${escapeHTML(item[3])}</td><td><span class="done-badge">已完成</span></td></tr>`).join('');
+    $('#featureBody').innerHTML = rows.map((item, index) => `<tr><td>${String(index + 1).padStart(2, '0')}</td><td><span class="table-tag">${escapeHTML(item[0])}</span></td><td><strong>${escapeHTML(item[1])}</strong></td><td>${escapeHTML(item[2])}</td><td>${escapeHTML(item[3])}</td><td><span class="done-badge">产品原型已完成</span></td></tr>`).join('');
     $('#featureSummary').innerHTML = `<article><strong>${FEATURES.length}</strong><span>全部功能</span></article><article><strong>${domains.length}</strong><span>功能域</span></article><article><strong>${rows.length}</strong><span>当前筛选结果</span></article><article><strong>V1.1</strong><span>交付版本</span></article>`;
   };
   $('#featureSearch').addEventListener('input', render);
