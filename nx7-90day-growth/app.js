@@ -255,6 +255,18 @@ const H5_WEEK_BY_GROUP = {
 function initH5() {
   const list = $('#h5TaskList');
   if (!list) return;
+
+  // URL-provided vehicle model supports the prototype's two entry states.
+  const vehicleModel = new URLSearchParams(window.location.search).get('vehicleModel');
+  if (vehicleModel !== null && vehicleModel.trim().toUpperCase() !== 'NX7') {
+    const eligibilityDialog = $('#ownerEligibilityDialog');
+    eligibilityDialog.addEventListener('cancel', event => event.preventDefault());
+    eligibilityDialog.addEventListener('close', () => window.location.replace('./index.html'));
+    eligibilityDialog.showModal();
+    return;
+  }
+
+  $('.h5-shell').hidden = false;
   const h5TaskWeeks = new Map(TASKS
     .filter(task => task.id !== 'co-report')
     .map(task => [task.id, H5_WEEK_BY_GROUP[task.stage === 'week' ? task.stageLabel : task.stage]]));

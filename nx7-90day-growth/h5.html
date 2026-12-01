@@ -7,10 +7,10 @@
   <meta name="description" content="NX7 车主 90 天成长计划 H5">
   <title>NX7 · 90 天成长计划</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./styles.css?v=4">
+  <link rel="stylesheet" href="./styles.css?v=5">
 </head>
 <body class="h5-page" data-page="h5">
-  <div class="h5-shell">
+  <div class="h5-shell" hidden>
     <header class="h5-header">
       <a class="h5-logo" href="./index.html" aria-label="返回项目首页"><span>N</span><b>NX7</b></a>
       <nav class="h5-utils" aria-label="资料入口">
@@ -63,6 +63,14 @@
     </main>
   </div>
 
+  <dialog class="owner-eligibility-dialog" id="ownerEligibilityDialog" aria-labelledby="ownerEligibilityTitle" aria-describedby="ownerEligibilityMessage">
+    <h2 id="ownerEligibilityTitle">温馨提示</h2>
+    <p id="ownerEligibilityMessage">本次活动仅限NX7车主</p>
+    <form method="dialog">
+      <button class="primary-action" type="submit" autofocus>知道了</button>
+    </form>
+  </dialog>
+
   <div class="dialog-layer" id="taskDialog" aria-hidden="true">
     <div class="dialog-card task-dialog-card" role="dialog" aria-modal="true" aria-labelledby="taskDialogTitle">
       <button class="dialog-close" id="taskDialogClose" type="button" aria-label="关闭">×</button>
@@ -70,6 +78,6 @@
     </div>
   </div>
   <div class="toast" id="toast" role="status"></div>
-  <script src="./app.js?v=4"></script>
+  <script src="./app.js?v=5"></script>
 </body>
 </html>
