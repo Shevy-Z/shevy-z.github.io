@@ -7,7 +7,7 @@
   <meta name="description" content="NX7 车主 90 天成长计划 H5">
   <title>NX7 · 90 天成长计划</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./styles.css?v=7">
+  <link rel="stylesheet" href="./styles.css?v=8">
 </head>
 <body class="h5-page" data-page="h5">
   <div class="h5-shell" hidden>
@@ -40,22 +40,25 @@
       </section>
 
       <section class="h5-content">
-        <div class="h5-preview-controls">
-          <fieldset class="h5-preview-options" id="h5WeekOptions">
-            <legend>周状态</legend>
-            <button type="button" data-week-mode="first">仅第一周开启</button>
-            <button type="button" data-week-mode="all">全部开启</button>
-          </fieldset>
-          <fieldset class="h5-preview-options" id="h5TaskOptions">
-            <legend>任务状态</legend>
-            <button type="button" data-task-mode="todo">未完成</button>
-            <button type="button" data-task-mode="claim">待领取</button>
-            <button type="button" data-task-mode="completed">已完成</button>
-          </fieldset>
-        </div>
         <div class="section-intro">
           <div><p class="eyebrow">成长地图</p><h2 id="weeklyTasksHeading">每周任务</h2></div>
-          <button class="quiet-button" id="resetProgress" type="button">重置自动任务</button>
+          <details class="h5-preview-controls">
+            <summary>演示设置</summary>
+            <div class="h5-preview-options">
+              <label for="h5WeekOptions">周状态</label>
+              <select id="h5WeekOptions">
+                <option value="first">仅第一周开启</option>
+                <option value="all">全部开启</option>
+              </select>
+              <label for="h5TaskOptions">任务状态</label>
+              <select id="h5TaskOptions">
+                <option value="todo">未完成</option>
+                <option value="claim">待领取</option>
+                <option value="completed">已完成</option>
+              </select>
+              <button class="quiet-button" id="resetProgress" type="button">重置自动任务</button>
+            </div>
+          </details>
         </div>
 
         <article class="daily-feature" hidden>
@@ -96,6 +99,6 @@
     </div>
   </div>
   <div class="toast" id="toast" role="status"></div>
-  <script src="./app.js?v=7"></script>
+  <script src="./app.js?v=8"></script>
 </body>
 </html>

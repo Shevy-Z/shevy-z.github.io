@@ -18,8 +18,41 @@ const TASKS = [
   { id: 'co-creator', stage: 'co-create', stageLabel: 'D30–D90', icon: 'creator', title: 'NX7 达人认证', reward: '+1000 积分 + 勋章', type: '社区活跃', mode: '系统自动', modeKey: 'auto', status: '需开发', desc: '90 天内累计发布 5 篇有效内容，系统在周期内判定内容存在性并发放勋章。', action: '查看进度' },
   { id: 'co-referral', stage: 'co-create', stageLabel: 'D30–D90', icon: 'referral', title: '转介绍共创', reward: '试驾 ¥500 / 购车 ¥2000', type: '推荐购', mode: '系统自动', modeKey: 'auto', status: '需开发', desc: '基于推荐记录和 NX7 车主身份判定，推荐试驾与购车分别获得对应奖励。', action: '去推荐' },
   { id: 'co-shop', stage: 'co-create', stageLabel: 'D30–D90', icon: 'shopping', title: '积分首购任务', reward: '+100 / +300 积分', type: '商城购物', mode: '系统自动', modeKey: 'auto', status: '接口依赖', desc: '首次购买车品发放 100 积分，首次购买保养套餐发放 300 积分，需新商城回传数据。', action: '前往商城' },
-  { id: 'graduate', stage: 'graduate', stageLabel: 'D90', icon: 'graduation', title: '90 天毕业礼', reward: '全勤证书 + 成长值', type: '固定节点', mode: '系统自动', modeKey: 'auto', status: '需开发', desc: '在提车后第 90 天定时触发，按任务完成情况发放全勤或普通毕业勋章。', action: '预览证书' }
+  { id: 'graduate', stage: 'graduate', stageLabel: 'D90', icon: 'graduation', title: '90 天毕业礼', reward: '全勤证书 + 成长值', type: '固定节点', mode: '系统自动', modeKey: 'auto', status: '需开发', desc: '在提车后第 90 天定时触发，按任务完成情况发放全勤或普通毕业勋章。', action: '预览证书' },
+  { id: 'd3-callback', stage: 'start', stageLabel: 'D3', icon: 'profile', title: '新手启航电话回访', reward: '+10成长值', type: '电话回访', mode: '人工审核', modeKey: 'manual', status: '可复用', desc: '电话回访确认后发放', action: '查看回访' },
+  { id: 'd2-course', stage: 'start', stageLabel: 'D2', icon: 'video', title: '视频+答题', reward: '+10成长值', type: '视频学习', mode: '系统自动', modeKey: 'auto', status: '需开发', desc: '完播视频后发放', action: '开始学习' },
+  { id: 'week1-energy-rank', stage: 'week', stageLabel: 'WEEK 1', icon: 'efficiency', title: '能耗排名前 10%', reward: '+50成长值', type: '排名', mode: '人工审核', modeKey: 'manual', status: '变通实现', desc: '达到能耗前10%后发放', action: '查看排名任务' },
+  { id: 'week4-safe-rank', stage: 'week', stageLabel: 'WEEK 4', icon: 'safety', title: '安全得分前 20%', reward: '+50成长值', type: '排名', mode: '人工审核', modeKey: 'manual', status: '变通实现', desc: '安全得分排名赛前20%发放', action: '查看排名任务' },
+  { id: 'co-advanced', stage: 'co-create', stageLabel: 'D30+', icon: 'video', title: '进阶学堂', reward: '+50成长值', type: '视频学习', mode: '系统自动', modeKey: 'auto', status: '需开发', desc: '完播视频后发放', action: '开始学习' }
 ];
+
+// 腾讯文档「最终规则(副本)」的最终任务名称、任务奖励与最终任务完成条件，按表格行顺序。
+const H5_TASK_COPY = {
+  'd0-bind': ['绑定 APP · 首见礼', '+300积分', '完成绑车后可领取'],
+  'd0-profile': ['新手报到', '+30成长值', '完善昵称、性别、城市满3项'],
+  'd0-course': ['新手第一课', '+20成长值', '完播视频后发放'],
+  'd3-callback': ['新手启航电话回访', '+10成长值', '电话回访确认后发放'],
+  'd1-cockpit': ['座舱基础设置', '+10成长值', '上传车机照片审核后发放'],
+  'd2-course': ['视频+答题', '+10成长值', '完播视频后发放'],
+  'd3-energy': ['补能打卡', '+50成长值', '首次充电后发放'],
+  'd4-adas': ['智驾体验', '+50成长值', '完成遥控泊车后发放'],
+  'd5-voice': ['语音互动', '+30成长值', '操作远程开空调功能后发放'],
+  'd6-custom': ['个性化\n氛围灯 / 驾驶模式', '+20成长值', '操作远程开启哨兵模式后发放'],
+  'd7-quiz': ['新手小测', '+50积分', '完成问卷答题后发放'],
+  'week1-energy': ['能耗挑战周 · 平均电耗达标', '+30成长值', '上传能耗图片审核后发放'],
+  'week1-energy-rank': ['能耗排名前 10%', '+50成长值', '达到能耗前10%后发放'],
+  'week2-course': ['会员体系小课', '+20成长值', '完播视频后发放'],
+  'week3-ugc': ['攻略投稿', '+200积分', '社区投稿审核通过后发放'],
+  'week3-featured': ['功能探索 UGC内容精选', '加精 +400积分', '社区投稿评精选后发放'],
+  'week4-safe': ['7 天无急加急转', '+30成长值', '上传行车管家截图审核后发放'],
+  'week4-safe-rank': ['安全得分前 20%', '+50成长值', '安全得分排名赛前20%发放'],
+  'co-maintenance': ['首保打卡', '+300积分', '首保回厂提醒信息查看后发放'],
+  'co-advanced': ['进阶学堂', '+50成长值', '完播视频后发放'],
+  'co-creator': ['达人认证', '+1000积分+达人勋章', '90天内发帖≥5篇发放'],
+  'co-referral': ['转介绍共创', '试驾500元/购车2000元', '推荐购车后发放（积分？）'],
+  'co-shop': ['积分首购任务', '购物100积分+套餐300积分', '使用积分下单后发放'],
+  graduate: ['90 天毕业礼', '勋章', '90天到期发放']
+};
 
 const TASK_ICON_PATHS = {
   carVerified: 'M4 16v3m16-3v3M5 11l1.5-4h5M4 16h16v-3a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3Zm3-2h.01m9.99 0h.01M14 6l2 2 4-4',
@@ -207,8 +240,9 @@ function taskState(owner, task, state, reviews) {
 
 function rewardTotals(tasks) {
   return tasks.reduce((total, { task }) => {
-    if (task.id !== 'co-shop') total.points += Number(task.reward.match(/\+(\d+) 积分/)?.[1] || 0);
-    total.growth += Number(task.reward.match(/\+(\d+) 成长值/)?.[1] || 0);
+    const reward = H5_TASK_COPY[task.id]?.[1] ?? task.reward;
+    if (task.id !== 'co-shop') total.points += Number(reward.match(/\+(\d+)\s*积分/)?.[1] || 0);
+    total.growth += Number(reward.match(/\+(\d+)\s*成长值/)?.[1] || 0);
     return total;
   }, { points: 0, growth: 0 });
 }
@@ -274,12 +308,15 @@ function initH5() {
   }
 
   $('.h5-shell').hidden = false;
-  const h5TaskWeeks = new Map(TASKS
-    .filter(task => task.id !== 'co-report')
+  const h5Tasks = new Map(Object.entries(H5_TASK_COPY).map(([id, [title, reward, desc]]) => [
+    id, { ...TASKS.find(task => task.id === id), title, reward, desc }
+  ]));
+  const h5TaskWeeks = new Map([...h5Tasks.values()]
     .map(task => [task.id, H5_WEEK_BY_GROUP[task.stage === 'week' ? task.stageLabel : task.stage]]));
   const weekButtons = $$('#stageTabs [data-week]');
-  const weekModeButtons = $$('#h5WeekOptions [data-week-mode]');
-  const taskModeButtons = $$('#h5TaskOptions [data-task-mode]');
+  const previewControls = $('.h5-preview-controls');
+  const weekOptions = $('#h5WeekOptions');
+  const taskOptions = $('#h5TaskOptions');
   let preview = { ...H5_DEFAULT_PREVIEW, ...readJSON(storageKeys.h5Preview, {}) };
   const lastUnlockedWeek = () => preview.weeks === 'all' ? weekButtons.length : 1;
   const savePreview = () => writeJSON(storageKeys.h5Preview, preview);
@@ -306,13 +343,13 @@ function initH5() {
 
   const render = () => {
     const selectedWeek = Math.max(1, Math.min(lastUnlockedWeek(), preview.week));
-    const visibleTasks = TASKS.filter(task => h5TaskWeeks.has(task.id)).map(task => ({
+    const visibleTasks = [...h5Tasks.values()].map(task => ({
       task, status: preview.claimed.includes(task.id) ? 'completed' : preview.taskMode
     }));
     const rows = visibleTasks.filter(({ task }) => h5TaskWeeks.get(task.id) === selectedWeek);
     const weekName = weekButtons[selectedWeek - 1].textContent;
-    weekModeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.weekMode === preview.weeks)));
-    taskModeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.taskMode === preview.taskMode)));
+    weekOptions.value = preview.weeks;
+    taskOptions.value = preview.taskMode;
     weekButtons.forEach(button => {
       const week = Number(button.dataset.week);
       button.setAttribute('aria-current', String(week === selectedWeek));
@@ -331,9 +368,8 @@ function initH5() {
     }
     list.innerHTML = rows.map(({ task, status }) => `
       <article class="task-card ${status}" data-task-id="${task.id}">
-        <span class="task-mode ${task.modeKey === 'manual' ? 'manual' : ''}" title="${escapeHTML(task.mode)}"></span>
         <div class="task-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="${TASK_ICON_PATHS[task.icon]}"/></svg></div>
-        <div class="task-card-copy"><span>${weekName} · ${escapeHTML(task.type)}</span><h3>${escapeHTML(task.title)}</h3><p>${escapeHTML(task.desc)}</p></div>
+        <div class="task-card-copy"><h3>${escapeHTML(task.title)}</h3><p>${escapeHTML(task.desc)}</p></div>
         <div class="task-reward"><strong>${escapeHTML(task.reward)}</strong>${taskAction({ task, status })}</div>
       </article>`).join('');
     const completed = visibleTasks.filter(({ status }) => status === 'completed');
@@ -352,7 +388,8 @@ function initH5() {
   const openTask = id => {
     const week = h5TaskWeeks.get(id);
     if (!week || week > lastUnlockedWeek()) return;
-    const { task, status, review } = demoSnapshot().tasks.find(item => item.task.id === id);
+    const task = h5Tasks.get(id);
+    const { status, review } = demoSnapshot().tasks.find(item => item.task.id === id);
     const weekName = weekButtons[week - 1].textContent;
     openedTaskId = id;
     const manual = task.modeKey === 'manual';
@@ -454,19 +491,21 @@ function initH5() {
     render();
   };
 
-  weekModeButtons.forEach(button => button.addEventListener('click', () => {
-    preview.weeks = button.dataset.weekMode;
+  weekOptions.addEventListener('change', () => {
+    preview.weeks = weekOptions.value;
     if (preview.weeks === 'first') preview.week = 1;
     savePreview();
     render();
-  }));
-  taskModeButtons.forEach(button => button.addEventListener('click', () => {
-    if (preview.taskMode === button.dataset.taskMode) return;
-    preview.taskMode = button.dataset.taskMode;
+  });
+  taskOptions.addEventListener('change', () => {
+    preview.taskMode = taskOptions.value;
     preview.claimed = [];
     savePreview();
     render();
-  }));
+  });
+  document.addEventListener('click', event => {
+    if (previewControls.open && !previewControls.contains(event.target)) previewControls.open = false;
+  });
   weekButtons.forEach(button => button.addEventListener('click', () => {
     syncCalendar();
     const week = Number(button.dataset.week);
@@ -485,7 +524,7 @@ function initH5() {
     preview.claimed = [...preview.claimed, id];
     savePreview();
     render();
-    const task = TASKS.find(item => item.id === id);
+    const task = h5Tasks.get(id);
     const { points, growth } = rewardTotals([{ task }]);
     showToast(points || growth ? `领取成功 · ${points ? `${points} 积分` : `${growth} 成长值`}` : '领取成功');
   };
@@ -506,7 +545,14 @@ function initH5() {
       render();
     });
   });
-  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeTask(); });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    if (previewControls.open) {
+      previewControls.open = false;
+      $('summary', previewControls).focus();
+    }
+    closeTask();
+  });
   window.addEventListener('storage', event => {
     if (event.key === storageKeys.h5Preview) {
       preview = { ...H5_DEFAULT_PREVIEW, ...readJSON(storageKeys.h5Preview, {}) };
@@ -528,7 +574,7 @@ function initH5() {
   if (params.has('task')) {
     const id = params.get('task');
     const week = h5TaskWeeks.get(id);
-    const task = TASKS.find(item => item.id === id);
+    const task = h5Tasks.get(id);
     const destination = $('#h5TaskDestination');
     const content = $('#h5TaskDestinationContent');
     $('#h5ActivityView').hidden = true;
