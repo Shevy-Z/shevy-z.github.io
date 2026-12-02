@@ -28,8 +28,8 @@ const TASKS = [
 
 // 腾讯文档「最终规则(副本)」的最终任务名称、任务奖励与最终任务完成条件，按表格行顺序。
 const H5_TASK_COPY = {
-  'd0-bind': ['绑定 APP · 首见礼', '+300积分', '完成绑车后可领取'],
-  'd0-profile': ['新手报到', '+30成长值', '完善昵称、性别、城市满3项'],
+  'd0-bind': ['绑定 APP · 首见礼', '+300积分', '完成认证后可领取'],
+  'd0-profile': ['新手报到', '+30成长值', '完善昵称、性别、我的地址满3项'],
   'd0-course': ['新手第一课', '+20成长值', '完播视频后发放'],
   'd3-callback': ['新手启航电话回访', '+10成长值', '电话回访确认后发放'],
   'd1-cockpit': ['座舱基础设置', '+10成长值', '上传车机照片审核后发放'],
@@ -51,8 +51,47 @@ const H5_TASK_COPY = {
   'co-creator': ['达人认证', '+1000积分+达人勋章', '90天内发帖≥5篇发放'],
   'co-referral': ['转介绍共创', '试驾500元/购车2000元', '推荐购车后发放（积分？）'],
   'co-shop': ['积分首购任务', '购物100积分+套餐300积分', '使用积分下单后发放'],
-  graduate: ['90 天毕业礼', '勋章', '90天到期发放']
+  graduate: ['90 天毕业礼', '勋章+成长值', '90天到期发放']
 };
+
+const H5_TASK_GUIDES = {
+  'd0-bind': '打开东风日产 APP 的「绑定车辆」，扫描车机二维码或手动填写绑定信息，按页面提示完成车主认证。',
+  'd0-profile': '打开 APP「个人信息」或小程序「用户信息」，补齐昵称、性别和地址。小程序的地址入口叫「收货地址」。',
+  'd0-course': '打开新手第一课，播放任务视频至结束。',
+  'd3-callback': '接听新手启航电话回访，并按工作人员提示完成确认。回访确认后发放奖励。',
+  'd1-cockpit': '完成座舱基础设置后，拍摄能看清车机设置的照片，在任务记录中提交审核。',
+  'd2-course': '打开任务对应的视频并播放至结束。',
+  'd3-energy': '完成车辆首次充电，等待充电记录回传。',
+  'd4-adas': '使用车辆遥控泊车功能完成一次遥控泊车。',
+  'd5-voice': '使用远程控车功能开启车辆空调。',
+  'd6-custom': '使用远程控车功能开启哨兵模式。',
+  'd7-quiz': '打开新手小测问卷，完成全部题目并提交。',
+  'week1-energy': '保存能清楚显示平均电耗的图片，在任务记录中提交审核。',
+  'week1-energy-rank': '参加能耗挑战，等待活动方核定排名。能耗达到前 10% 后发放奖励。',
+  'week2-course': '打开会员体系小课，播放课程视频至结束。',
+  'week3-ugc': '在社区发布你的功能探索攻略，等待投稿审核通过。',
+  'week3-featured': '发布功能探索攻略，等待社区将投稿评为精选。',
+  'week4-safe': '在东风日产 APP 的「行车管家」查看急加速和急转弯记录，截取能展示 7 天记录的页面，在任务记录中提交审核。',
+  'week4-safe-rank': '参加安全驾驶排名赛，等待活动方核定安全得分排名。进入前 20% 后发放奖励。',
+  'co-maintenance': '查看东风日产发送的首保回厂提醒信息。',
+  'co-advanced': '打开进阶学堂，播放任务要求的 3 期课程视频至结束。',
+  'co-creator': '在 90 天活动期内，在社区发布至少 5 篇帖子。',
+  'co-referral': '通过推荐购入口发起推荐，待被推荐人完成购车后，由活动方核定奖励。',
+  'co-shop': '在商城用积分下单购买车品或保养套餐，等待订单数据回传。',
+  graduate: '等待 90 天活动到期，奖励按活动规则发放。'
+};
+
+const H5_NO_JUMP_TASKS = new Set([
+  'd3-callback', 'd1-cockpit', 'd3-energy', 'week1-energy', 'week1-energy-rank', 'co-maintenance', 'graduate'
+]);
+const H5_PROOF_TASKS = new Set(['d1-cockpit', 'week1-energy', 'week4-safe']);
+const H5_JUMPS = {
+  'd0-bind': { app: 'preview', mini: 'app-toast' },
+  'd0-profile': { app: 'preview', mini: 'preview' },
+  'week4-safe': { app: 'pending', mini: 'none' }
+};
+const H5_PLATFORM_NAMES = { app: 'APP', mini: '小程序' };
+const H5_TARGET_TITLES = { 'd0-bind': { app: '绑定车辆' }, 'd0-profile': { app: '个人信息', mini: '用户信息' } };
 
 const TASK_ICON_PATHS = {
   carVerified: 'M4 16v3m16-3v3M5 11l1.5-4h5M4 16h16v-3a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3Zm3-2h.01m9.99 0h.01M14 6l2 2 4-4',
@@ -327,6 +366,15 @@ function initH5() {
   const elapsedDay = () => 1 + Math.max(0, Math.floor((Date.parse(todayInShanghai()) - Date.parse(firstVisit)) / 86400000));
   let day = elapsedDay();
   const dialog = $('#taskDialog');
+  const guideDialog = $('#h5GuideDialog');
+  const guidePlatform = $('#h5GuidePlatform');
+  const guideAction = $('#h5GuideAction');
+  const guideNotice = $('#h5GuideNotice');
+  const platformParam = params.get('platform');
+  const fixedPlatform = Object.hasOwn(H5_PLATFORM_NAMES, platformParam) ? platformParam
+    : window.__wxjs_environment === 'miniprogram' ? 'mini' : null;
+  guidePlatform.value = fixedPlatform || 'app';
+  let guideTask = null;
   const dailyFeature = $('.daily-feature');
   const dailyTaskAction = $('#dailyTaskAction');
   let openedTaskId = null;
@@ -338,8 +386,54 @@ function initH5() {
   const taskAction = ({ task, status }) => {
     if (status === 'completed') return '<span class="task-done">已完成</span>';
     if (status === 'claim') return `<button class="task-card-action" type="button" data-claim-task="${task.id}">立即领取</button>`;
-    return `<a class="task-card-action" href="./h5.html?task=${task.id}">去完成</a>`;
+    return `<button class="task-card-action" type="button" data-guide-task="${task.id}">查看任务</button>`;
   };
+
+  const guideJump = () => H5_NO_JUMP_TASKS.has(guideTask.id) ? 'none'
+    : H5_JUMPS[guideTask.id]?.[guidePlatform.value] || 'pending';
+
+  const updateGuideAction = () => {
+    guideNotice.hidden = true;
+    guideNotice.textContent = '';
+    guideAction.textContent = guideJump() === 'none' ? '我知道了' : '去完成';
+    if (guideTask.id === 'week4-safe' && guidePlatform.value === 'mini') {
+      guideNotice.textContent = '请到东风日产 APP 的「行车管家」查看记录并截图，随后回到活动任务记录提交凭证。';
+      guideNotice.hidden = false;
+    }
+  };
+
+  const openGuide = event => {
+    const trigger = event.target.closest('[data-guide-task]');
+    if (!trigger) return;
+    const task = h5Tasks.get(trigger.dataset.guideTask);
+    if (!task || h5TaskWeeks.get(task.id) > lastUnlockedWeek()) return;
+    guideTask = task;
+    $('#h5GuideTitle').textContent = task.title;
+    $('#h5GuideInstructions').textContent = H5_TASK_GUIDES[task.id];
+    $('#h5GuideCondition').textContent = task.desc;
+    const proof = $('#h5GuideProof');
+    proof.hidden = !H5_PROOF_TASKS.has(task.id);
+    proof.href = `./h5.html?task=${task.id}`;
+    $('#h5GuidePlatformLabel').hidden = Boolean(fixedPlatform) || !H5_JUMPS[task.id];
+    updateGuideAction();
+    guideDialog.showModal();
+  };
+
+  guidePlatform.addEventListener('change', updateGuideAction);
+  guideAction.addEventListener('click', () => {
+    const jump = guideJump();
+    if (jump === 'pending') {
+      guideNotice.textContent = '此任务的跳转页面待提供。';
+      guideNotice.hidden = false;
+      return;
+    }
+    guideDialog.close();
+    if (jump === 'preview') {
+      window.location.assign(`./h5.html?task=${guideTask.id}&target=${guidePlatform.value}`);
+    } else if (jump === 'app-toast') {
+      showToast('请前往东风日产 APP 完成认证');
+    }
+  });
 
   const render = () => {
     const selectedWeek = Math.max(1, Math.min(lastUnlockedWeek(), preview.week));
@@ -530,6 +624,8 @@ function initH5() {
   };
   list.addEventListener('click', claimTask);
   dailyTaskAction.addEventListener('click', claimTask);
+  list.addEventListener('click', openGuide);
+  dailyTaskAction.addEventListener('click', openGuide);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) syncCalendar(); });
   setInterval(syncCalendar, 60_000);
   $('#taskDialogClose').addEventListener('click', closeTask);
@@ -581,6 +677,24 @@ function initH5() {
     destination.hidden = false;
     if (!task || !week || week > lastUnlockedWeek()) {
       content.innerHTML = `<h1>${week ? '敬请期待' : '任务暂不可用'}</h1>`;
+      return;
+    }
+    const target = params.get('target');
+    const targetTitle = H5_TARGET_TITLES[id]?.[target];
+    if (targetTitle) {
+      document.title = `${targetTitle} · NX7 成长计划`;
+      const targetPreview = id === 'd0-bind'
+        ? '<img class="h5-target-screen" src="./guide-bind-app.jpg" width="1080" height="2341" alt="APP 绑定车辆页，提供扫码绑车和手动填写两种方式">'
+        : `<dl class="h5-target-profile">
+            <div><dt>昵称</dt><dd>示例车主</dd></div>
+            <div><dt>性别</dt><dd>待填写</dd></div>
+            <div><dt>${target === 'mini' ? '收货地址' : '我的地址'}</dt><dd>待填写</dd></div>
+          </dl>`;
+      content.innerHTML = `
+        <p class="eyebrow">${H5_PLATFORM_NAMES[target]} 页面演示</p>
+        <h1>${targetTitle}</h1>
+        ${targetPreview}
+        <p>正式跳转链接待提供。</p>`;
       return;
     }
     document.title = `${task.title} · NX7 成长计划`;

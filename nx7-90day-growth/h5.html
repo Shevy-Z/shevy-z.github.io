@@ -7,7 +7,7 @@
   <meta name="description" content="NX7 车主 90 天成长计划 H5">
   <title>NX7 · 90 天成长计划</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./styles.css?v=9">
+  <link rel="stylesheet" href="./styles.css?v=10">
 </head>
 <body class="h5-page" data-page="h5">
   <div class="h5-shell" hidden>
@@ -90,6 +90,31 @@
     </form>
   </dialog>
 
+  <dialog class="h5-guide-dialog" id="h5GuideDialog" aria-labelledby="h5GuideTitle">
+    <header class="h5-guide-header">
+      <p>任务说明</p>
+      <h2 id="h5GuideTitle"></h2>
+      <form method="dialog"><button class="dialog-close" type="submit" aria-label="关闭任务说明">×</button></form>
+    </header>
+    <div class="h5-guide-body">
+      <h3>完成指引</h3>
+      <p id="h5GuideInstructions"></p>
+      <h3>达标条件</h3>
+      <p id="h5GuideCondition"></p>
+      <a class="h5-guide-proof" id="h5GuideProof" hidden>查看任务记录 / 提交凭证</a>
+      <p class="h5-guide-notice" id="h5GuideNotice" role="status" hidden></p>
+    </div>
+    <footer class="h5-guide-footer">
+      <label id="h5GuidePlatformLabel" hidden>演示端
+        <select id="h5GuidePlatform">
+          <option value="app">APP</option>
+          <option value="mini">小程序</option>
+        </select>
+      </label>
+      <button class="primary-action" id="h5GuideAction" type="button"></button>
+    </footer>
+  </dialog>
+
   <div class="dialog-layer" id="taskDialog" aria-hidden="true">
     <div class="dialog-card task-dialog-card" role="dialog" aria-modal="true" aria-labelledby="taskDialogTitle">
       <button class="dialog-close" id="taskDialogClose" type="button" aria-label="关闭">×</button>
@@ -97,6 +122,6 @@
     </div>
   </div>
   <div class="toast" id="toast" role="status"></div>
-  <script src="./app.js?v=8"></script>
+  <script src="./app.js?v=10"></script>
 </body>
 </html>
