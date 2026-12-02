@@ -169,6 +169,8 @@ const storageKeys = {
   h5FirstVisit: 'nx7-90day-h5-first-visit-v1',
   h5Preview: 'nx7-90day-h5-preview-v1'
 };
+const REVIEW_IMAGE_MAX_MB = 3;
+const REVIEW_IMAGE_MAX_BYTES = REVIEW_IMAGE_MAX_MB * 1024 * 1024;
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
@@ -181,6 +183,30 @@ function readJSON(key, fallback) {
 function writeJSON(key, value) {
   try { localStorage.setItem(key, JSON.stringify(value)); return true; }
   catch { return false; }
+}
+
+function reviewImageTransaction(mode, operation) {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open('nx7-90day-review-images', 1);
+    request.onupgradeneeded = () => request.result.createObjectStore('images');
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const database = request.result;
+      try {
+        const transaction = database.transaction('images', mode);
+        const result = operation(transaction.objectStore('images'));
+        transaction.oncomplete = () => { database.close(); resolve(result.result); };
+        transaction.onabort = () => { database.close(); reject(transaction.error); };
+      } catch (error) {
+        database.close();
+        reject(error);
+      }
+    };
+  });
+}
+
+function removeReviewImage(key) {
+  if (key) reviewImageTransaction('readwrite', images => images.delete(key)).catch(() => {});
 }
 
 function escapeHTML(value = '') {
@@ -583,7 +609,7 @@ function initH5() {
   const renderSubmission = (task, retry) => {
     $('#taskDialogBody').innerHTML = `
       <h2 id="taskDialogTitle">${retry ? '重新做任务' : '提交任务凭证'}</h2>
-      <p>${escapeHTML(task.title)} · 请填写凭证说明或上传图片（最大 1 MB）。</p>
+      <p>${escapeHTML(task.title)} · 请填写凭证说明或上传图片（最大 ${REVIEW_IMAGE_MAX_MB} MB）。</p>
       <form class="review-form" id="taskSubmission">
         <label>凭证说明<textarea name="proof" rows="3" maxlength="500" placeholder="填写完成情况或提供作品链接"></textarea></label>
         <label>照片或截图<input name="image" type="file" accept="image/jpeg,image/png,image/webp"></label>
@@ -612,30 +638,36 @@ function initH5() {
     const fail = message => { error.textContent = message; error.hidden = false; };
     if (options.requireImage && !hasImage) return fail('请先上传图片。');
     if (!proof && !hasImage) return fail('请填写凭证说明或上传图片。');
-    if (hasImage && (file.size > 1024 * 1024 || !['image/jpeg', 'image/png', 'image/webp'].includes(file.type))) {
-      return fail('请选择 1 MB 以内的 JPG、PNG 或 WebP 图片。');
+    if (hasImage && (file.size > REVIEW_IMAGE_MAX_BYTES || !['image/jpeg', 'image/png', 'image/webp'].includes(file.type))) {
+      return fail(`请选择 ${REVIEW_IMAGE_MAX_MB} MB 以内的 JPG、PNG 或 WebP 图片。`);
     }
 
     submit.disabled = true;
+    let imageKey = '';
+    let saved = false;
     try {
-      const image = hasImage ? await new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      }) : '';
+      if (hasImage) {
+        const key = crypto.randomUUID();
+        await reviewImageTransaction('readwrite', images => images.put(file, key));
+        imageKey = key;
+      }
       const { state, key, review, canSubmit } = getReviewSubmissionState(task, options.allowSampleReplacement);
       if (!canSubmit) return options.onBlocked();
       const date = todayInShanghai();
       state.reviews[key] = { ownerId: DEMO_OWNER, taskId: task.id, status: 'pending', text: proof,
-        image, submittedDate: date, attempt: (review?.attempt || 0) + 1 };
+        imageKey, submittedDate: date, attempt: (review?.attempt || 0) + 1 };
       state.visits = [...new Set([...state.visits, date])];
-      if (!saveActivity(state, '任务已提交，等待审核', options.onSaved)) {
+      if (!saveActivity(state, '任务已提交，等待审核', () => {
+        saved = true;
+        removeReviewImage(review?.imageKey);
+        options.onSaved();
+      })) {
         fail('保存失败，当前浏览器存储空间不足或不可用。');
       }
     } catch {
-      fail('无法读取图片，请重新选择。');
+      fail('无法保存图片，请确认浏览器存储可用后重试。');
     } finally {
+      if (!saved) removeReviewImage(imageKey);
       submit.disabled = false;
       options.onSettled?.();
     }
@@ -824,6 +856,7 @@ function initOwnerDashboard() {
   const statusInput = $('#ownerStatus');
   const searchInput = $('#ownerSearch');
   let selectedOwnerId = null;
+  let reviewImageURL = '';
   let owners = [];
   let reviews = {};
   dateInput.max = todayInShanghai();
@@ -919,10 +952,24 @@ function initOwnerDashboard() {
     dialogBody.innerHTML = `<h2 id="adminDialogTitle">${title}</h2>
       <p class="owner-detail-meta">${escapeHTML(owner.maskedName)} · ${escapeHTML(task.title)} · 第 ${record.attempt} 次提交</p>
       <p class="proof-text">${escapeHTML(record.text || '已提交图片凭证')}</p>
+      ${record.imageKey ? '<p class="review-image-error" role="status" hidden>图片暂不可读取。</p>' : ''}
       ${record.image && /^data:image\/(?:jpeg|png|webp);base64,/.test(record.image) ? `<img class="review-image" alt="任务提交凭证" src="${escapeHTML(record.image)}">` : ''}
       ${record.reason ? `<div class="rejection-note"><strong>驳回原因</strong><p>${escapeHTML(record.reason)}</p></div>` : ''}
       ${reject ? '<form class="review-form" id="rejectReviewForm"><label>驳回原因<textarea name="reason" required maxlength="300" rows="3" placeholder="请填写车主需要补充或修改的内容"></textarea></label><button class="primary-action" type="submit">确认驳回</button></form>' : ''}`;
     dialog.showModal();
+    if (record.imageKey) {
+      const imageError = $('.review-image-error', dialogBody);
+      reviewImageTransaction('readonly', images => images.get(record.imageKey)).then(file => {
+        if (!imageError.isConnected || !dialog.open) return;
+        if (!file) throw new Error('Review image is missing');
+        reviewImageURL = URL.createObjectURL(file);
+        const image = document.createElement('img');
+        image.className = 'review-image';
+        image.alt = '任务提交凭证';
+        image.src = reviewImageURL;
+        imageError.before(image);
+      }).catch(() => { imageError.hidden = false; });
+    }
     $('#rejectReviewForm')?.addEventListener('submit', event => {
       event.preventDefault();
       const field = event.currentTarget.elements.reason;
@@ -1025,7 +1072,11 @@ function initOwnerDashboard() {
     if (action === 'approve') decideReview(key, 'completed', '', reviews[key]);
     else reviewDetails(key, action === 'reject');
   });
-  dialog.addEventListener('close', () => { selectedOwnerId = null; });
+  dialog.addEventListener('close', () => {
+    selectedOwnerId = null;
+    if (reviewImageURL) URL.revokeObjectURL(reviewImageURL);
+    reviewImageURL = '';
+  });
   window.addEventListener('storage', event => {
     if (event.key === storageKeys.ownerActivity) refresh();
   });
