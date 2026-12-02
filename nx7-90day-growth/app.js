@@ -82,21 +82,34 @@ const H5_TASK_GUIDES = {
 };
 
 const H5_NO_JUMP_TASKS = new Set([
-  'd3-callback', 'd1-cockpit', 'd3-energy', 'week1-energy', 'week1-energy-rank', 'co-maintenance', 'graduate'
+  'd3-callback', 'd1-cockpit', 'd3-energy', 'week1-energy', 'week1-energy-rank',
+  'week4-safe', 'week4-safe-rank', 'co-maintenance', 'graduate'
 ]);
 const H5_PROOF_TASKS = new Set(['d1-cockpit', 'week1-energy', 'week4-safe']);
-const H5_JUMPS = {
-  'd0-bind': { app: 'preview', mini: 'app-toast' },
-  'd0-profile': { app: 'preview', mini: 'preview' },
-  'week4-safe': { app: 'pending', mini: 'none' }
+const H5_MINI_JUMP_RULES = {
+  'd0-bind': 'app-toast',
+  'd4-adas': 'mini-unavailable',
+  'd5-voice': 'mini-unavailable',
+  'd6-custom': 'mini-unavailable'
 };
 const H5_PLATFORM_NAMES = { app: 'APP', mini: '小程序' };
+const H5_COMMUNITY_TARGETS = {
+  app: { title: '社区发帖', image: 'guide-community-app.jpg', alt: 'APP 社区发帖页面截图，含标题、正文和提交按钮。' },
+  mini: { title: '社区发帖', image: 'guide-community-mini.jpg', alt: '小程序社区发帖页面截图，含推荐话题和提交按钮。' }
+};
 const H5_TARGETS = {
   'd0-bind': { app: { title: '绑定车辆', image: 'guide-bind-app.jpg', alt: 'APP 绑定车辆页，提供扫码绑车和手动填写两种方式' } },
   'd0-profile': {
     app: { title: '个人信息', image: 'guide-profile-app.jpg', alt: 'APP 个人信息页截图，含昵称、性别、我的地址入口。账号资料已遮盖。' },
     mini: { title: '用户信息', image: 'guide-profile-mini.jpg', alt: '小程序用户信息页截图，含昵称、性别、收货地址入口和保存按钮。账号资料已遮盖。' }
-  }
+  },
+  'd4-adas': { app: { title: '遥控泊车', image: 'guide-parking-app.jpg', alt: 'APP 遥控泊车页面截图，含遥控泊车和遥控直行入口。' } },
+  'd5-voice': { app: { title: '远程空调', image: 'guide-climate-app.jpg', alt: 'APP 远程空调页面截图，含温度设置和开启空调入口。' } },
+  'd6-custom': { app: { title: '哨兵模式', image: 'guide-sentry-app.jpg', alt: 'APP 哨兵模式页面截图，含哨兵模式开关。' } },
+  'week3-ugc': H5_COMMUNITY_TARGETS,
+  'week3-featured': H5_COMMUNITY_TARGETS,
+  'co-creator': H5_COMMUNITY_TARGETS,
+  'co-referral': H5_COMMUNITY_TARGETS
 };
 
 const TASK_ICON_PATHS = {
@@ -395,15 +408,20 @@ function initH5() {
     return `<button class="task-card-action" type="button" data-guide-task="${task.id}">查看任务</button>`;
   };
 
-  const guideJump = () => H5_NO_JUMP_TASKS.has(guideTask.id) ? 'none'
-    : H5_JUMPS[guideTask.id]?.[guidePlatform.value] || 'pending';
+  const guideJump = () => {
+    if (H5_NO_JUMP_TASKS.has(guideTask.id)) return 'none';
+    if (H5_TARGETS[guideTask.id]?.[guidePlatform.value]) return 'preview';
+    if (guidePlatform.value === 'mini') return H5_MINI_JUMP_RULES[guideTask.id] || 'pending';
+    return 'pending';
+  };
 
   const updateGuideAction = () => {
     guideNotice.hidden = true;
     guideNotice.textContent = '';
-    guideAction.textContent = guideJump() === 'none' ? '我知道了' : '去完成';
-    if (guideTask.id === 'week4-safe' && guidePlatform.value === 'mini') {
-      guideNotice.textContent = '请到东风日产 APP 的「行车管家」查看记录并截图，随后回到活动任务记录提交凭证。';
+    const jump = guideJump();
+    guideAction.textContent = ['none', 'mini-unavailable'].includes(jump) ? '我知道了' : '去完成';
+    if (jump === 'mini-unavailable') {
+      guideNotice.textContent = '小程序暂未提供此功能（待确认），请前往东风日产 APP 完成。';
       guideNotice.hidden = false;
     }
   };
@@ -420,7 +438,8 @@ function initH5() {
     const proof = $('#h5GuideProof');
     proof.hidden = !H5_PROOF_TASKS.has(task.id);
     proof.href = `./h5.html?task=${task.id}`;
-    $('#h5GuidePlatformLabel').hidden = Boolean(fixedPlatform) || !H5_JUMPS[task.id];
+    $('#h5GuidePlatformLabel').hidden = Boolean(fixedPlatform) ||
+      !(H5_TARGETS[task.id] || H5_MINI_JUMP_RULES[task.id]);
     updateGuideAction();
     guideDialog.showModal();
   };
