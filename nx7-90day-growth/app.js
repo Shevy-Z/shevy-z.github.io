@@ -91,7 +91,13 @@ const H5_JUMPS = {
   'week4-safe': { app: 'pending', mini: 'none' }
 };
 const H5_PLATFORM_NAMES = { app: 'APP', mini: '小程序' };
-const H5_TARGET_TITLES = { 'd0-bind': { app: '绑定车辆' }, 'd0-profile': { app: '个人信息', mini: '用户信息' } };
+const H5_TARGETS = {
+  'd0-bind': { app: { title: '绑定车辆', image: 'guide-bind-app.jpg', alt: 'APP 绑定车辆页，提供扫码绑车和手动填写两种方式' } },
+  'd0-profile': {
+    app: { title: '个人信息', image: 'guide-profile-app.jpg', alt: 'APP 个人信息页截图，含昵称、性别、我的地址入口。账号资料已遮盖。' },
+    mini: { title: '用户信息', image: 'guide-profile-mini.jpg', alt: '小程序用户信息页截图，含昵称、性别、收货地址入口和保存按钮。账号资料已遮盖。' }
+  }
+};
 
 const TASK_ICON_PATHS = {
   carVerified: 'M4 16v3m16-3v3M5 11l1.5-4h5M4 16h16v-3a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3Zm3-2h.01m9.99 0h.01M14 6l2 2 4-4',
@@ -680,20 +686,13 @@ function initH5() {
       return;
     }
     const target = params.get('target');
-    const targetTitle = H5_TARGET_TITLES[id]?.[target];
-    if (targetTitle) {
-      document.title = `${targetTitle} · NX7 成长计划`;
-      const targetPreview = id === 'd0-bind'
-        ? '<img class="h5-target-screen" src="./guide-bind-app.jpg" width="1080" height="2341" alt="APP 绑定车辆页，提供扫码绑车和手动填写两种方式">'
-        : `<dl class="h5-target-profile">
-            <div><dt>昵称</dt><dd>示例车主</dd></div>
-            <div><dt>性别</dt><dd>待填写</dd></div>
-            <div><dt>${target === 'mini' ? '收货地址' : '我的地址'}</dt><dd>待填写</dd></div>
-          </dl>`;
+    const targetPage = H5_TARGETS[id]?.[target];
+    if (targetPage) {
+      document.title = `${targetPage.title} · NX7 成长计划`;
       content.innerHTML = `
         <p class="eyebrow">${H5_PLATFORM_NAMES[target]} 页面演示</p>
-        <h1>${targetTitle}</h1>
-        ${targetPreview}
+        <h1>${targetPage.title}</h1>
+        <img class="h5-target-screen" src="./${targetPage.image}" alt="${targetPage.alt}">
         <p>正式跳转链接待提供。</p>`;
       return;
     }
