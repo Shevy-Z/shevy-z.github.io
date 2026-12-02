@@ -76,7 +76,7 @@ const H5_TASK_GUIDES = {
   'co-maintenance': '待收到小程序或APP推送首保回厂提醒信息后查看即可完成',
   'co-advanced': '打开进阶学堂，播放任务要求的 3 期课程视频至结束。',
   'co-creator': '在 90 天活动期内，在社区发布至少 5 篇帖子。',
-  'co-referral': '通过推荐购入口发起推荐，待被推荐人完成购车后，由活动方核定奖励。',
+  'co-referral': '打开「Ni+ 合伙人任务」的「推荐」页，按提示提交推荐信息。待被推荐人完成购车后，由活动方核定奖励。',
   'co-shop': '在商城用积分下单购买车品或保养套餐，等待订单数据回传。',
   graduate: '等待 90 天活动到期，奖励按活动规则发放。'
 };
@@ -109,7 +109,10 @@ const H5_TARGETS = {
   'week3-ugc': H5_COMMUNITY_TARGETS,
   'week3-featured': H5_COMMUNITY_TARGETS,
   'co-creator': H5_COMMUNITY_TARGETS,
-  'co-referral': H5_COMMUNITY_TARGETS
+  'co-referral': {
+    app: { title: 'Ni+ 合伙人任务 · 推荐', image: 'guide-referral-app.jpg', alt: 'APP 的 Ni+ 合伙人任务推荐页，含推荐表单和分享给好友入口。' },
+    mini: { title: 'Ni+ 合伙人任务 · 推荐', image: 'guide-referral-mini.jpg', alt: '小程序的 Ni+ 合伙人任务推荐页，含推荐表单和分享给好友入口。' }
+  }
 };
 
 const TASK_ICON_PATHS = {
