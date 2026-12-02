@@ -59,19 +59,19 @@ const H5_TASK_GUIDES = {
   'd0-profile': '打开 APP「个人信息」或小程序「用户信息」，补齐昵称、性别和地址。小程序的地址入口叫「收货地址」。',
   'd0-course': '打开新手第一课，播放任务视频至结束。',
   'd3-callback': '接听新手启航电话回访，并按工作人员提示完成确认。回访确认后发放奖励。',
-  'd1-cockpit': '完成座舱基础设置后，拍摄能看清车机设置的照片，在任务记录中提交审核。',
+  'd1-cockpit': '完成座舱基础设置后，拍摄能看清车机设置的照片，在下方上传并提交审核。',
   'd2-course': '打开任务对应的视频并播放至结束。',
   'd3-energy': '完成车辆首次充电，等待充电记录回传。',
   'd4-adas': '使用车辆遥控泊车功能完成一次遥控泊车。',
   'd5-voice': '使用远程控车功能开启车辆空调。',
   'd6-custom': '使用远程控车功能开启哨兵模式。',
   'd7-quiz': '打开新手小测问卷，完成全部题目并提交。',
-  'week1-energy': '保存能清楚显示平均电耗的图片，在任务记录中提交审核。',
+  'week1-energy': '保存能清楚显示平均电耗的图片，在下方上传并提交审核。',
   'week1-energy-rank': '参加能耗挑战，等待活动方核定排名。能耗达到前 10% 后发放奖励。',
   'week2-course': '打开会员体系小课，播放课程视频至结束。',
   'week3-ugc': '在社区发布你的功能探索攻略，等待投稿审核通过。',
   'week3-featured': '发布功能探索攻略，等待社区将投稿评为精选。',
-  'week4-safe': '在东风日产 APP 的「行车管家」查看急加速和急转弯记录，截取能展示 7 天记录的页面，在任务记录中提交审核。',
+  'week4-safe': '在东风日产 APP 的「行车管家」查看急加速和急转弯记录，截取能展示 7 天记录的页面，在下方上传并提交审核。',
   'week4-safe-rank': '参加安全驾驶排名赛，等待活动方核定安全得分排名。进入前 20% 后发放奖励。',
   'co-maintenance': '查看东风日产发送的首保回厂提醒信息。',
   'co-advanced': '打开进阶学堂，播放任务要求的 3 期课程视频至结束。',
@@ -333,10 +333,11 @@ function ownerSnapshot(owner, state, reviews) {
 function saveActivity(state, message, onSuccess) {
   if (!writeJSON(storageKeys.ownerActivity, state)) {
     showToast('保存失败，当前浏览器存储空间不足或不可用。');
-    return;
+    return false;
   }
   onSuccess();
   showToast(message);
+  return true;
 }
 
 const H5_WEEK_BY_GROUP = {
@@ -389,6 +390,8 @@ function initH5() {
   const guidePlatform = $('#h5GuidePlatform');
   const guideAction = $('#h5GuideAction');
   const guideNotice = $('#h5GuideNotice');
+  const guideProofForm = $('#h5GuideProofForm');
+  const guideFooter = $('#h5GuideFooter');
   const platformParam = params.get('platform');
   const fixedPlatform = Object.hasOwn(H5_PLATFORM_NAMES, platformParam) ? platformParam
     : window.__wxjs_environment === 'miniprogram' ? 'mini' : null;
@@ -426,6 +429,30 @@ function initH5() {
     }
   };
 
+  const getReviewSubmissionState = (task, allowSampleReplacement = false) => {
+    const state = activity();
+    const reviews = reviewRecords(state);
+    const key = reviewKey(DEMO_OWNER, task.id);
+    const review = reviews[key];
+    const status = taskState(SAMPLE_OWNERS[0], task, state, reviews);
+    const samplePending = status === 'pending' && !state.reviews[key] && Boolean(review);
+    const canSubmit = ['todo', 'rejected'].includes(status) || (allowSampleReplacement && samplePending);
+    return { state, key, review, status, samplePending, canSubmit };
+  };
+
+  const refreshGuideProof = () => {
+    const { canSubmit, status, review, samplePending } = getReviewSubmissionState(guideTask, true);
+    guideProofForm.elements.image.disabled = !canSubmit;
+    $('button[type="submit"]', guideProofForm).disabled = !canSubmit;
+    const notices = {
+      pending: samplePending ? '当前为示例待审核记录，可上传图片替换示例凭证。' : '图片已提交，等待审核。',
+      rejected: `审核未通过：${review?.reason || '请重新上传图片。'}`,
+      completed: '审核已通过。'
+    };
+    guideNotice.textContent = notices[status] || '';
+    guideNotice.hidden = !guideNotice.textContent;
+  };
+
   const openGuide = event => {
     const trigger = event.target.closest('[data-guide-task]');
     if (!trigger) return;
@@ -435,12 +462,15 @@ function initH5() {
     $('#h5GuideTitle').textContent = task.title;
     $('#h5GuideInstructions').textContent = H5_TASK_GUIDES[task.id];
     $('#h5GuideCondition').textContent = task.desc;
-    const proof = $('#h5GuideProof');
-    proof.hidden = !H5_PROOF_TASKS.has(task.id);
-    proof.href = `./h5.html?task=${task.id}`;
+    const needsProof = H5_PROOF_TASKS.has(task.id);
+    guideProofForm.hidden = !needsProof;
+    guideFooter.hidden = needsProof;
+    guideProofForm.reset();
+    $('.form-error', guideProofForm).hidden = true;
     $('#h5GuidePlatformLabel').hidden = Boolean(fixedPlatform) ||
       !(H5_TARGETS[task.id] || H5_MINI_JUMP_RULES[task.id]);
-    updateGuideAction();
+    if (needsProof) refreshGuideProof();
+    else updateGuideAction();
     guideDialog.showModal();
   };
 
@@ -562,46 +592,66 @@ function initH5() {
       </form>`;
     const form = $('#taskSubmission');
     $('textarea', form).focus();
-    form.addEventListener('submit', async event => {
-      event.preventDefault();
-      const formData = new FormData(form);
-      const proof = String(formData.get('proof')).trim();
-      const file = formData.get('image');
-      const error = $('.form-error', form);
-      error.hidden = true;
-      const fail = message => { error.textContent = message; error.hidden = false; };
-      if (!proof && !file.size) return fail('请填写凭证说明或上传图片。');
-      if (file.size && (file.size > 1024 * 1024 || !['image/jpeg', 'image/png', 'image/webp'].includes(file.type))) {
-        return fail('请选择 1 MB 以内的 JPG、PNG 或 WebP 图片。');
-      }
-      const submit = $('button', form);
-      submit.disabled = true;
-      try {
-        const image = file.size ? await new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(reader.result);
-          reader.onerror = reject;
-          reader.readAsDataURL(file);
-        }) : '';
-        const state = activity();
-        const reviews = reviewRecords(state);
-        const key = reviewKey(DEMO_OWNER, task.id);
-        if (!['todo', 'rejected'].includes(taskState(SAMPLE_OWNERS[0], task, state, reviews))) {
-          render();
-          return openTask(task.id);
-        }
-        const date = todayInShanghai();
-        state.reviews[key] = { ownerId: DEMO_OWNER, taskId: task.id, status: 'pending', text: proof,
-          image, submittedDate: date, attempt: (reviews[key]?.attempt || 0) + 1 };
-        state.visits = [...new Set([...state.visits, date])];
-        saveActivity(state, '任务已提交，等待审核', () => { render(); openTask(task.id); });
-      } catch {
-        fail('无法读取图片，请重新选择。');
-      } finally {
-        submit.disabled = false;
-      }
+    form.addEventListener('submit', event => {
+      const refresh = () => { render(); openTask(task.id); };
+      submitReview(event, task, { onSaved: refresh, onBlocked: refresh });
     });
   };
+
+  async function submitReview(event, task, options) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const submit = $('button[type="submit"]', form);
+    if (submit.disabled) return;
+    const formData = new FormData(form);
+    const proof = String(formData.get('proof') || '').trim();
+    const file = formData.get('image');
+    const hasImage = file instanceof File && file.size > 0;
+    const error = $('.form-error', form);
+    error.hidden = true;
+    const fail = message => { error.textContent = message; error.hidden = false; };
+    if (options.requireImage && !hasImage) return fail('请先上传图片。');
+    if (!proof && !hasImage) return fail('请填写凭证说明或上传图片。');
+    if (hasImage && (file.size > 1024 * 1024 || !['image/jpeg', 'image/png', 'image/webp'].includes(file.type))) {
+      return fail('请选择 1 MB 以内的 JPG、PNG 或 WebP 图片。');
+    }
+
+    submit.disabled = true;
+    try {
+      const image = hasImage ? await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      }) : '';
+      const { state, key, review, canSubmit } = getReviewSubmissionState(task, options.allowSampleReplacement);
+      if (!canSubmit) return options.onBlocked();
+      const date = todayInShanghai();
+      state.reviews[key] = { ownerId: DEMO_OWNER, taskId: task.id, status: 'pending', text: proof,
+        image, submittedDate: date, attempt: (review?.attempt || 0) + 1 };
+      state.visits = [...new Set([...state.visits, date])];
+      if (!saveActivity(state, '任务已提交，等待审核', options.onSaved)) {
+        fail('保存失败，当前浏览器存储空间不足或不可用。');
+      }
+    } catch {
+      fail('无法读取图片，请重新选择。');
+    } finally {
+      submit.disabled = false;
+      options.onSettled?.();
+    }
+  }
+
+  guideProofForm.addEventListener('submit', event => {
+    const task = guideTask;
+    const isCurrentProof = () => guideDialog.open && guideTask.id === task.id;
+    submitReview(event, task, {
+      requireImage: true,
+      allowSampleReplacement: true,
+      onSaved: () => { if (isCurrentProof()) guideDialog.close(); },
+      onBlocked: () => { if (isCurrentProof()) refreshGuideProof(); },
+      onSettled: () => { if (isCurrentProof()) refreshGuideProof(); }
+    });
+  });
 
   const syncCalendar = () => {
     const nextDay = elapsedDay();
@@ -682,6 +732,7 @@ function initH5() {
     }
     if (event.key !== storageKeys.ownerActivity) return;
     render();
+    if (guideDialog.open && H5_PROOF_TASKS.has(guideTask.id)) refreshGuideProof();
     if (openedTaskId && !$('#taskSubmission')) openTask(openedTaskId);
   });
   window.addEventListener('pageshow', event => {

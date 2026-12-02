@@ -7,7 +7,7 @@
   <meta name="description" content="NX7 车主 90 天成长计划 H5">
   <title>NX7 · 90 天成长计划</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./styles.css?v=11">
+  <link rel="stylesheet" href="./styles.css?v=13">
 </head>
 <body class="h5-page" data-page="h5">
   <div class="h5-shell" hidden>
@@ -101,10 +101,15 @@
       <p id="h5GuideInstructions"></p>
       <h3>达标条件</h3>
       <p id="h5GuideCondition"></p>
-      <a class="h5-guide-proof" id="h5GuideProof" hidden>查看任务记录 / 提交凭证</a>
       <p class="h5-guide-notice" id="h5GuideNotice" role="status" hidden></p>
+      <form class="review-form h5-guide-proof-form" id="h5GuideProofForm" hidden>
+        <label>上传图片<input name="image" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="h5GuideProofHint"></label>
+        <p id="h5GuideProofHint" class="h5-guide-proof-hint">支持 JPG、PNG 或 WebP，最大 1 MB。</p>
+        <p class="form-error" role="alert" hidden></p>
+        <button class="primary-action" type="submit">提交审核</button>
+      </form>
     </div>
-    <footer class="h5-guide-footer">
+    <footer class="h5-guide-footer" id="h5GuideFooter">
       <label id="h5GuidePlatformLabel" hidden>演示端
         <select id="h5GuidePlatform">
           <option value="app">APP</option>
@@ -122,6 +127,6 @@
     </div>
   </div>
   <div class="toast" id="toast" role="status"></div>
-  <script src="./app.js?v=12"></script>
+  <script src="./app.js?v=13"></script>
 </body>
 </html>

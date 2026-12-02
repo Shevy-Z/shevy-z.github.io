@@ -159,8 +159,12 @@ a { color: inherit; }
 .h5-guide-body h3 { margin: 0 0 6px; font-size: 15px; }
 .h5-guide-body p { margin: 0 0 14px; color: #505966; font-size: 15px; line-height: 1.65; white-space: pre-line; }
 .h5-guide-body p:last-child { margin-bottom: 0; }
-.h5-guide-proof { display: inline-block; color: #254f9a; font-size: 14px; }
-.h5-guide-proof[hidden] { display: none; }
+.h5-guide-proof-form { grid-template-columns: minmax(0, 1fr); margin-top: 16px; padding-top: 15px; border-top: 1px solid #e6e9ee; }
+.h5-guide-proof-form[hidden], .h5-guide-footer[hidden] { display: none; }
+.h5-guide-proof-form label, .h5-guide-proof-form input { min-width: 0; }
+.h5-guide-proof-form input { width: 100%; }
+.h5-guide-body .h5-guide-proof-hint { margin: -5px 0 0; font-size: 13px; }
+.h5-guide-proof-form .primary-action { min-height: 44px; }
 .h5-guide-body .h5-guide-notice { margin: 12px 0 0; padding: 9px 11px; border-radius: 8px; background: #f5f6f8; color: #485264; font-size: 14px; }
 .h5-guide-footer { position: sticky; bottom: 0; display: flex; align-items: end; gap: 12px; padding: 12px 20px 18px; border-top: 1px solid #e6e9ee; background: #fff; }
 .h5-guide-footer label { display: grid; gap: 5px; color: #505966; font-size: 13px; }
