@@ -369,6 +369,7 @@ function saveActivity(state, message, onSuccess) {
   return true;
 }
 
+const H5_ACTIVITY_DAYS = 90;
 const H5_WEEK_BY_GROUP = {
   start: 1,
   'WEEK 1': 2,
@@ -520,6 +521,7 @@ function initH5() {
   });
 
   const render = () => {
+    const displayDay = Math.min(day, H5_ACTIVITY_DAYS);
     const selectedWeek = Math.max(1, Math.min(lastUnlockedWeek(), preview.week));
     const visibleTasks = [...h5Tasks.values()].map(task => ({
       task, status: preview.claimed.includes(task.id) ? 'completed' : preview.taskMode
@@ -534,13 +536,13 @@ function initH5() {
       button.setAttribute('aria-pressed', String(week === selectedWeek));
       button.setAttribute('aria-disabled', String(week > lastUnlockedWeek()));
     });
-    $('#h5Day').textContent = day;
+    $('#h5Day').textContent = displayDay;
     $('#h5CurrentWeek').textContent = weekName;
     const suggestion = rows.find(({ status }) => status !== 'completed');
     dailyFeature.hidden = !suggestion;
     dailyTaskAction.innerHTML = suggestion ? taskAction(suggestion) : '';
     if (suggestion) {
-      $('#dailyDay').textContent = day;
+      $('#dailyDay').textContent = displayDay;
       $('#dailyTitle').textContent = suggestion.task.title;
       $('#dailyReward').textContent = suggestion.task.reward;
     }
@@ -770,13 +772,17 @@ function initH5() {
     if (guideDialog.open && H5_PROOF_TASKS.has(guideTask.id)) refreshGuideProof();
     if (openedTaskId && !$('#taskSubmission')) openTask(openedTaskId);
   });
+  const renderOnEntry = () => {
+    render();
+    if (day > H5_ACTIVITY_DAYS) showToast('活动已结束');
+  };
   window.addEventListener('pageshow', event => {
     if (!event.persisted) return;
     preview = { ...H5_DEFAULT_PREVIEW, ...readJSON(storageKeys.h5Preview, {}) };
-    syncCalendar();
-    render();
+    day = elapsedDay();
+    renderOnEntry();
   });
-  render();
+  renderOnEntry();
 
   if (params.has('task')) {
     const id = params.get('task');
