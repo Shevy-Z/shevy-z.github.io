@@ -7,7 +7,7 @@
   <meta name="description" content="NX7 车主 90 天成长计划 H5">
   <title>NX7 · 90 天成长计划</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./styles.css?v=13">
+  <link rel="stylesheet" href="./styles.css?v=18">
 </head>
 <body class="h5-page" data-page="h5">
   <div class="h5-shell" hidden>
@@ -101,15 +101,21 @@
       <p id="h5GuideInstructions"></p>
       <h3>达标条件</h3>
       <p id="h5GuideCondition"></p>
+      <section id="h5GuideRaceStep" aria-labelledby="h5GuideRaceTitle" hidden>
+        <h3 id="h5GuideRaceTitle">第一步 · 参赛</h3>
+        <div class="h5-guide-actions" id="h5GuideRaceActions"></div>
+        <p class="h5-guide-notice" id="h5GuideRaceNotice" role="status" hidden></p>
+      </section>
       <p class="h5-guide-notice" id="h5GuideNotice" role="status" hidden></p>
       <form class="review-form h5-guide-proof-form" id="h5GuideProofForm" hidden>
+        <h3 id="h5GuideProofStep" hidden>第二步 · 上传凭证</h3>
         <label>上传图片<input name="image" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="h5GuideProofHint"></label>
         <p id="h5GuideProofHint" class="h5-guide-proof-hint">支持 JPG、PNG 或 WebP，最大 3 MB。</p>
         <p class="form-error" role="alert" hidden></p>
         <button class="primary-action" type="submit">提交审核</button>
       </form>
     </div>
-    <footer class="h5-guide-footer" id="h5GuideFooter">
+    <footer class="h5-guide-actions h5-guide-footer" id="h5GuideFooter">
       <label id="h5GuidePlatformLabel" hidden>演示端
         <select id="h5GuidePlatform">
           <option value="app">APP</option>
@@ -127,6 +133,6 @@
     </div>
   </div>
   <div class="toast" id="toast" role="status"></div>
-  <script src="./app.js?v=17"></script>
+  <script src="./app.js?v=18"></script>
 </body>
 </html>

@@ -66,13 +66,13 @@ const H5_TASK_GUIDES = {
   'd5-voice': '使用远程控车功能开启车辆空调。',
   'd6-custom': '使用远程控车功能开启哨兵模式。',
   'd7-quiz': '打开新手小测问卷，完成全部题目并提交。',
-  'week1-energy': '保存能清楚显示平均电耗的图片，在下方上传并提交审核。',
-  'week1-energy-rank': '参加能耗挑战，等待活动方核定排名。能耗达到前 10% 后发放奖励。',
+  'week1-energy': '参赛后，上传能清楚显示周平均电耗的图片并提交审核。',
+  'week1-energy-rank': '参赛后，上传能耗挑战结果截图并提交审核，由活动方核定是否进入前 10%。',
   'week2-course': '打开会员体系小课，播放课程视频至结束。',
-  'week3-ugc': '在社区发布你的功能探索攻略，等待投稿审核通过。',
-  'week3-featured': '发布功能探索攻略，等待社区将投稿评为精选。',
-  'week4-safe': '在东风日产 APP 的「行车管家」查看急加速和急转弯记录，截取能展示 7 天记录的页面，在下方上传并提交审核。',
-  'week4-safe-rank': '参加安全驾驶排名赛，等待活动方核定安全得分排名。进入前 20% 后发放奖励。',
+  'week3-ugc': '在社区发布功能探索攻略，再上传投稿截图并提交审核。',
+  'week3-featured': '发布功能探索攻略。作品被评为精选后，上传能显示精选结果的截图并提交审核。',
+  'week4-safe': '参赛后，在东风日产 APP 的「行车管家」查看急加速和急转弯记录，上传能展示连续 7 天记录的截图并提交审核。',
+  'week4-safe-rank': '参赛后，上传能显示安全得分的结果截图并提交审核，由活动方核定是否进入前 20%。',
   'co-maintenance': '待收到小程序或APP推送首保回厂提醒信息后查看即可完成',
   'co-advanced': '打开进阶学堂，播放任务要求的 3 期课程视频至结束。',
   'co-creator': '在 90 天活动期内，在社区发布至少 5 篇帖子。',
@@ -82,10 +82,13 @@ const H5_TASK_GUIDES = {
 };
 
 const H5_NO_JUMP_TASKS = new Set([
-  'd3-callback', 'd1-cockpit', 'd3-energy', 'week1-energy', 'week1-energy-rank',
-  'week4-safe', 'week4-safe-rank', 'co-maintenance', 'graduate'
+  'd3-callback', 'd1-cockpit', 'd3-energy',
+  'co-maintenance', 'graduate'
 ]);
-const H5_PROOF_TASKS = new Set(['d1-cockpit', 'week1-energy', 'week4-safe']);
+const H5_CONTEST_TASKS = new Set([
+  'week1-energy', 'week1-energy-rank', 'week3-ugc', 'week3-featured', 'week4-safe', 'week4-safe-rank'
+]);
+const H5_PROOF_TASKS = new Set(['d1-cockpit', ...H5_CONTEST_TASKS]);
 const H5_MINI_JUMP_RULES = {
   'd0-bind': 'app-toast',
   'd4-adas': 'mini-unavailable',
@@ -106,6 +109,8 @@ const H5_TARGETS = {
   'd4-adas': { app: { title: '遥控泊车', image: 'guide-parking-app.jpg', alt: 'APP 遥控泊车页面截图，含遥控泊车和遥控直行入口。' } },
   'd5-voice': { app: { title: '远程空调', image: 'guide-climate-app.jpg', alt: 'APP 远程空调页面截图，含温度设置和开启空调入口。' } },
   'd6-custom': { app: { title: '哨兵模式', image: 'guide-sentry-app.jpg', alt: 'APP 哨兵模式页面截图，含哨兵模式开关。' } },
+  'week1-energy': H5_COMMUNITY_TARGETS,
+  'week1-energy-rank': H5_COMMUNITY_TARGETS,
   'week3-ugc': H5_COMMUNITY_TARGETS,
   'week3-featured': H5_COMMUNITY_TARGETS,
   'co-creator': H5_COMMUNITY_TARGETS,
@@ -418,8 +423,10 @@ function initH5() {
   const dialog = $('#taskDialog');
   const guideDialog = $('#h5GuideDialog');
   const guidePlatform = $('#h5GuidePlatform');
+  const guidePlatformLabel = $('#h5GuidePlatformLabel');
   const guideAction = $('#h5GuideAction');
   const guideNotice = $('#h5GuideNotice');
+  const guideRaceNotice = $('#h5GuideRaceNotice');
   const guideProofForm = $('#h5GuideProofForm');
   const guideFooter = $('#h5GuideFooter');
   const platformParam = params.get('platform');
@@ -449,6 +456,10 @@ function initH5() {
   };
 
   const updateGuideAction = () => {
+    if (H5_CONTEST_TASKS.has(guideTask.id)) {
+      guideAction.textContent = '去参赛';
+      return;
+    }
     guideNotice.hidden = true;
     guideNotice.textContent = '';
     const jump = guideJump();
@@ -493,14 +504,20 @@ function initH5() {
     $('#h5GuideInstructions').textContent = H5_TASK_GUIDES[task.id];
     $('#h5GuideCondition').textContent = task.desc;
     const needsProof = H5_PROOF_TASKS.has(task.id);
+    const isContest = H5_CONTEST_TASKS.has(task.id);
+    $('#h5GuideRaceStep').hidden = !isContest;
+    $('#h5GuideProofStep').hidden = !isContest;
+    guideRaceNotice.hidden = true;
+    const actions = isContest ? $('#h5GuideRaceActions') : guideFooter;
+    actions.append(guidePlatformLabel, guideAction);
     guideProofForm.hidden = !needsProof;
     guideFooter.hidden = needsProof;
     guideProofForm.reset();
     $('.form-error', guideProofForm).hidden = true;
-    $('#h5GuidePlatformLabel').hidden = Boolean(fixedPlatform) ||
+    guidePlatformLabel.hidden = Boolean(fixedPlatform) ||
       !(H5_TARGETS[task.id] || H5_MINI_JUMP_RULES[task.id]);
+    updateGuideAction();
     if (needsProof) refreshGuideProof();
-    else updateGuideAction();
     guideDialog.showModal();
   };
 
@@ -508,6 +525,11 @@ function initH5() {
   guideAction.addEventListener('click', () => {
     const jump = guideJump();
     if (jump === 'pending') {
+      if (H5_CONTEST_TASKS.has(guideTask.id)) {
+        guideRaceNotice.hidden = false;
+        guideRaceNotice.textContent = '参赛入口待提供。';
+        return;
+      }
       guideNotice.textContent = '此任务的跳转页面待提供。';
       guideNotice.hidden = false;
       return;
