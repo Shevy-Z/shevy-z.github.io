@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="安心回家新春五福活动的用户端、运营后台和数据监测功能清单">
+<title>安心回家 新春五福活动功能清单</title>
+<style>
+:root { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; background: #fcfaf7; color: #291c1a; }
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.7; }
+header { background: #871e2c; color: #fff8e9; padding: clamp(2rem, 7vw, 5rem) 1.25rem; }
+header > div, main, nav > div { max-width: 68rem; margin: auto; }
+h1 { margin: 0; font-size: clamp(1.75rem, 5vw, 3rem); line-height: 1.22; }
+nav { border-bottom: 1px solid #e4d7ce; background: #fff; padding: .8rem 1.25rem; }
+nav > div { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+a { color: #871e2c; text-underline-offset: .2em; }
+main { padding: 1.25rem 1.25rem 4rem; }
+h2 { margin: 2.6rem 0 .9rem; font-size: 1.4rem; }
+p { max-width: 53rem; }
+li { margin-bottom: .4rem; }
+.table-wrap { overflow-x: auto; margin: 0 0 1rem; border: 1px solid #e4d7ce; border-radius: .65rem; }
+table { width: 100%; min-width: 32rem; border-collapse: collapse; background: #fff; font-size: .92rem; }
+th, td { padding: .62rem .72rem; text-align: left; vertical-align: top; border-bottom: 1px solid #eee4dd; }
+th { white-space: nowrap; background: #f5e9df; }
+td:first-child, td:last-child { word-break: normal; }
+tr:not(:last-child) td { border-bottom: 1px solid #eee4dd; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:nth-child(even) { background: #fdf9f6; }
+</style>
+</head>
+<body>
+<header><div><h1>安心回家 新春五福活动功能清单</h1></div></header>
+<nav aria-label="章节导航"><div><a href="#user">用户端</a><a href="#admin">运营后台</a><a href="#analytics">数据与监测</a><a href="#rules">业务规则</a><a href="#open-questions">待确认项</a><a href="#prototype">原型范围</a></div></nav>
+<main>
+<p>本清单依据活动政策表整理，面向产品、设计、研发、测试和运营评审。活动主链路为：预热触达 → 绑车/登录 → 分期解锁五福 → 领取权益与抽奖 → 邀请好友 → 集齐五福 → 领取勋章和过年红包。计划周期为 2026 年 1 月 8 日至 2 月 28 日。</p>
+<h2 id="user">一 用户端功能清单</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="功能清单表格"><table>
+<thead><tr><th scope="col">编号</th><th scope="col">模块</th><th scope="col">功能</th><th scope="col">说明</th><th scope="col">优先级</th></tr></thead>
+<tbody>
+<tr><td>U01</td><td>活动入口</td><td>多渠道落地</td><td>支持 APP Banner、服务页、开屏、站内信、Push、服务号、小程序、企微、短信等入口跳转活动页，并携带渠道参数。</td><td>P0</td></tr>
+<tr><td>U02</td><td>活动首页</td><td>活动总览</td><td>展示主题、活动时间、已集福数量、下一张福卡开放时间、活动规则入口。</td><td>P0</td></tr>
+<tr><td>U03</td><td>身份</td><td>登录与授权</td><td>未登录用户先登录；小程序场景支持授权手机号/账号体系衔接。</td><td>P0</td></tr>
+<tr><td>U04</td><td>车辆</td><td>绑车校验</td><td>参与前校验用户是否完成车辆绑定；未绑车时提供绑车引导。</td><td>P0</td></tr>
+<tr><td>U05</td><td>资格</td><td>参与资格判断</td><td>按保客、会员等级、车辆、渠道或人群包校验参与资格，并展示不可参与原因。</td><td>P0</td></tr>
+<tr><td>U06</td><td>集福</td><td>五福进度</td><td>展示平安福、省钱福、年味福、守护福、焕新福的锁定、可解锁、已解锁状态。</td><td>P0</td></tr>
+<tr><td>U07</td><td>集福</td><td>分批开放</td><td>按 1 月 15 日、20 日、25 日、30 日、2 月 4 日依次开放福卡。</td><td>P0</td></tr>
+<tr><td>U08</td><td>集福</td><td>福卡解锁</td><td>用户点击解锁，记录解锁时间、来源和结果，避免重复领取。</td><td>P0</td></tr>
+<tr><td>U09</td><td>福卡详情</td><td>内容与权益展示</td><td>每张福卡展示用户痛点、关怀内容、服务权益、科普内容和使用说明。</td><td>P0</td></tr>
+<tr><td>U10</td><td>权益</td><td>领取权益</td><td>解锁后领取对应券、服务礼包、兑换资格或入口；展示到账状态。</td><td>P0</td></tr>
+<tr><td>U11</td><td>权益</td><td>我的权益</td><td>汇总优惠券、服务权益、礼品资格、有效期、适用门店和使用规则。</td><td>P1</td></tr>
+<tr><td>U12</td><td>服务</td><td>一键预约</td><td>平安福等场景提供维保预约、门店查询、春节营业时间和绿色通道入口。</td><td>P0</td></tr>
+<tr><td>U13</td><td>服务</td><td>救援与紧急入口</td><td>守护福提供 95027 救援、异地求助、代步权益和紧急联系入口。</td><td>P0</td></tr>
+<tr><td>U14</td><td>内容</td><td>关怀内容</td><td>展示返乡自检、养车省钱、年货兑换、出行安全和节后焕新等内容。</td><td>P1</td></tr>
+</tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="功能清单表格"><table>
+<thead><tr><th scope="col">编号</th><th scope="col">模块</th><th scope="col">功能</th><th scope="col">说明</th><th scope="col">优先级</th></tr></thead>
+<tbody>
+<tr><td>U15</td><td>抽奖</td><td>单福抽奖资格</td><td>每解锁一张福卡获得一次对应抽奖机会；展示可用、已用、失效状态。</td><td>P0</td></tr>
+<tr><td>U16</td><td>抽奖</td><td>福气红包抽奖</td><td>平安福、省钱福、守护福、焕新福抽积分等奖励，并防止重复提交。</td><td>P0</td></tr>
+<tr><td>U17</td><td>抽奖</td><td>福气礼盒抽奖</td><td>年味福支持抽取年货礼盒资格；命中后进入 1 元支付或兑换流程。</td><td>P0</td></tr>
+<tr><td>U18</td><td>抽奖</td><td>结果与到账</td><td>展示中奖结果、积分到账、礼品领取状态和异常补发提示。</td><td>P0</td></tr>
+<tr><td>U19</td><td>邀请</td><td>生成邀请</td><td>保客可生成专属邀请链接、海报或分享卡片。</td><td>P0</td></tr>
+<tr><td>U20</td><td>邀请</td><td>邀请关系绑定</td><td>新用户通过邀请进入并完成有效参与后，绑定邀请关系并计入进度。</td><td>P0</td></tr>
+<tr><td>U21</td><td>邀请</td><td>邀请奖励</td><td>每成功邀请 1 位有效车主，可抽 50 积分或春联礼盒；每人最多 3 次。</td><td>P0</td></tr>
+<tr><td>U22</td><td>邀请</td><td>邀请进度</td><td>展示 0/3 至 3/3 的进度、好友参与状态和已领取奖励。</td><td>P1</td></tr>
+<tr><td>U23</td><td>合成</td><td>五福完成判断</td><td>五张福卡全部有效解锁后自动达成“五福临门”。</td><td>P0</td></tr>
+<tr><td>U24</td><td>合成</td><td>限定勋章</td><td>达成后发放一枚限定勋章，并在个人页或活动页展示。</td><td>P1</td></tr>
+<tr><td>U25</td><td>合成</td><td>过年红包</td><td>达成后可开启一次红包，100% 有奖，奖项为 8888、88、8、2 或 1 积分。</td><td>P0</td></tr>
+<tr><td>U26</td><td>结果</td><td>活动记录</td><td>展示福卡解锁、权益领取、抽奖、邀请和红包记录。</td><td>P1</td></tr>
+<tr><td>U27</td><td>规则</td><td>活动规则</td><td>展示参与对象、活动时间、奖励、限制、异常处理、个人信息与客服说明。</td><td>P0</td></tr>
+<tr><td>U28</td><td>通知</td><td>消息提醒</td><td>对福卡开放、权益到账、抽奖未使用、五福集齐和礼品待领取进行提醒。</td><td>P1</td></tr>
+<tr><td>U29</td><td>分享</td><td>晒年味</td><td>支持上传或发布年味内容，并进入审核或外部话题页。</td><td>P2</td></tr>
+<tr><td>U30</td><td>无障碍与兼容</td><td>基础体验保障</td><td>适配主流移动端、弱网、重复点击、页面返回、字号与对比度。</td><td>P0</td></tr>
+</tbody></table></div>
+<h2 id="admin">二 运营后台功能清单</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="功能清单表格"><table>
+<thead><tr><th scope="col">编号</th><th scope="col">模块</th><th scope="col">功能</th><th scope="col">说明</th><th scope="col">优先级</th></tr></thead>
+<tbody>
+<tr><td>A01</td><td>活动配置</td><td>基础信息</td><td>配置活动名称、时间、主题文案、主视觉、规则和客服信息。</td><td>P0</td></tr>
+<tr><td>A02</td><td>人群配置</td><td>参与条件</td><td>配置保客、会员等级、车型、区域、门店、人群包、黑白名单等资格条件。</td><td>P0</td></tr>
+<tr><td>A03</td><td>福卡配置</td><td>五福内容</td><td>配置福卡名称、开放时间、详情内容、按钮和排序。</td><td>P0</td></tr>
+<tr><td>A04</td><td>权益配置</td><td>权益关联</td><td>为每张福卡关联优惠券、服务权益、礼包、预约或外部页面。</td><td>P0</td></tr>
+<tr><td>A05</td><td>抽奖配置</td><td>奖池与概率</td><td>配置奖项、概率、库存、保底、单人次数、每日上限和降级策略。</td><td>P0</td></tr>
+<tr><td>A06</td><td>合成奖励</td><td>五福奖池</td><td>配置勋章和过年红包奖项，确保 100% 中奖及 1 积分保底。</td><td>P0</td></tr>
+<tr><td>A07</td><td>邀请配置</td><td>邀请规则</td><td>配置邀请人资格、有效好友定义、3 人上限、奖励池及反作弊阈值。</td><td>P0</td></tr>
+<tr><td>A08</td><td>礼品配置</td><td>实物履约</td><td>配置礼盒库存、1 元支付商品、收货信息、发货、售后和取消规则。</td><td>P0</td></tr>
+<tr><td>A09</td><td>渠道配置</td><td>投放链接</td><td>生成各渠道追踪链接或二维码，配置落地页和回流路径。</td><td>P1</td></tr>
+<tr><td>A10</td><td>内容配置</td><td>科普与门店信息</td><td>配置文章、春节营业门店、服务时间、预约与救援说明。</td><td>P1</td></tr>
+<tr><td>A11</td><td>消息配置</td><td>触达策略</td><td>配置 Push、站内信、短信、小程序订阅消息等模板、频控和触发条件。</td><td>P1</td></tr>
+<tr><td>A12</td><td>数据查询</td><td>用户明细</td><td>查询用户资格、福卡、权益、抽奖、邀请、勋章和红包状态。</td><td>P0</td></tr>
+<tr><td>A13</td><td>人工处理</td><td>补发与冲正</td><td>经权限和审计后补发积分、券、抽奖次数或礼品资格。</td><td>P0</td></tr>
+<tr><td>A14</td><td>风控</td><td>防刷规则</td><td>识别设备、账号、手机号、车辆、收货地址、支付和邀请关系异常。</td><td>P0</td></tr>
+<tr><td>A15</td><td>审核</td><td>内容审核</td><td>对晒年味等用户内容进行审核、屏蔽和申诉处理。</td><td>P2</td></tr>
+<tr><td>A16</td><td>权限与审计</td><td>角色权限</td><td>按运营、客服、风控、财务、管理员分权，并保留操作日志。</td><td>P0</td></tr>
+</tbody></table></div>
+<h2 id="analytics">三 数据与监测</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="功能清单表格"><table>
+<thead><tr><th scope="col">编号</th><th scope="col">功能</th><th scope="col">关键指标</th><th scope="col">优先级</th></tr></thead>
+<tbody>
+<tr><td>D01</td><td>活动漏斗</td><td>曝光、访问、登录、绑车、参与、单福解锁、五福集齐、领奖</td><td>P0</td></tr>
+<tr><td>D02</td><td>福卡分析</td><td>各福卡开放人数、解锁率、权益领取率、抽奖参与率</td><td>P0</td></tr>
+<tr><td>D03</td><td>奖池监控</td><td>奖项库存、发放量、中奖率、失败量、补发量、预算消耗</td><td>P0</td></tr>
+<tr><td>D04</td><td>邀请分析</td><td>分享人数、受邀访问、有效参与、邀请成功率、奖励成本</td><td>P1</td></tr>
+<tr><td>D05</td><td>权益转化</td><td>领券、用券、预约、到店、核销、积分兑换和线上消费</td><td>P1</td></tr>
+<tr><td>D06</td><td>渠道归因</td><td>APP、服务号、小程序、企微、短信、微博、小红书、订阅号等来源</td><td>P1</td></tr>
+<tr><td>D07</td><td>实时告警</td><td>奖池耗尽、发奖失败、支付异常、接口异常、异常流量</td><td>P0</td></tr>
+<tr><td>D08</td><td>数据导出</td><td>按权限脱敏导出运营明细与汇总数据</td><td>P1</td></tr>
+</tbody></table></div>
+<h2 id="rules">四 关键业务规则</h2>
+<ul><li>福卡按固定日期依次开放，未到时间不可提前解锁；开放后活动期内是否可补领需运营确认。</li><li>每张福卡仅可有效解锁一次；每次解锁产生一次对应抽奖资格。</li><li>年味福的礼盒采用“抽中资格后 1 元支付”还是“支付 1 元即抽取/领取”，需统一规则与页面文案。</li><li>仅保客可发起邀请；有效好友必须完成活动参与，是否还需登录、绑车或解锁首福需确认。</li><li>邀请奖励最多 3 次，同一好友只能贡献一次，不允许互刷或自邀。</li><li>集齐五福发放 1 枚限定勋章和 1 个过年红包；红包 100% 有奖，最低 1 积分。</li><li>活动结束后的未使用抽奖次数、未领取权益、未支付礼品资格如何处理，需在规则中明确。</li></ul>
+<h2 id="open-questions">五 待确认项</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="功能清单表格"><table>
+<thead><tr><th scope="col">类别</th><th scope="col">待确认内容</th><th scope="col">影响</th></tr></thead>
+<tbody>
+<tr><td>活动日期</td><td>预热、集福、五福临门各阶段的精确起止时刻和时区</td><td>定时任务、状态判断、倒计时</td></tr>
+<tr><td>参与资格</td><td>“保客”“会员高价值用户”“高意向用户”的系统口径</td><td>人群判断、权益发放</td></tr>
+<tr><td>福卡领取</td><td>用户点击即解锁，还是完成任务/领取权益后解锁</td><td>核心交互和埋点</td></tr>
+<tr><td>单福奖池</td><td>各福卡抽奖奖项、概率、库存、日限额</td><td>抽奖配置、预算、测试</td></tr>
+<tr><td>年味礼盒</td><td>1 元支付链路、商品库存、运费、退款、地址、发货</td><td>交易与履约</td></tr>
+<tr><td>邀请有效性</td><td>好友完成到哪一步才算有效；新老用户是否都可被邀请</td><td>邀请结算、防刷</td></tr>
+<tr><td>权益细节</td><td>每张福卡最终采用的券种、面额、有效期、适用门店与互斥规则</td><td>权益中心与核销</td></tr>
+<tr><td>积分</td><td>积分到账时效、有效期、失败补偿、过期提醒</td><td>账户与客服</td></tr>
+<tr><td>合规</td><td>活动规则、隐私授权、短信/Push 触达授权、抽奖合规文案</td><td>上线审核</td></tr>
+<tr><td>客服</td><td>客服入口、申诉时效、补发权限和异常处理标准</td><td>客诉处理</td></tr>
+</tbody></table></div>
+<h2 id="prototype">六 原型范围说明</h2>
+<p>在线原型覆盖移动端主流程：活动首页、五福状态、福卡详情、模拟解锁、模拟抽奖、邀请进度、五福临门奖励和活动规则。原型中的积分、中奖结果、任务完成和邀请人数均为演示数据，不代表正式奖池概率或最终政策。</p>
+</main>
+</body>
+</html>
