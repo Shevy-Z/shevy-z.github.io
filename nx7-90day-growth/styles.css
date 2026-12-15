@@ -184,17 +184,18 @@ a { color: inherit; }
 .stage-tabs button[aria-disabled="true"] { color: #6a7280; border-color: #e2e5e9; background: #edf0f3; }
 .task-list { display: grid; gap: 12px; margin-top: 10px; }
 .task-card { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: start; gap: 10px 12px; padding: 16px; border: 1px solid #e4e6ea; border-radius: 16px; background: #fff; box-shadow: 0 7px 20px rgba(24,31,42,.045); }
-.task-card.completed { background: #f4f8f6; }
-.task-card.completed .task-icon { color: #fff; background: var(--green); }
-.task-icon { width: 44px; height: 44px; display: grid; place-items: center; color: var(--red); border-radius: 13px; background: #fff0ee; }
+.task-card.completed { background: #fafbf9; }
+.task-card.completed .task-icon { color: #486256; background: #eaf0ec; }
+.task-icon { width: 44px; height: 44px; display: grid; place-items: center; color: #4b5c6d; border-radius: 13px; background: #eef2f6; }
 .task-icon svg { width: 24px; height: 24px; }
 .task-card-copy { min-width: 0; }
 .task-card-copy h3 { margin: 0 0 4px; font-size: 16px; white-space: pre-line; }
 .task-card-copy p { margin: 0; color: #505966; font-size: 14px; line-height: 1.55; white-space: pre-line; }
 .task-reward { grid-column: 2; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.task-reward strong { color: #9d2821; font-size: 14px; overflow-wrap: anywhere; }
-.task-card-action { min-height: 36px; display: inline-flex; align-items: center; justify-content: center; padding: 4px 9px; border: 1px solid #edb0aa; border-radius: 8px; background: #fff5f3; color: #9d2821; text-decoration: none; white-space: nowrap; font-size: 14px; font-weight: 750; }
-.task-reward .task-done { color: #126148; font-size: 14px; font-weight: 750; white-space: nowrap; }
+.task-reward strong { color: #4b5664; font-size: 14px; overflow-wrap: anywhere; }
+.task-card-action { min-height: 36px; display: inline-flex; align-items: center; justify-content: center; padding: 4px 9px; border: 1px solid #7f8d9b; border-radius: 8px; background: #f3f6f8; color: #405366; text-decoration: none; white-space: nowrap; font-size: 14px; font-weight: 750; }
+.task-card-action:hover { background: #eaf0f5; }
+.task-reward .task-done { padding: 4px 9px; color: #3f5b4e; border-radius: 8px; background: #eaf0ec; font-size: 14px; font-weight: 750; white-space: nowrap; }
 .dialog-layer { position: fixed; inset: 0; z-index: 80; padding: 20px; display: grid; place-items: center; opacity: 0; visibility: hidden; background: rgba(8,13,20,.62); backdrop-filter: blur(8px); transition: .2s ease; }
 .dialog-layer.open { opacity: 1; visibility: visible; }
 .dialog-card { width: min(100%, 440px); position: relative; padding: 28px; border-radius: 22px; background: #fff; box-shadow: 0 28px 90px rgba(0,0,0,.28); }
