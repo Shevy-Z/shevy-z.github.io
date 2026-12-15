@@ -54,7 +54,7 @@
   }
 
   function normalizeVin(value) { return String(value || "").trim().toUpperCase(); }
-  function isValidVin(value) { return /^[A-HJ-NPR-Z0-9]{17}$/.test(value); }
+  function isValidVin(value) { return /^[A-Z0-9]{17}$/.test(value); }
   function formatNumber(value) { return new Intl.NumberFormat("zh-CN").format(value); }
 
   function randomPassword() {
@@ -154,7 +154,7 @@
           <tr><td>登录密码</td><td>活动管理员通过经销商管理后台提供</td><td>登录时校验后台配置的当前密码</td></tr>
           <tr><td>账号状态</td><td>后台启用／禁用设置</td><td>禁用时拦截登录及已有会话</td></tr>
           <tr><td>当前用户、经销商编码</td><td>当前登录经销商档案</td><td>登录成功后读取并展示</td></tr>
-          <tr><td>VIN 码</td><td>经销商手工输入</td><td>转大写并校验 17 位规则</td></tr>
+          <tr><td>VIN 码</td><td>经销商手工输入</td><td>转为大写，校验是否为 17 位字母或数字</td></tr>
           <tr><td>卡券列表</td><td>当前经销商的发券记录</td><td>由发放结果弹窗按本次 VIN 读取</td></tr>
           <tr><td>卡券状态</td><td>卡券／核销系统</td><td>展示未核销或已核销</td></tr>
           <tr><td>发券时间</td><td>发券成功时的系统时间</td><td>生成卡券记录时写入</td></tr>
@@ -169,7 +169,7 @@
           <li>每次固定向同一 VIN 发放 2 张取送车券。</li>
           <li>同一 VIN 每期最多发放 2 张，不允许重复发放。</li>
           <li>剩余配额不足 2 张时，“发券”按钮不可用。</li>
-          <li>VIN 为 17 位字母与数字组合，不包含 I、O、Q。</li>
+          <li>VIN 须为 17 位字母或数字。</li>
           <li>发券操作不设时间限制，卡券有效期可在发放记录中查看。</li>
         </ul>
       </section>
@@ -357,7 +357,6 @@
         <form id="issueForm" class="modal__body">
           <div class="issue-notice"><strong>本次将发放 2 张券</strong><span>同一 VIN 每期限发 2 张，发放后不可撤回。</span></div>
           <label class="field"><span>车辆 VIN 码</span><input id="issueVin" maxlength="17" autocomplete="off" required placeholder="请输入 17 位 VIN 码" /></label>
-          <p class="input-hint">VIN 码不含字母 I、O、Q</p>
           <p id="issueError" class="form-error"></p>
           <div class="modal__actions"><button type="button" class="button button--ghost" data-close-modal>取消</button><button class="button button--dark" type="submit">确认发放 2 张</button></div>
         </form>`);
