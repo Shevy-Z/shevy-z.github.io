@@ -384,6 +384,13 @@ const H5_WEEK_BY_GROUP = {
   'co-create': 5,
   graduate: 5
 };
+const H5_WEEK_PURPOSES = {
+  1: '帮助车主熟悉车辆基础设置和常用功能，掌握日常用车操作。',
+  2: '通过能耗挑战了解车辆电耗表现，养成更节能的驾驶习惯。',
+  3: '了解会员权益，探索车辆功能并与车友分享实用攻略。',
+  4: '通过安全驾驶挑战减少急加速和急转弯，养成平稳驾驶习惯。',
+  5: '了解首保和积分权益，参与社区共创，为 90 天成长旅程收尾。'
+};
 const H5_DEFAULT_PREVIEW = { weeks: 'first', taskMode: 'todo', week: 1, claimed: [] };
 
 function initH5() {
@@ -434,8 +441,7 @@ function initH5() {
     : window.__wxjs_environment === 'miniprogram' ? 'mini' : null;
   guidePlatform.value = fixedPlatform || 'app';
   let guideTask = null;
-  const dailyFeature = $('.daily-feature');
-  const dailyTaskAction = $('#dailyTaskAction');
+  const weeklyPurpose = $('#h5WeeklyPurpose');
   let openedTaskId = null;
   const demoSnapshot = () => {
     const state = activity();
@@ -560,14 +566,8 @@ function initH5() {
     });
     $('#h5Day').textContent = displayDay;
     $('#h5CurrentWeek').textContent = weekName;
-    const suggestion = rows.find(({ status }) => status !== 'completed');
-    dailyFeature.hidden = !suggestion;
-    dailyTaskAction.innerHTML = suggestion ? taskAction(suggestion) : '';
-    if (suggestion) {
-      $('#dailyDay').textContent = displayDay;
-      $('#dailyTitle').textContent = suggestion.task.title;
-      $('#dailyReward').textContent = suggestion.task.reward;
-    }
+    const purpose = H5_WEEK_PURPOSES[selectedWeek];
+    if (weeklyPurpose.textContent !== purpose) weeklyPurpose.textContent = purpose;
     list.innerHTML = rows.map(({ task, status }) => `
       <article class="task-card ${status}" data-task-id="${task.id}">
         <div class="task-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="${TASK_ICON_PATHS[task.icon]}"/></svg></div>
@@ -757,9 +757,7 @@ function initH5() {
     showToast(points || growth ? `领取成功 · ${points ? `${points} 积分` : `${growth} 成长值`}` : '领取成功');
   };
   list.addEventListener('click', claimTask);
-  dailyTaskAction.addEventListener('click', claimTask);
   list.addEventListener('click', openGuide);
-  dailyTaskAction.addEventListener('click', openGuide);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) syncCalendar(); });
   setInterval(syncCalendar, 60_000);
   $('#taskDialogClose').addEventListener('click', closeTask);
