@@ -21,7 +21,7 @@ const TASKS = [
   { id: 'graduate', stage: 'graduate', stageLabel: 'D90', icon: 'graduation', title: '90 天毕业礼', reward: '全勤证书 + 成长值', type: '固定节点', mode: '系统自动', modeKey: 'auto', status: '需开发', desc: '在提车后第 90 天定时触发，按任务完成情况发放全勤或普通毕业勋章。', action: '预览证书' },
   { id: 'd3-callback', stage: 'start', stageLabel: 'D3', icon: 'profile', title: '新手启航电话回访', reward: '+10成长值', type: '电话回访', mode: '人工审核', modeKey: 'manual', status: '可复用', desc: '电话回访确认后发放', action: '查看回访' },
   { id: 'd2-course', stage: 'start', stageLabel: 'D2', icon: 'video', title: '要点视频观看', reward: '+10成长值', type: '视频学习', mode: '系统自动', modeKey: 'auto', status: '需开发', desc: '完播视频后发放', action: '开始学习' },
-  { id: 'remote-unlock', stage: 'start', stageLabel: 'D1–D7', icon: 'unlock', title: '远程解锁', reward: '', type: 'APP 远控', mode: '系统自动', modeKey: 'auto', status: '待确认', desc: '远程解锁≥3次', action: '查看指引' },
+  { id: 'remote-unlock', stage: 'start', stageLabel: 'D1–D7', icon: 'unlock', title: '远程解锁', reward: '+20成长值', type: 'APP 远控', mode: '系统自动', modeKey: 'auto', status: '接口依赖', desc: '远程解锁≥3次', action: '查看指引' },
   { id: 'week4-safe-rank', stage: 'week', stageLabel: 'WEEK 4', icon: 'safety', title: '安全得分前 20%', reward: '+50成长值', type: '排名', mode: '人工审核', modeKey: 'manual', status: '变通实现', desc: '安全得分排名赛前20%发放', action: '查看排名任务' },
   { id: 'co-advanced', stage: 'co-create', stageLabel: 'D30+', icon: 'video', title: '进阶学堂', reward: '+50成长值', type: '视频学习', mode: '系统自动', modeKey: 'auto', status: '需开发', desc: '完播视频后发放', action: '开始学习' }
 ];
@@ -38,7 +38,7 @@ const H5_TASK_COPY = {
   'd3-energy': ['补能打卡', '+50成长值', '首次充电后发放'],
   'd4-adas': ['遥控泊车', '+50成长值', '完成遥控泊车后发放'],
   'd5-voice': ['语音互动', '+30成长值', '操作远程开空调功能后发放'],
-  'remote-unlock': ['远程解锁', '', '远程解锁≥3次'],
+  'remote-unlock': ['远程解锁', '+20成长值', '远程解锁≥3次'],
   'd6-custom': ['远程开启哨兵模式', '+20成长值', '操作远程开启哨兵模式后发放'],
   'd7-quiz': ['新手小测', '+50积分', '完成问卷答题后发放'],
   'week1-energy': ['能耗挑战周 · 平均电耗达标', '+30成长值', '上传能耗图片审核后发放'],
@@ -94,6 +94,7 @@ const H5_MINI_JUMP_RULES = {
   'd0-bind': 'app-toast',
   'd4-adas': 'mini-unavailable',
   'd5-voice': 'mini-unavailable',
+  'remote-unlock': 'mini-unavailable',
   'd6-custom': 'mini-unavailable'
 };
 const H5_PLATFORM_NAMES = { app: 'APP', mini: '小程序' };
@@ -109,6 +110,7 @@ const H5_TARGETS = {
   },
   'd4-adas': { app: { title: '遥控泊车', image: 'guide-parking-app.jpg', alt: 'APP 遥控泊车页面截图，含遥控泊车和遥控直行入口。' } },
   'd5-voice': { app: { title: '远程空调', image: 'guide-climate-app.jpg', alt: 'APP 远程空调页面截图，含温度设置和开启空调入口。' } },
+  'remote-unlock': { app: { title: '远程解锁', image: 'guide-unlock-app.jpg', alt: '东风日产 APP「爱车」页，显示车门解锁入口。' } },
   'd6-custom': { app: { title: '哨兵模式', image: 'guide-sentry-app.jpg', alt: 'APP 哨兵模式页面截图，含哨兵模式开关。' } },
   'week1-energy': H5_COMMUNITY_TARGETS,
   'week3-ugc': H5_COMMUNITY_TARGETS,
