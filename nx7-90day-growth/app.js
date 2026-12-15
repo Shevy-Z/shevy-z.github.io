@@ -149,14 +149,9 @@ const TASK_ICON_PATHS = {
 
 const CONFIRMATIONS = [
   { id: 'reward-model', module: '奖励规则', title: 'NX7 绑车是否配置差异化 300 积分', detail: '现有系统不支持单车型差异化奖励；可先沿用通用绑车奖励。', owner: '古跃华', due: '上线前', status: 'pending', note: '' },
-  { id: 'course-traffic', module: '新手首课', title: '视频课程是否需要配置额外引流', detail: '方案 B 只判定完播、取消小测；需确认课程入口和推送节奏。', owner: '运营团队', due: 'D0 配置前', status: 'pending', note: '' },
-  { id: 'crm-callback', module: 'CRM 回访', title: '新手启航电话回访的人工核对流程', detail: 'CRM 回访登记暂无自动判定，需明确后台更新任务状态的角色和 SLA。', owner: '陈斌', due: 'D3 上线前', status: 'discussing', note: '建议由客服每日批量回传。' },
-  { id: 'ly-interface', module: '车联数据', title: '联友数据回传接口与两周开发前提', detail: '补能、遥控泊车、远程空调与哨兵模式均依赖可稳定回传的数据。', owner: '赖铭志 / LY', due: '开发前 2 周', status: 'discussing', note: '' },
   { id: 'quiz-score', module: '问卷任务', title: 'D7 新手小测的固定题库与通过分数', detail: '已确认沿用问卷能力，仍需确认题目数、随机规则和通过分数。', owner: '产品 / 运营', due: 'D7 配置前', status: 'pending', note: '' },
   { id: 'energy-data', module: '能耗挑战', title: '是否能获取周平均能耗数据', detail: '若可获取则不需用户上传截图；若数据不稳定则保留人工凭证流程。', owner: '车联 / 大数据', due: 'WEEK 1 上线前', status: 'discussing', note: '' },
   { id: 'ranking-display', module: '能耗挑战', title: '用户端不展示具体排名的风险口径', detail: '原始需求已提示排行数据可能引发客诉，建议只展示是否达标。', owner: '法务 / 客服', due: '界面定稿前', status: 'confirmed', note: '原型已按“只展示达标状态”处理。' },
-  { id: 'ugc-reward', module: 'UGC 共创', title: '功略加精奖励是否与现有社区额度一致', detail: '若现有加精奖励不是 400 积分，需确认是调整活动口径还是新增奖励场景。', owner: '社区运营', due: 'WEEK 3 上线前', status: 'pending', note: '' },
-  { id: 'creator-delete', module: '达人认证', title: '发帖后删除是否计入 5 篇达人任务', detail: '建议在周期结束时判定仍存在的有效内容，避免先发后删完成任务。', owner: '社区产品', due: '规则定稿前', status: 'discussing', note: '建议采用“周期内存在 5 篇”口径。' },
   { id: 'refund-rule', module: '积分首购', title: '退货退款对积分奖励的影响', detail: '需明确奖励发放节点：支付成功、订单完成或过可退期，以及退款后是否扣回。', owner: '商城 / 积分系统', due: '接口联调前', status: 'pending', note: '' }
 ];
 
@@ -457,7 +452,7 @@ function initH5() {
   const taskAction = ({ task, status }) => {
     if (status === 'completed') return '<span class="task-done">已完成</span>';
     if (status === 'claim') return `<button class="task-card-action" type="button" data-claim-task="${task.id}">立即领取</button>`;
-    return `<button class="task-card-action" type="button" data-guide-task="${task.id}">查看任务</button>`;
+    return `<button class="task-card-action" type="button" data-guide-task="${task.id}">去完成</button>`;
   };
 
   const guideJump = () => {
