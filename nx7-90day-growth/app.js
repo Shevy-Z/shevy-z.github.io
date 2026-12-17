@@ -1,12 +1,12 @@
-const TASKS = [
+const TASK_DEFINITIONS = [
   { id: 'd0-bind', stage: 'start', stageLabel: 'D0', icon: 'carVerified', title: 'NX7 认证绑车首见礼', reward: '+300 积分', type: '建联', mode: '系统自动', modeKey: 'auto', status: '可复用', desc: '完成 NX7 认证绑车后发放首见礼；车型差异化奖励待后续能力完善。', action: '去认证' },
   { id: 'd0-profile', stage: 'start', stageLabel: 'D0', icon: 'profile', title: '新手报到', reward: '+30 成长值', type: '资料填充', mode: '系统自动', modeKey: 'auto', status: '需开发', desc: '完善昵称、性别、城市三项基础资料，提交时校验完整性。', action: '完善资料' },
   { id: 'd0-course', stage: 'start', stageLabel: 'D0', icon: 'video', title: '新手第一课', reward: '+20 成长值', type: '视频学习', mode: '系统自动', modeKey: 'auto', status: '需开发', desc: '完播要点视频即完成，方案 B 取消 3 题小测，降低实现成本。', action: '开始学习' },
   { id: 'd1-cockpit', stage: 'start', stageLabel: 'D1', icon: 'settings', title: '座舱基础设置', reward: '奖励待确认', type: '图片上传', mode: '人工审核', modeKey: 'manual', status: '变通实现', desc: '原计划根据车机座椅、后视镜与账号设置回传判定；变通为拍照上传后人工审核。', action: '上传照片' },
-  { id: 'd3-energy', stage: 'start', stageLabel: 'D3', icon: 'charge', title: '补能打卡', reward: '+50 成长值', type: '首次充电', mode: '系统自动', modeKey: 'auto', status: '接口依赖', desc: '通过首次充电数据回传判定；需 APP 与大数据团队协同完成数据传输。', action: '查看进度' },
-  { id: 'd4-adas', stage: 'start', stageLabel: 'D4', icon: 'parking', title: '遥控泊车', reward: '+50成长值', type: '遥控泊车', mode: '系统自动', modeKey: 'auto', status: '方案调整', desc: '完成遥控泊车后发放', action: '体验功能' },
-  { id: 'd5-voice', stage: 'start', stageLabel: 'D5', icon: 'temperature', title: '远程空调体验', reward: '成长值', type: 'APP 远控', mode: '系统自动', modeKey: 'auto', status: '方案调整', desc: '原语音导航 / 音乐 / 空调任务替换为 APP 远程开启空调，以可回传能力完成判定。', action: '打开远控' },
-  { id: 'd6-custom', stage: 'start', stageLabel: 'D6', icon: 'sentry', title: '远程开启哨兵模式', reward: '+20成长值', type: '个性化', mode: '系统自动', modeKey: 'auto', status: '方案调整', desc: '操作远程开启哨兵模式后发放', action: '查看指引' },
+  { id: 'd3-energy', stage: 'start', stageLabel: 'D3', icon: 'charge', requiresPhoto: true },
+  { id: 'd4-adas', stage: 'start', stageLabel: 'D4', icon: 'parking', requiresPhoto: true },
+  { id: 'd5-voice', stage: 'start', stageLabel: 'D5', icon: 'temperature', requiresPhoto: true },
+  { id: 'd6-custom', stage: 'start', stageLabel: 'D6', icon: 'sentry', requiresPhoto: true },
   { id: 'd7-quiz', stage: 'start', stageLabel: 'D7', icon: 'quiz', title: '新手小测', reward: '+50 积分', type: '问卷类', mode: '系统自动', modeKey: 'auto', status: '可复用', desc: '沿用现有问卷能力，完成 10 题并达到通过标准后发放积分。', action: '开始答题' },
   { id: 'week1-energy', stage: 'week', stageLabel: 'WEEK 1', icon: 'efficiency', title: '能耗挑战周', reward: '周挑战奖励', type: '数据 / 截图', mode: '人工审核', modeKey: 'manual', status: '待确认', desc: '平均电耗达标；若车联数据可稳定获取则自动判定，否则上传行车管家截图。', action: '参与挑战' },
   { id: 'week2-course', stage: 'week', stageLabel: 'WEEK 2', icon: 'video', title: '会员体系小课', reward: '成长值', type: '视频学习', mode: '系统自动', modeKey: 'auto', status: '需开发', desc: '完播 5 分钟会员体系课程，复用单视频播放 / 阅读任务能力。', action: '开始学习' },
@@ -21,13 +21,12 @@ const TASKS = [
   { id: 'graduate', stage: 'graduate', stageLabel: 'D90', icon: 'graduation', title: '90 天毕业礼', reward: '全勤证书 + 成长值', type: '固定节点', mode: '系统自动', modeKey: 'auto', status: '需开发', desc: '在提车后第 90 天定时触发，按任务完成情况发放全勤或普通毕业勋章。', action: '预览证书' },
   { id: 'd3-callback', stage: 'start', stageLabel: 'D3', icon: 'profile', title: '新手启航电话回访', reward: '+10成长值', type: '电话回访', mode: '人工审核', modeKey: 'manual', status: '可复用', desc: '电话回访确认后发放', action: '查看回访' },
   { id: 'd2-course', stage: 'start', stageLabel: 'D2', icon: 'video', title: '要点视频观看', reward: '+10成长值', type: '视频学习', mode: '系统自动', modeKey: 'auto', status: '需开发', desc: '完播视频后发放', action: '开始学习' },
-  { id: 'remote-unlock', stage: 'start', stageLabel: 'D1–D7', icon: 'unlock', title: '远程解锁', reward: '+20成长值', type: 'APP 远控', mode: '系统自动', modeKey: 'auto', status: '接口依赖', desc: '远程解锁≥3次', action: '查看指引' },
-  { id: 'week4-safe-rank', stage: 'week', stageLabel: 'WEEK 4', icon: 'safety', title: '安全得分前 20%', reward: '+50成长值', type: '排名', mode: '人工审核', modeKey: 'manual', status: '变通实现', desc: '安全得分排名赛前20%发放', action: '查看排名任务' },
+  { id: 'remote-unlock', stage: 'start', stageLabel: 'D1–D7', icon: 'unlock', requiresPhoto: true },
+  { id: 'week4-safe-rank', stage: 'week', stageLabel: 'WEEK 4', icon: 'safety', requiresPhoto: true },
   { id: 'co-advanced', stage: 'co-create', stageLabel: 'D30+', icon: 'video', title: '进阶学堂', reward: '+50成长值', type: '视频学习', mode: '系统自动', modeKey: 'auto', status: '需开发', desc: '完播视频后发放', action: '开始学习' }
 ];
-const activeTaskIds = new Set(TASKS.map(task => task.id));
 
-// 腾讯文档「最终规则(副本)」的最终任务名称、任务奖励与最终任务完成条件，按表格行顺序。
+// 任务名称、奖励和顺序沿用任务清单。活动指引 H 列有暂行策略时，采用该列的完成条件。
 const H5_TASK_COPY = {
   'd0-bind': ['绑定 APP · 首见礼', '+300积分', '完成认证后可领取'],
   'd0-profile': ['新手报到', '+30成长值', '完善昵称、性别、我的地址满3项'],
@@ -35,18 +34,18 @@ const H5_TASK_COPY = {
   'd3-callback': ['新手启航电话回访', '+10成长值', '电话回访确认后发放'],
   'd1-cockpit': ['座舱基础设置', '+10成长值', '上传车机照片审核后发放'],
   'd2-course': ['要点视频观看', '+10成长值', '完播视频后发放'],
-  'd3-energy': ['补能打卡', '+50成长值', '首次充电后发放'],
-  'd4-adas': ['遥控泊车', '+50成长值', '完成遥控泊车后发放'],
-  'd5-voice': ['语音互动', '+30成长值', '操作远程开空调功能后发放'],
-  'remote-unlock': ['远程解锁', '+20成长值', '远程解锁≥3次'],
-  'd6-custom': ['远程开启哨兵模式', '+20成长值', '操作远程开启哨兵模式后发放'],
+  'd3-energy': ['补能打卡', '+50成长值', '上传充电完成照片审核后发放'],
+  'd4-adas': ['遥控泊车', '+50成长值', '上传泊车照片审核后发放'],
+  'd5-voice': ['语音互动', '+30成长值', '上传APP开空调照片审核后发放'],
+  'remote-unlock': ['远程解锁', '+20成长值', '上传APP远程解锁照片审核后发放'],
+  'd6-custom': ['远程开启哨兵模式', '+20成长值', '上传APP远程开启哨兵模式照片审核后发放'],
   'd7-quiz': ['新手小测', '+50积分', '完成问卷答题后发放'],
   'week1-energy': ['能耗挑战周 · 平均电耗达标', '+30成长值', '上传能耗图片审核后发放'],
   'week2-course': ['会员体系小课', '+20成长值', '完播视频后发放'],
   'week3-ugc': ['攻略投稿', '+200积分', '社区投稿审核通过后发放'],
   'week3-featured': ['功能探索 UGC内容精选', '加精 +400积分', '社区投稿评精选后发放'],
   'week4-safe': ['7 天无急加急转', '+30成长值', '上传行车管家截图审核后发放'],
-  'week4-safe-rank': ['安全得分前 20%', '+50成长值', '安全得分排名赛前20%发放'],
+  'week4-safe-rank': ['安全得分前 20%', '+50成长值', '上传行车管家得分截图审核后发放'],
   'co-maintenance': ['首保提醒', '+300积分', '首保回厂提醒信息查看后发放'],
   'co-advanced': ['进阶学堂', '+50成长值', '完播视频后发放'],
   'co-creator': ['达人认证', '+1000积分+达人勋章', '90天内发帖≥5篇发放'],
@@ -55,7 +54,7 @@ const H5_TASK_COPY = {
   graduate: ['90 天毕业礼', '勋章+成长值', '90天到期发放']
 };
 
-// 腾讯文档「活动指引」H2:H26。车主端展示的任务仍由 H5_TASK_COPY 决定。
+// 活动指引（BB08J2）用 I 列配套暂行策略，其余任务沿用原完成指引。
 const H5_TASK_GUIDES = {
   'd0-bind': '打开东风日产APP-【我的】-【绑定车辆】，扫描车机二维码或手动填写绑定信息，按页面提示完成车主认证',
   'd0-profile': '打开东风日产APP-【我的】-点击头像-完善昵称、性别、收货地址等个人信息',
@@ -63,11 +62,11 @@ const H5_TASK_GUIDES = {
   'd3-callback': '接听新手启航电话回访，并按工作人员提示完成确认',
   'd1-cockpit': '在车辆中控屏上完成座舱基础设置后，拍摄能看清车机设置的照片，上传并提交审核',
   'd2-course': '观看指定要点视频',
-  'd3-energy': '完成首次充电',
-  'd4-adas': '完成遥控泊车',
-  'd5-voice': '通过车机语音指令操控导航、音乐或空调任一功能',
-  'remote-unlock': '打开东风日产APP-【爱车】-远程解锁',
-  'd6-custom': '打开东风日产APP-【爱车】-开启哨兵模式',
+  'd3-energy': '上传充电完成照片',
+  'd4-adas': '上传泊车照片',
+  'd5-voice': '上传APP开空调照片',
+  'remote-unlock': '上传APP远程解锁照片',
+  'd6-custom': '上传APP远程开启哨兵模式照片',
   'd7-quiz': '进入新手小测页面作答并提交试卷',
   'week1-energy': '上传能耗得分截图',
   'week2-course': '打开会员体系介绍课程，观看至视频结束',
@@ -84,6 +83,14 @@ const H5_TASK_GUIDES = {
   graduate: '自绑定车辆起，完成对应新手成长链路'
 };
 
+// 图片任务的审核记录和车主端共用相同的任务名称、奖励及完成条件。
+const TASKS = TASK_DEFINITIONS.map(task => {
+  if (!task.requiresPhoto) return task;
+  const [title, reward, desc] = H5_TASK_COPY[task.id];
+  return { ...task, title, reward, desc, type: '图片上传', mode: '人工审核', modeKey: 'manual', status: '变通实现', action: '上传图片' };
+});
+const activeTaskIds = new Set(TASKS.map(task => task.id));
+
 const H5_NO_JUMP_TASKS = new Set([
   'd3-callback', 'd1-cockpit', 'd3-energy',
   'co-maintenance', 'graduate'
@@ -91,7 +98,10 @@ const H5_NO_JUMP_TASKS = new Set([
 const H5_CONTEST_TASKS = new Set([
   'week1-energy', 'week3-ugc', 'week3-featured', 'week4-safe', 'week4-safe-rank'
 ]);
-const H5_PROOF_TASKS = new Set(['d1-cockpit', ...H5_CONTEST_TASKS]);
+const H5_PROOF_TASKS = new Set([
+  ...TASKS.filter(task => task.type === '图片上传').map(task => task.id),
+  ...H5_CONTEST_TASKS
+]);
 const H5_MINI_JUMP_RULES = {
   'd0-bind': 'app-toast',
   'd4-adas': 'mini-unavailable',
@@ -484,7 +494,8 @@ function initH5() {
   const taskAction = ({ task, status }) => {
     if (status === 'completed') return '<span class="task-done">已完成</span>';
     if (status === 'claim') return `<button class="task-card-action" type="button" data-claim-task="${task.id}">立即领取</button>`;
-    return `<button class="task-card-action" type="button" data-guide-task="${task.id}">去完成</button>`;
+    const action = { pending: '待审核', rejected: '重新提交' }[status] || '去完成';
+    return `<button class="task-card-action" type="button" data-guide-task="${task.id}">${action}</button>`;
   };
 
   const guideJump = () => {
@@ -523,7 +534,9 @@ function initH5() {
   const refreshGuideProof = () => {
     const { canSubmit, status, review, samplePending } = getReviewSubmissionState(guideTask, true);
     guideProofForm.elements.image.disabled = !canSubmit;
-    $('button[type="submit"]', guideProofForm).disabled = !canSubmit;
+    const submit = $('button[type="submit"]', guideProofForm);
+    submit.disabled = !canSubmit;
+    submit.textContent = status === 'rejected' ? '重新提交审核' : '提交审核';
     const notices = {
       pending: samplePending ? '当前为示例待审核记录，可上传图片替换示例凭证。' : '图片已提交，等待审核。',
       rejected: `审核未通过：${review?.reason || '请重新上传图片。'}`,
@@ -533,10 +546,8 @@ function initH5() {
     guideNotice.hidden = !guideNotice.textContent;
   };
 
-  const openGuide = event => {
-    const trigger = event.target.closest('[data-guide-task]');
-    if (!trigger) return;
-    const task = h5Tasks.get(trigger.dataset.guideTask);
+  const openGuide = id => {
+    const task = h5Tasks.get(id);
     if (!task || h5TaskWeeks.get(task.id) > lastUnlockedWeek()) return;
     guideTask = task;
     $('#h5GuideTitle').textContent = task.title;
@@ -584,9 +595,14 @@ function initH5() {
   const render = () => {
     const displayDay = Math.min(day, H5_ACTIVITY_DAYS);
     const selectedWeek = Math.max(1, Math.min(lastUnlockedWeek(), preview.week));
-    const visibleTasks = [...h5Tasks.values()].map(task => ({
-      task, status: preview.claimed.includes(task.id) ? 'completed' : preview.taskMode
-    }));
+    const { reviews } = activity();
+    const visibleTasks = [...h5Tasks.values()].map(task => {
+      let status = preview.claimed.includes(task.id) ? 'completed' : preview.taskMode;
+      if (task.requiresPhoto && status === 'todo') {
+        status = reviews[reviewKey(DEMO_OWNER, task.id)]?.status || status;
+      }
+      return { task, status };
+    });
     const rows = visibleTasks.filter(({ task }) => h5TaskWeeks.get(task.id) === selectedWeek);
     const weekName = weekButtons[selectedWeek - 1].textContent;
     weekOptions.value = preview.weeks;
@@ -696,7 +712,7 @@ function initH5() {
     const error = $('.form-error', form);
     error.hidden = true;
     const fail = message => { error.textContent = message; error.hidden = false; };
-    if (options.requireImage && !hasImage) return fail('请先上传图片。');
+    if ((task.requiresPhoto || options.requireImage) && !hasImage) return fail('请先上传图片。');
     if (!proof && !hasImage) return fail('请填写凭证说明或上传图片。');
     if (hasImage && (file.size > REVIEW_IMAGE_MAX_BYTES || !['image/jpeg', 'image/png', 'image/webp'].includes(file.type))) {
       return fail(`请选择 ${REVIEW_IMAGE_MAX_MB} MB 以内的 JPG、PNG 或 WebP 图片。`);
@@ -739,7 +755,10 @@ function initH5() {
     submitReview(event, task, {
       requireImage: true,
       allowSampleReplacement: true,
-      onSaved: () => { if (isCurrentProof()) guideDialog.close(); },
+      onSaved: () => {
+        if (isCurrentProof()) guideDialog.close();
+        render();
+      },
       onBlocked: () => { if (isCurrentProof()) refreshGuideProof(); },
       onSettled: () => { if (isCurrentProof()) refreshGuideProof(); }
     });
@@ -790,7 +809,10 @@ function initH5() {
     showToast(points || growth ? `领取成功 · ${points ? `${points} 积分` : `${growth} 成长值`}` : '领取成功');
   };
   list.addEventListener('click', claimTask);
-  list.addEventListener('click', openGuide);
+  list.addEventListener('click', event => {
+    const trigger = event.target.closest('[data-guide-task]');
+    if (trigger) openGuide(trigger.dataset.guideTask);
+  });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) syncCalendar(); });
   setInterval(syncCalendar, 60_000);
   $('#taskDialogClose').addEventListener('click', closeTask);
@@ -868,7 +890,7 @@ function initH5() {
       ${task.reward ? `<p>任务奖励：${escapeHTML(task.reward)}</p>` : ''}
       <p>此页为任务跳转演示，正式办理说明待补充。</p>
       <button class="outline-link" type="button" id="h5TaskRecord">查看任务记录</button>`;
-    $('#h5TaskRecord').addEventListener('click', () => openTask(id));
+    $('#h5TaskRecord').addEventListener('click', () => task.requiresPhoto ? openGuide(id) : openTask(id));
   }
 }
 
@@ -1013,6 +1035,7 @@ function initOwnerDashboard() {
     const title = reject ? '驳回任务' : '查看凭证';
     dialogBody.innerHTML = `<h2 id="adminDialogTitle">${title}</h2>
       <p class="owner-detail-meta">${escapeHTML(owner.maskedName)} · ${escapeHTML(task.title)} · 第 ${record.attempt} 次提交</p>
+      ${task.requiresPhoto ? `<p class="proof-text">完成指引：${escapeHTML(H5_TASK_GUIDES[task.id])}</p>` : ''}
       <p class="proof-text">${escapeHTML(record.text || '已提交图片凭证')}</p>
       ${record.imageKey ? '<p class="review-image-error" role="status" hidden>图片暂不可读取。</p>' : ''}
       ${record.image && /^data:image\/(?:jpeg|png|webp);base64,/.test(record.image) ? `<img class="review-image" alt="任务提交凭证" src="${escapeHTML(record.image)}">` : ''}
