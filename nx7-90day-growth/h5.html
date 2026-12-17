@@ -8,6 +8,30 @@
   <title>NX7 · 90 天成长计划</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./styles.css?v=21">
+  <style>
+    .activity-rules { margin-top: 32px; scroll-margin-top: 18px; }
+    .activity-rules h2 { margin: 0 0 16px; font-size: 23px; }
+    .activity-rules > ol {
+      margin: 0;
+      padding: 18px 16px 18px calc(16px + 2.25em);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: #505966;
+      font-size: 14px;
+      line-height: 1.75;
+      overflow-wrap: anywhere;
+    }
+    .activity-rules li + li { margin-top: 14px; }
+    .activity-rules li::marker { content: counter(list-item) "、"; color: var(--ink); font-weight: 700; }
+    .activity-rules ol ol { margin: 8px 0 0; padding-left: 1.75em; }
+    .activity-rules ol ol li + li { margin-top: 8px; }
+    .activity-rules ol ol li::marker { content: "(" counter(list-item) ") "; color: inherit; font-weight: 400; }
+    @counter-style nx7-circled { system: fixed; symbols: "①" "②" "③" "④"; }
+    .activity-rules .violations li::marker { content: counter(list-item, nx7-circled) " "; }
+    .activity-rules strong { color: var(--ink); }
+    .activity-rules em, .activity-rules a { color: #9d2821; font-style: normal; font-weight: 700; white-space: nowrap; }
+  </style>
 </head>
 <body class="h5-page" data-page="h5">
   <div class="h5-shell" hidden>
@@ -73,6 +97,36 @@
         </div>
 
         <div class="task-list" id="h5TaskList" role="region" aria-labelledby="weeklyTasksHeading" aria-live="polite"></div>
+
+        <section class="activity-rules" id="activity-rules" aria-labelledby="activityRulesHeading">
+          <h2 id="activityRulesHeading">活动规则</h2>
+          <ol>
+            <li><strong>活动周期：</strong>NX7车主完成APP绑车且领取本活动任务90天内；</li>
+            <li>活动期间，已购NX7车辆的用户可在东风日产 APP / 小程序活动页查看任务列表，按指引逐项完成任务，任务真实完成并达标后，按规则发放对应奖励；</li>
+            <li>登录APP或小程序所使用的手机号视为参与本活动的手机号，后续奖励均以该手机号为准；该手机号需与车主认证时预留的手机号码一致，号码不一致的，相关任务不予达标，亦不予发放奖励。</li>
+            <li>各任务奖励以活动页实时展示为准，包括但不限于积分/成长值/电子勋章等；</li>
+            <li>每位用户限参与 1 次，每个任务限达标领奖 1 次；奖励不可转赠、不可兑换现金、不可倒卖套现；</li>
+            <li><strong>任务达标判定分以下方式：</strong>
+              <ol>
+                <li><strong>系统自动判定</strong>（认证、资料完善、视频完播、问卷提交）：以后台记录为准，挂机、挂后台、拖进度条、静音刷时长、乱答刷答不计为有效完成；</li>
+                <li><strong>车联网数据回传</strong>（首次充电/加油、智驾体验、语音互动、哨兵模式设置、7天无急加急转等）：以车联网平台或行车管家回传记录为准，数据回传可能受车辆状态、网络信号影响存在延迟，一般<em>【？】</em>个工作日内同步；记录未回传的，可检查车辆联网后重新操作，再联系客服核实补录；</li>
+                <li><strong>凭证审核</strong>（车机基础设置照片）：上传清晰可辨的车机设置界面照片，格式限 JPG / PNG / WebP、不超过 3MB，主办方<em>【7】</em>个工作日内审核；照片模糊、与任务无关、使用网图或重复凭证、篡改拼接的不予通过，可在活动期内按提示补交<em>【1】</em>次；</li>
+                <li><strong>电话回访：</strong>官方号码在<em>【？:00—？:00】</em>外呼，接通后客服会先告知来电目的；是否接听、是否配合由用户自主决定，拒接则视为回访不成功，不影响其他权益，明确不愿再接的不再外呼；为保证通话质量，通话可能录音；</li>
+              </ol>
+            </li>
+            <li>虚拟奖励（积分、成长值/电子勋章等）在达标 / 审核通过后<em>【30】</em>个工作日内发放至用户账号，可在 APP / 小程序【我的】页面查询；</li>
+            <li>通过积分在商城下单车品或保养套餐所对应的活动奖励，于订单确认收货后 7 天内发放；若该订单后续发生退货、退款或交易取消，对应奖励不予发放，已发放的主办方有权收回；</li>
+            <li>活动期间，用户若使用任何自动方式、不正当手段参与活动，违反相关法律法规及诚实信用、公平、公正等原则，活动主办方有权单方面取消获奖资格等权益。作弊行为包括但不限于：
+              <ol class="violations">
+                <li>同一用户或 IP 地址多次参与，利用软件或人工方式反复参与或领取礼品；</li>
+                <li>同一活动参与者盗用、借用他人信息参与活动；</li>
+                <li>其他主办方有合理理由认定的行为，如恶意泄露活动接口、非基于真实购车目的套取活动权益等作弊行为；</li>
+                <li>通过非法入侵系统等技术手段，篡改数据或影响系统稳定，牟取不正当利益或造成活动方损失的，活动主办方保留法律追究权利。</li>
+              </ol>
+            </li>
+            <li>更多活动详情请咨询东风日产 24 小时服务热线 <a href="tel:95027">95027</a>。</li>
+          </ol>
+        </section>
       </section>
     </main>
     <main class="h5-task-destination" id="h5TaskDestination" hidden>
