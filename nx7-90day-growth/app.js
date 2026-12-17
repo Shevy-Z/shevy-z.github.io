@@ -155,18 +155,42 @@ const CONFIRMATIONS = [
   { id: 'refund-rule', module: '积分首购', title: '退货退款对积分奖励的影响', detail: '需明确奖励发放节点：支付成功、订单完成或过可退期，以及退款后是否扣回。', owner: '商城 / 积分系统', due: '接口联调前', status: 'pending', note: '' }
 ];
 
-const FEATURES = [
-  ['H5', '活动首屏', '展示当前节点、任务进度、积分和成长值。', '任务完成后，进度与两类奖励分别更新。'],
-  ['H5', '成长地图', '按首次进入日期分五周解锁任务，车主可查看已解锁周次。', '每 7 天高亮下一周，点击未解锁周次提示“敬请期待”。'],
-  ['H5', '任务详情', '展示任务说明、奖励、判定方式和当前任务状态。', '可从任务卡片打开详情。'],
-  ['H5', '驳回反馈与重新提交', '显示已驳回状态及原因，车主可重新做任务并提交新凭证。', '再次提交后回到待审核，审核通过后计入进度与奖励。'],
-  ['运营后台', '数据概览', '展示累计参与、今日参与、任务完成次数、平均完成率、待审核数及累计发放积分和成长值。', '指标与车主记录、任务状态一致。'],
-  ['运营后台', '参与车主列表', '展示脱敏手机号和姓名、车架号后 4 位、提车日期、当前节点、任务进度、积分、成长值与状态。', '姓名、手机号或车架号后 4 位可与进行中 / 已完成状态组合筛选。'],
-  ['运营后台', '车主任务明细', '从车主列表查看个人任务及其未完成、待审核、已驳回或已完成状态。', '打开任一车主明细可查看对应任务和审核结果。'],
-  ['运营后台', '车主明细与每日名单导出', '下载当前筛选结果，或按北京时间日期导出当日参与车主名单。', 'CSV 明细与筛选结果一致，每日名单按日期去重且两个文件均脱敏。'],
-  ['运营后台', '人工审核', '可查看提交凭证、通过审核或填写原因后驳回。', '审核结果可在 H5 和车主任务明细查看，刷新后保留。'],
-  ['运营后台', '页面导航', '在数据概览、人工审核和待确认事项间切换。', '三个视图可切换，标题同步更新。'],
-  ['交付发布', '响应式适配', 'H5 适配移动端，后台表格在窄屏内可横向滚动。', '页面操作可达，表格滚动局限于表格区域。']
+const H5_GENERAL_FEATURES = [
+  ['车主端 H5', '活动首页', '参与资格', 'NX7 车主校验提示', '非 NX7 车主进入时显示活动资格提示，确认后返回项目首页。'],
+  ['车主端 H5', '活动首页', '进度与奖励', '成长进度总览', '展示活动天数、当前阶段、任务完成进度、累计积分及成长值。'],
+  ['车主端 H5', '活动首页', '进度与奖励', '活动结束提示', '活动天数最多显示 90 天，第 91 天起进入活动页时提示活动已结束。'],
+  ['车主端 H5', '每周任务', '成长地图', '切换任务周次', '展示五周任务标签，选择已开放周次可切换任务列表，点击未开放周次时提示敬请期待。'],
+  ['车主端 H5', '每周任务', '成长地图', '本周目的', '根据当前所选周次展示一句话的任务目标。'],
+  ['车主端 H5', '每周任务', '任务交互', '查看任务说明', '从任务卡片点击「去完成」，查看操作指引和达标条件，有可用截图时可预览对应的 APP 或小程序页面。'],
+  ['车主端 H5', '每周任务', '任务交互', '上传凭证并提交审核', '人工审核任务支持上传 JPG、PNG 或 WebP 图片，单张最大 3 MB，提交后进入待审核。'],
+  ['车主端 H5', '每周任务', '任务交互', '驳回反馈与重新提交', '审核驳回后展示原因，车主可重新上传凭证并提交审核。'],
+  ['车主端 H5', '每周任务', '任务交互', '领取任务奖励', '待领取任务可点击「立即领取」，领取后展示完成状态并更新奖励。']
+];
+
+const ADMIN_FEATURES = [
+  ['运营后台', '数据概览', '核心指标', '累计参与车主', '展示原型中已纳入活动统计的车主总数。'],
+  ['运营后台', '数据概览', '核心指标', '今日参与车主', '按北京时间统计当日参与的去重车主数。'],
+  ['运营后台', '数据概览', '核心指标', '累计发放积分', '汇总已完成任务中可计入的固定积分。'],
+  ['运营后台', '数据概览', '核心指标', '累计发放成长值', '汇总已完成任务中可计入的固定成长值。'],
+  ['运营后台', '数据概览', '核心指标', '任务完成次数', '汇总所有车主的已完成任务数量。'],
+  ['运营后台', '数据概览', '核心指标', '平均完成率', '按所有车主的已完成任务数占应完成任务总数的比例展示。'],
+  ['运营后台', '数据概览', '核心指标', '待人工审核', '统计当前仍待审核的凭证记录数。'],
+  ['运营后台', '数据概览', '参与车主', '参与车主列表', '展示脱敏姓名和手机号、车架号后 4 位、提车日期、当前节点、任务进度、累计奖励和状态。'],
+  ['运营后台', '数据概览', '参与车主', '搜索车主', '根据姓名、手机号或车架号后 4 位查找车主。'],
+  ['运营后台', '数据概览', '参与车主', '按车主状态筛选', '按进行中或已完成筛选，可与搜索条件组合使用。'],
+  ['运营后台', '数据概览', '参与车主', '查看车主任务明细', '展示指定车主的各任务节点、状态及已驳回任务的驳回原因。'],
+  ['运营后台', '数据概览', '参与车主', '导出列表明细', '将当前搜索及状态筛选结果导出为 CSV，姓名和手机号保留脱敏显示。'],
+  ['运营后台', '数据概览', '参与车主', '导出每日参与名单', '选择北京时间日期，导出当日去重后的车主名单。'],
+  ['运营后台', '数据概览', '趋势与统计', '任务参与趋势', '展示近 14 日参与人数及完成人数的走势。'],
+  ['运营后台', '数据概览', '趋势与统计', '阶段完成率', '按新手启程、周挑战、共创和毕业礼汇总任务完成率。'],
+  ['运营后台', '数据概览', '趋势与统计', '高参与任务', '按任务完成人数展示前四项及各自的完成人数。'],
+  ['运营后台', '人工审核', '审核记录', '审核状态汇总', '分别展示待审核、已通过和已驳回的记录数量。'],
+  ['运营后台', '人工审核', '审核记录', '审核记录列表', '展示车主脱敏信息、任务名称、提交日期、提交次数和审核状态，待审核记录优先展示。'],
+  ['运营后台', '人工审核', '审核记录', '查看任务凭证', '打开凭证弹窗查看提交说明、图片和已有驳回原因。'],
+  ['运营后台', '人工审核', '审核处理', '通过审核', '通过待审核凭证后，将对应任务更新为已完成并计入任务进度。'],
+  ['运营后台', '人工审核', '审核处理', '填写原因并驳回', '填写驳回原因后提交，审核记录更新为已驳回，原因同步展示在车主端及后台任务明细。'],
+  ['运营后台', '后台导航', '页面切换', '切换后台页面', '在数据概览、人工审核和待确认事项之间切换。'],
+  ['通用', '页面适配', '布局', '响应式适配', 'H5 适配手机浏览，后台和功能清单的宽表格在表格区域内横向滚动。']
 ];
 
 const storageKeys = {
@@ -394,6 +418,16 @@ const H5_WEEK_PURPOSES = {
 };
 const H5_DEFAULT_PREVIEW = { weeks: 'first', taskMode: 'todo', week: 1, claimed: [] };
 
+function getH5Tasks() {
+  return Object.entries(H5_TASK_COPY).map(([id, [title, reward, desc]]) => ({
+    ...TASKS.find(task => task.id === id), id, title, reward, desc
+  }));
+}
+
+function h5TaskWeek(task) {
+  return H5_WEEK_BY_GROUP[task.stage === 'week' ? task.stageLabel : task.stage];
+}
+
 function initH5() {
   const list = $('#h5TaskList');
   if (!list) return;
@@ -410,11 +444,8 @@ function initH5() {
   }
 
   $('.h5-shell').hidden = false;
-  const h5Tasks = new Map(Object.entries(H5_TASK_COPY).map(([id, [title, reward, desc]]) => [
-    id, { ...TASKS.find(task => task.id === id), title, reward, desc }
-  ]));
-  const h5TaskWeeks = new Map([...h5Tasks.values()]
-    .map(task => [task.id, H5_WEEK_BY_GROUP[task.stage === 'week' ? task.stageLabel : task.stage]]));
+  const h5Tasks = new Map(getH5Tasks().map(task => [task.id, task]));
+  const h5TaskWeeks = new Map([...h5Tasks].map(([id, task]) => [id, h5TaskWeek(task)]));
   const weekButtons = $$('#stageTabs [data-week]');
   const previewControls = $('.h5-preview-controls');
   const weekOptions = $('#h5WeekOptions');
@@ -1173,18 +1204,30 @@ function initConfirmations() {
 }
 
 function initFeatures() {
-  if (!$('#featureBody')) return;
-  const domains = [...new Set(FEATURES.map(item => item[0]))];
-  $('#featureDomain').innerHTML += domains.map(domain => `<option value="${escapeHTML(domain)}">${escapeHTML(domain)}</option>`).join('');
+  const tableBody = $('#featureBody');
+  if (!tableBody) return;
+  const weekNames = ['第一周', '第二周', '第三周', '第四周', '第五周'];
+  const taskFeatures = getH5Tasks().map(task => {
+    const condition = task.desc.replace(/[。．.]$/, '');
+    const description = task.reward ? `${condition}。任务奖励 ${task.reward}。` : `${condition}。`;
+    return ['车主端 H5', '活动任务', weekNames[h5TaskWeek(task) - 1], task.title, description];
+  });
+  const features = [...H5_GENERAL_FEATURES, ...taskFeatures, ...ADMIN_FEATURES];
+  const rows = features.map((feature, index) => [index + 1, ...feature, '', '', 'web', '产品原型已完成']);
+  const sections = [...new Set(features.map(([level1, level2]) => `${level1} / ${level2}`))];
+  const moduleFilter = $('#featureDomain');
+  const search = $('#featureSearch');
+  moduleFilter.innerHTML += sections.map(section => `<option value="${escapeHTML(section)}">${escapeHTML(section)}</option>`).join('');
   const render = () => {
-    const query = ($('#featureSearch').value || '').trim().toLowerCase();
-    const domain = $('#featureDomain').value;
-    const rows = FEATURES.filter(item => (domain === 'all' || item[0] === domain) && item.join('').toLowerCase().includes(query));
-    $('#featureBody').innerHTML = rows.map((item, index) => `<tr><td>${String(index + 1).padStart(2, '0')}</td><td><span class="table-tag">${escapeHTML(item[0])}</span></td><td><strong>${escapeHTML(item[1])}</strong></td><td>${escapeHTML(item[2])}</td><td>${escapeHTML(item[3])}</td><td><span class="done-badge">产品原型已完成</span></td></tr>`).join('');
-    $('#featureSummary').innerHTML = `<article><strong>${FEATURES.length}</strong><span>全部功能</span></article><article><strong>${domains.length}</strong><span>功能域</span></article><article><strong>${rows.length}</strong><span>当前筛选结果</span></article><article><strong>V1.1</strong><span>交付版本</span></article>`;
+    const query = search.value.trim().toLowerCase();
+    const section = moduleFilter.value;
+    const matching = rows.filter(row => (section === 'all' || `${row[1]} / ${row[2]}` === section) && row.join(' ').toLowerCase().includes(query));
+    tableBody.innerHTML = matching.map(row => `<tr>${row.map(value => `<td>${escapeHTML(value)}</td>`).join('')}</tr>`).join('') ||
+      '<tr><td colspan="10">没有匹配的功能。</td></tr>';
+    $('#featureSummary').textContent = `显示 ${matching.length} / ${rows.length} 项功能`;
   };
-  $('#featureSearch').addEventListener('input', render);
-  $('#featureDomain').addEventListener('change', render);
+  search.addEventListener('input', render);
+  moduleFilter.addEventListener('change', render);
   render();
 }
 
