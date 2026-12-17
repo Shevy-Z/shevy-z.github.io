@@ -6,7 +6,7 @@
   <meta name="description" content="NX7 90 天成长计划功能清单">
   <title>功能清单 · NX7 90 天成长计划</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./styles.css?v=24">
+  <link rel="stylesheet" href="./styles.css?v=25">
 </head>
 <body class="workspace-page" data-page="features">
   <header class="workspace-header">
@@ -20,6 +20,12 @@
     <section class="feature-toolbar">
       <div class="search-box"><span aria-hidden="true">⌕</span><input id="featureSearch" type="search" aria-label="搜索功能" placeholder="搜索模块、功能或描述"></div>
       <select id="featureDomain" aria-label="按模块筛选"><option value="all">全部模块</option></select>
+      <button type="button" id="exportFeatures" class="button-like feature-export" aria-describedby="featureSummary" disabled>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
+        </svg>
+        导出 Excel
+      </button>
     </section>
     <p class="feature-result" id="featureSummary" role="status"></p>
     <section class="feature-table-card">
@@ -34,6 +40,8 @@
       </div>
     </section>
   </main>
-  <script src="./app.js?v=24"></script>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="./feature-export.js?v=1"></script>
+  <script src="./app.js?v=25"></script>
 </body>
 </html>

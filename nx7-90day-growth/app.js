@@ -1217,15 +1217,31 @@ function initFeatures() {
   const sections = [...new Set(features.map(([level1, level2]) => `${level1} / ${level2}`))];
   const moduleFilter = $('#featureDomain');
   const search = $('#featureSearch');
+  const exportButton = $('#exportFeatures');
+  const headers = $$('.feature-data-table th').map(cell => cell.textContent);
+  let matching = [];
   moduleFilter.innerHTML += sections.map(section => `<option value="${escapeHTML(section)}">${escapeHTML(section)}</option>`).join('');
   const render = () => {
     const query = search.value.trim().toLowerCase();
     const section = moduleFilter.value;
-    const matching = rows.filter(row => (section === 'all' || `${row[1]} / ${row[2]}` === section) && row.join(' ').toLowerCase().includes(query));
+    matching = rows.filter(row => (section === 'all' || `${row[1]} / ${row[2]}` === section) && row.join(' ').toLowerCase().includes(query));
     tableBody.innerHTML = matching.map(row => `<tr>${row.map(value => `<td>${escapeHTML(value)}</td>`).join('')}</tr>`).join('') ||
       '<tr><td colspan="10">没有匹配的功能。</td></tr>';
     $('#featureSummary').textContent = `显示 ${matching.length} / ${rows.length} 项功能`;
+    exportButton.disabled = !matching.length;
+    exportButton.title = matching.length ? `导出当前显示的 ${matching.length} 项功能` : '没有可导出的功能';
   };
+  exportButton.addEventListener('click', () => {
+    if (!matching.length) return;
+    try {
+      const scope = matching.length === rows.length ? '' : '-筛选结果';
+      downloadFeatureExcel(headers, matching, `NX7-功能清单${scope}-${todayInShanghai()}.xlsx`);
+      showToast(`已导出 ${matching.length} 项功能`);
+    } catch (error) {
+      console.error(error);
+      showToast('导出失败，请刷新后重试');
+    }
+  });
   search.addEventListener('input', render);
   moduleFilter.addEventListener('change', render);
   render();
