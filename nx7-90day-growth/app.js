@@ -237,6 +237,7 @@ const storageKeys = {
   ownerActivity: 'nx7-90day-owner-activity-v1',
   sampleDate: 'nx7-90day-sample-date-v1',
   h5FirstVisit: 'nx7-90day-h5-first-visit-v1',
+  h5StarterDeadline: 'nx7-90day-h5-starter-deadline-v1',
   h5Preview: 'nx7-90day-h5-preview-v1',
   h5Version: 'nx7-90day-h5-version'
 };
@@ -439,6 +440,17 @@ function saveActivity(state, message, onSuccess) {
 }
 
 const H5_ACTIVITY_DAYS = 90;
+const H5_STARTER_TASKS = new Set(['d0-bind', 'd0-profile']);
+const H5_STARTER_DURATION = 7 * 24 * 60 * 60 * 1000;
+const H5_STARTER_CLOSED = '任务已关闭，超时完成不发放奖励';
+
+function starterCountdown(milliseconds) {
+  const seconds = Math.ceil(Math.max(0, milliseconds) / 1000);
+  const days = Math.floor(seconds / 86400);
+  const time = [Math.floor(seconds / 3600) % 24, Math.floor(seconds / 60) % 60, seconds % 60]
+    .map(value => String(value).padStart(2, '0')).join(':');
+  return days ? `${days}天 ${time}` : time;
+}
 const H5_WEEK_BY_GROUP = {
   start: 1,
   'WEEK 1': 2,
@@ -505,6 +517,29 @@ function initH5() {
   let preview = { ...H5_DEFAULT_PREVIEW, ...readJSON(storageKeys.h5Preview, {}) };
   const lastUnlockedWeek = () => preview.weeks === 'all' ? weekButtons.length : 1;
   const savePreview = () => writeJSON(storageKeys.h5Preview, preview);
+  // DAY 只按上海日期计数。限时任务单独保存精确到毫秒的截止时间，两个版本共用。
+  let starterDeadline = readJSON(storageKeys.h5StarterDeadline, null);
+  if (!Number.isFinite(starterDeadline)) {
+    starterDeadline = Date.now() + H5_STARTER_DURATION;
+    writeJSON(storageKeys.h5StarterDeadline, starterDeadline);
+  }
+  const starterExpired = id => H5_STARTER_TASKS.has(id) && Date.now() >= starterDeadline;
+  // 原型中的「待领取」表示已经达标。切换演示状态不能让超时任务获得新奖励。
+  if (preview.taskMode !== 'todo' && !preview.taskModeAt) {
+    preview.taskModeAt = Date.now();
+    savePreview();
+  }
+  const earnedInTime = id => preview.claimed.includes(id) ||
+    (preview.taskMode !== 'todo' && preview.taskModeAt < starterDeadline);
+  const deadlineHint = (id, status) => {
+    if (!H5_STARTER_TASKS.has(id)) return '';
+    if (status === 'expired') return `<span class="task-closed">${H5_STARTER_CLOSED}</span>`;
+    if (status !== 'todo') return '';
+    return `<span class="task-countdown" role="timer" aria-live="off">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span><b data-starter-clock>${starterCountdown(starterDeadline - Date.now())}</b> 后任务即将关闭</span>
+    </span>`;
+  };
   const today = todayInShanghai();
   const savedVisit = readJSON(storageKeys.h5FirstVisit, null);
   const firstVisit = Number.isFinite(Date.parse(savedVisit)) ? savedVisit : today;
@@ -533,6 +568,7 @@ function initH5() {
   };
 
   const taskAction = ({ task, status }) => {
+    if (status === 'expired') return `<button class="task-card-action" type="button" data-guide-task="${task.id}" disabled>去完成</button>`;
     if (status === 'completed') return '<span class="task-done">已完成</span>';
     if (status === 'claim') return `<button class="task-card-action" type="button" data-claim-task="${task.id}">立即领取</button>`;
     const action = { pending: '待审核', rejected: '重新提交' }[status] || '去完成';
@@ -547,6 +583,13 @@ function initH5() {
   };
 
   const updateGuideAction = () => {
+    guideAction.disabled = starterExpired(guideTask.id);
+    if (guideAction.disabled) {
+      guideAction.textContent = '去完成';
+      guideNotice.textContent = H5_STARTER_CLOSED;
+      guideNotice.hidden = false;
+      return;
+    }
     if (H5_CONTEST_TASKS.has(guideTask.id)) {
       guideAction.textContent = '去参赛';
       return;
@@ -590,10 +633,12 @@ function initH5() {
   const openGuide = id => {
     const task = h5Tasks.get(id);
     if (!task || h5TaskWeeks.get(task.id) > lastUnlockedWeek()) return;
+    if (starterExpired(id)) return render();
     guideTask = task;
     $('#h5GuideTitle').textContent = task.title;
     $('#h5GuideInstructions').textContent = task.guide;
     $('#h5GuideCondition').textContent = task.desc;
+    $('#h5GuideDeadline').innerHTML = deadlineHint(id, 'todo');
     const needsProof = needsImageProof(task);
     const isContest = H5_CONTEST_TASKS.has(task.id);
     $('#h5GuideRaceStep').hidden = !isContest;
@@ -614,6 +659,7 @@ function initH5() {
 
   guidePlatform.addEventListener('change', updateGuideAction);
   guideAction.addEventListener('click', () => {
+    if (starterExpired(guideTask.id)) return syncStarterClock();
     const jump = guideJump();
     if (jump === 'pending') {
       if (H5_CONTEST_TASKS.has(guideTask.id)) {
@@ -643,6 +689,7 @@ function initH5() {
     const { reviews } = activity();
     const visibleTasks = [...h5Tasks.values()].map(task => {
       let status = preview.claimed.includes(task.id) ? 'completed' : preview.taskMode;
+      if (starterExpired(task.id) && !earnedInTime(task.id)) status = 'expired';
       if (task.requiresPhoto && status === 'todo') {
         status = reviews[reviewKey(DEMO_OWNER, task.id)]?.status || status;
       }
@@ -665,7 +712,7 @@ function initH5() {
     list.innerHTML = rows.map(({ task, status }) => `
       <article class="task-card ${status}" data-task-id="${task.id}">
         <div class="task-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="${TASK_ICON_PATHS[task.icon]}"/></svg></div>
-        <div class="task-card-copy"><h3>${escapeHTML(task.title)}</h3><p>${escapeHTML(task.desc)}</p></div>
+        <div class="task-card-copy"><h3>${escapeHTML(task.title)}</h3><p>${escapeHTML(task.desc)}</p>${deadlineHint(task.id, status)}</div>
         <div class="task-reward">${task.reward ? `<strong>${escapeHTML(task.reward)}</strong>` : ''}${taskAction({ task, status })}</div>
       </article>`).join('');
     const completed = visibleTasks.filter(({ status }) => status === 'completed');
@@ -682,6 +729,7 @@ function initH5() {
   };
 
   const openTask = id => {
+    if (starterExpired(id)) return syncStarterClock();
     const week = h5TaskWeeks.get(id);
     if (!week || week > lastUnlockedWeek()) return;
     const task = h5Tasks.get(id);
@@ -705,6 +753,7 @@ function initH5() {
       ${status === 'rejected' ? `<div class="rejection-note"><strong>审核未通过</strong><p>${escapeHTML(review.reason)}</p><small>请按原因补充材料，并重新提交审核。</small></div>` : ''}
       <button class="task-dialog-action ${status === 'completed' ? 'completed' : ''}" id="toggleTaskComplete" type="button" ${manual && ['pending', 'completed'].includes(status) ? 'disabled' : ''}>${manual ? manualAction : (status === 'completed' ? '已完成，点击取消' : escapeHTML(task.action))}</button>`;
     $('#toggleTaskComplete').addEventListener('click', () => {
+      if (starterExpired(id)) return syncStarterClock();
       if (manual) {
         renderSubmission(task, status === 'rejected');
         return;
@@ -816,6 +865,29 @@ function initH5() {
     render();
   };
 
+  let starterTick;
+  function syncStarterClock() {
+    clearTimeout(starterTick);
+    const remaining = starterDeadline - Date.now();
+    if (remaining > 0) {
+      if (document.hidden) return;
+      const text = starterCountdown(remaining);
+      for (const clock of $$('[data-starter-clock]')) clock.textContent = text;
+      starterTick = setTimeout(syncStarterClock, remaining % 1000 || 1000);
+      return;
+    }
+    // 同时收起过期的跳转演示，避免从已打开的弹窗或直接链接继续办理。
+    if ($('[data-starter-clock]', list)) render();
+    if (guideDialog.open && starterExpired(guideTask.id)) {
+      $('#h5GuideDeadline').replaceChildren();
+      updateGuideAction();
+    }
+    if (starterExpired(openedTaskId)) closeTask();
+    if (starterExpired(params.get('task'))) {
+      $('#h5TaskDestinationContent').innerHTML = '<h1>任务已关闭</h1><p>超时完成不发放奖励。</p>';
+    }
+  }
+
   versionButtons.forEach(button => button.addEventListener('click', () => {
     if (button.getAttribute('aria-pressed') === 'true') return;
     const version = button.dataset.h5Version;
@@ -836,6 +908,7 @@ function initH5() {
   });
   taskOptions.addEventListener('change', () => {
     preview.taskMode = taskOptions.value;
+    preview.taskModeAt = Date.now();
     preview.claimed = [];
     savePreview();
     render();
@@ -856,6 +929,7 @@ function initH5() {
     if (!button || preview.taskMode !== 'claim') return;
     const id = button.dataset.claimTask;
     if (preview.claimed.includes(id)) return;
+    if (starterExpired(id) && !earnedInTime(id)) return render();
     const week = h5TaskWeeks.get(id);
     if (!week || week > lastUnlockedWeek()) return;
     preview.claimed = [...preview.claimed, id];
@@ -870,7 +944,10 @@ function initH5() {
     const trigger = event.target.closest('[data-guide-task]');
     if (trigger) openGuide(trigger.dataset.guideTask);
   });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) syncCalendar(); });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) syncCalendar();
+    syncStarterClock();
+  });
   setInterval(syncCalendar, 60_000);
   $('#taskDialogClose').addEventListener('click', closeTask);
   dialog.addEventListener('click', event => { if (event.target === dialog) closeTask(); });
@@ -894,6 +971,15 @@ function initH5() {
     closeTask();
   });
   window.addEventListener('storage', event => {
+    if (event.key === storageKeys.h5StarterDeadline) {
+      const deadline = readJSON(storageKeys.h5StarterDeadline, null);
+      if (Number.isFinite(deadline)) {
+        starterDeadline = deadline;
+        render();
+        syncStarterClock();
+      }
+      return;
+    }
     if (event.key === storageKeys.h5Preview) {
       preview = { ...H5_DEFAULT_PREVIEW, ...readJSON(storageKeys.h5Preview, {}) };
       render();
@@ -906,6 +992,7 @@ function initH5() {
   });
   const renderOnEntry = () => {
     render();
+    syncStarterClock();
     if (day > H5_ACTIVITY_DAYS) showToast('活动已结束');
   };
   window.addEventListener('pageshow', event => {
@@ -929,6 +1016,7 @@ function initH5() {
     $('a', destination).href = returnURL.href;
     $('#h5ActivityView').hidden = true;
     destination.hidden = false;
+    if (starterExpired(id)) return syncStarterClock();
     if (!task || !week || week > lastUnlockedWeek()) {
       content.innerHTML = `<h1>${week ? '敬请期待' : '任务暂不可用'}</h1>`;
       return;
@@ -1295,7 +1383,8 @@ function initFeatures() {
   const weekNames = ['第一周', '第二周', '第三周', '第四周', '第五周'];
   const taskFeatures = getH5Tasks().map(task => {
     const condition = task.desc.replace(/[。．.]$/, '');
-    const description = task.reward ? `${condition}。任务奖励 ${task.reward}。` : `${condition}。`;
+    const limit = H5_STARTER_TASKS.has(task.id) ? '首次进入活动页后限时 7 天，实时倒计时，到期后未完成的任务关闭，超时完成不发放奖励。' : '';
+    const description = `${condition}。${limit}${task.reward ? `任务奖励 ${task.reward}。` : ''}`;
     return ['车主端 H5', '活动任务', weekNames[h5TaskWeek(task) - 1], task.title, description];
   });
   const features = [...H5_GENERAL_FEATURES, ...taskFeatures, ...ADMIN_FEATURES];
