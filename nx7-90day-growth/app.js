@@ -98,10 +98,37 @@ const H5_NO_JUMP_TASKS = new Set([
 const H5_CONTEST_TASKS = new Set([
   'week1-energy', 'week3-ugc', 'week3-featured', 'week4-safe', 'week4-safe-rank'
 ]);
-const H5_PROOF_TASKS = new Set([
-  ...TASKS.filter(task => task.type === '图片上传').map(task => task.id),
-  ...H5_CONTEST_TASKS
-]);
+// 版本一沿用暂行策略前的车主端配置。安全得分任务在两个版本中都需要参赛和上传截图。
+const H5_VERSION_ONE_TASKS = {
+  'd3-energy': {
+    desc: '首次充电后发放', guide: '完成首次充电',
+    type: '首次充电', modeKey: 'auto', action: '查看进度'
+  },
+  'd4-adas': {
+    desc: '完成遥控泊车后发放', guide: '完成遥控泊车',
+    type: '遥控泊车', modeKey: 'auto', action: '体验功能'
+  },
+  'd5-voice': {
+    desc: '操作远程开空调功能后发放', guide: '通过车机语音指令操控导航、音乐或空调任一功能',
+    type: 'APP 远控', modeKey: 'auto', action: '打开远控'
+  },
+  'remote-unlock': {
+    desc: '远程解锁≥3次', guide: '打开东风日产APP-【爱车】-远程解锁',
+    type: 'APP 远控', modeKey: 'auto', action: '查看指引'
+  },
+  'd6-custom': {
+    desc: '操作远程开启哨兵模式后发放', guide: '打开东风日产APP-【爱车】-开启哨兵模式',
+    type: '个性化', modeKey: 'auto', action: '查看指引'
+  },
+  'week4-safe-rank': {
+    desc: '安全得分排名赛前20%发放', guide: '上传行车管家得分截图',
+    type: '排名', modeKey: 'manual', action: '查看排名任务'
+  }
+};
+
+function needsImageProof(task) {
+  return task.type === '图片上传' || H5_CONTEST_TASKS.has(task.id);
+}
 const H5_MINI_JUMP_RULES = {
   'd0-bind': 'app-toast',
   'd4-adas': 'mini-unavailable',
@@ -210,7 +237,8 @@ const storageKeys = {
   ownerActivity: 'nx7-90day-owner-activity-v1',
   sampleDate: 'nx7-90day-sample-date-v1',
   h5FirstVisit: 'nx7-90day-h5-first-visit-v1',
-  h5Preview: 'nx7-90day-h5-preview-v1'
+  h5Preview: 'nx7-90day-h5-preview-v1',
+  h5Version: 'nx7-90day-h5-version'
 };
 const REVIEW_IMAGE_MAX_MB = 3;
 const REVIEW_IMAGE_MAX_BYTES = REVIEW_IMAGE_MAX_MB * 1024 * 1024;
@@ -429,10 +457,13 @@ const H5_WEEK_PURPOSES = {
 };
 const H5_DEFAULT_PREVIEW = { weeks: 'first', taskMode: 'todo', week: 1, claimed: [] };
 
-function getH5Tasks() {
-  return Object.entries(H5_TASK_COPY).map(([id, [title, reward, desc]]) => ({
-    ...TASKS.find(task => task.id === id), id, title, reward, desc
-  }));
+function getH5Tasks(version = '2') {
+  return Object.entries(H5_TASK_COPY).map(([id, [title, reward, desc]]) => {
+    const task = { ...TASKS.find(item => item.id === id), id, title, reward, desc, guide: H5_TASK_GUIDES[id] };
+    const original = version === '1' && H5_VERSION_ONE_TASKS[id];
+    if (!original) return task;
+    return { ...task, ...original, requiresPhoto: false, mode: original.modeKey === 'auto' ? '系统自动' : '人工审核' };
+  });
 }
 
 function h5TaskWeek(task) {
@@ -455,7 +486,17 @@ function initH5() {
   }
 
   $('.h5-shell').hidden = false;
-  const h5Tasks = new Map(getH5Tasks().map(task => [task.id, task]));
+  const versionButtons = $$('[data-h5-version]');
+  const h5Tasks = new Map();
+  const applyVersion = version => {
+    for (const task of getH5Tasks(version)) h5Tasks.set(task.id, task);
+    for (const button of versionButtons) {
+      button.setAttribute('aria-pressed', String(button.dataset.h5Version === version));
+    }
+    for (const rule of $$('[data-rule-version]')) rule.hidden = rule.dataset.ruleVersion !== version;
+  };
+  const requestedVersion = params.get('version') || readJSON(storageKeys.h5Version, '2');
+  applyVersion(requestedVersion === '1' ? '1' : '2');
   const h5TaskWeeks = new Map([...h5Tasks].map(([id, task]) => [id, h5TaskWeek(task)]));
   const weekButtons = $$('#stageTabs [data-week]');
   const previewControls = $('.h5-preview-controls');
@@ -551,9 +592,9 @@ function initH5() {
     if (!task || h5TaskWeeks.get(task.id) > lastUnlockedWeek()) return;
     guideTask = task;
     $('#h5GuideTitle').textContent = task.title;
-    $('#h5GuideInstructions').textContent = H5_TASK_GUIDES[task.id];
+    $('#h5GuideInstructions').textContent = task.guide;
     $('#h5GuideCondition').textContent = task.desc;
-    const needsProof = H5_PROOF_TASKS.has(task.id);
+    const needsProof = needsImageProof(task);
     const isContest = H5_CONTEST_TASKS.has(task.id);
     $('#h5GuideRaceStep').hidden = !isContest;
     $('#h5GuideProofStep').hidden = !isContest;
@@ -586,7 +627,11 @@ function initH5() {
     }
     guideDialog.close();
     if (jump === 'preview') {
-      window.location.assign(`./h5.html?task=${guideTask.id}&target=${guidePlatform.value}`);
+      const destination = new URL(window.location.href);
+      destination.searchParams.set('task', guideTask.id);
+      destination.searchParams.set('target', guidePlatform.value);
+      destination.hash = '';
+      window.location.assign(destination.href);
     } else if (jump === 'app-toast') {
       showToast('请前往东风日产 APP 完成认证');
     }
@@ -771,6 +816,18 @@ function initH5() {
     render();
   };
 
+  versionButtons.forEach(button => button.addEventListener('click', () => {
+    if (button.getAttribute('aria-pressed') === 'true') return;
+    const version = button.dataset.h5Version;
+    applyVersion(version);
+    render();
+    writeJSON(storageKeys.h5Version, version);
+    const url = new URL(window.location.href);
+    url.searchParams.set('version', version);
+    history.replaceState(history.state, '', url);
+    showToast(version === '1' ? '版本一 · 原任务规则' : '版本二 · 暂行策略');
+  }));
+
   weekOptions.addEventListener('change', () => {
     preview.weeks = weekOptions.value;
     if (preview.weeks === 'first') preview.week = 1;
@@ -844,7 +901,7 @@ function initH5() {
     }
     if (event.key !== storageKeys.ownerActivity) return;
     render();
-    if (guideDialog.open && H5_PROOF_TASKS.has(guideTask.id)) refreshGuideProof();
+    if (guideDialog.open && needsImageProof(guideTask)) refreshGuideProof();
     if (openedTaskId && !$('#taskSubmission')) openTask(openedTaskId);
   });
   const renderOnEntry = () => {
@@ -865,6 +922,11 @@ function initH5() {
     const task = h5Tasks.get(id);
     const destination = $('#h5TaskDestination');
     const content = $('#h5TaskDestinationContent');
+    const returnURL = new URL(window.location.href);
+    returnURL.searchParams.delete('task');
+    returnURL.searchParams.delete('target');
+    returnURL.hash = 'weeklyTasksHeading';
+    $('a', destination).href = returnURL.href;
     $('#h5ActivityView').hidden = true;
     destination.hidden = false;
     if (!task || !week || week > lastUnlockedWeek()) {

@@ -7,7 +7,7 @@
   <meta name="description" content="NX7 车主 90 天成长计划 H5">
   <title>NX7 · 90 天成长计划</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./styles.css?v=21">
+  <link rel="stylesheet" href="./styles.css?v=29">
   <style>
     .activity-rules { margin-top: 32px; scroll-margin-top: 18px; }
     .activity-rules h2 { margin: 0 0 16px; font-size: 23px; }
@@ -48,7 +48,13 @@
       <section class="h5-hero">
         <div class="h5-ambient h5-ambient-one"></div>
         <div class="h5-ambient h5-ambient-two"></div>
-        <p class="h5-welcome">早上好，NX7 车主</p>
+        <div class="h5-welcome">
+          <span>早上好，NX7 车主</span>
+          <div class="h5-version-switch" role="group" aria-label="切换版本">
+            <button type="button" data-h5-version="1" aria-pressed="false">版本一</button>
+            <button type="button" data-h5-version="2" aria-pressed="true">版本二</button>
+          </div>
+        </div>
         <h1>开启你的<br><strong>90 天车主成长计划</strong></h1>
         <p class="h5-hero-copy">从认证绑车到车友共创，每一次探索都会让你更懂 NX7。</p>
         <div class="vehicle-stage" aria-hidden="true">
@@ -109,8 +115,10 @@
             <li><strong>任务达标判定分以下方式：</strong>
               <ol>
                 <li><strong>系统自动判定</strong>（认证、资料完善、视频完播、问卷提交）：以后台记录为准，挂机、挂后台、拖进度条、静音刷时长、乱答刷答不计为有效完成；</li>
-                <li><strong>车联网数据回传</strong>仅适用于任务说明中标明按回传记录判定的任务。数据回传可能受车辆状态、网络信号影响存在延迟，一般<em>【？】</em>个工作日内同步。记录未回传的，可检查车辆联网后重新操作，再联系客服核实补录。</li>
-                <li><strong>凭证审核</strong>适用于座舱基础设置、补能打卡、遥控泊车、语音互动、远程解锁、远程开启哨兵模式、安全得分前 20% 等要求上传图片的任务。请按任务指引上传清晰的照片或截图，格式限 JPG / PNG / WebP、不超过 3MB，主办方<em>【7】</em>个工作日内审核。照片模糊、与任务无关、使用网图或重复凭证、篡改拼接的不予通过，可在活动期内按提示补交<em>【1】</em>次。</li>
+                <li data-rule-version="1" hidden><strong>车联网数据回传</strong>（首次充电/加油、智驾体验、语音互动、哨兵模式设置、7天无急加急转等）：以车联网平台或行车管家回传记录为准，数据回传可能受车辆状态、网络信号影响存在延迟，一般<em>【？】</em>个工作日内同步；记录未回传的，可检查车辆联网后重新操作，再联系客服核实补录；</li>
+                <li data-rule-version="1" hidden><strong>凭证审核</strong>（车机基础设置照片）：上传清晰可辨的车机设置界面照片，格式限 JPG / PNG / WebP、不超过 3MB，主办方<em>【7】</em>个工作日内审核；照片模糊、与任务无关、使用网图或重复凭证、篡改拼接的不予通过，可在活动期内按提示补交<em>【1】</em>次；</li>
+                <li data-rule-version="2"><strong>车联网数据回传</strong>仅适用于任务说明中标明按回传记录判定的任务。数据回传可能受车辆状态、网络信号影响存在延迟，一般<em>【？】</em>个工作日内同步。记录未回传的，可检查车辆联网后重新操作，再联系客服核实补录。</li>
+                <li data-rule-version="2"><strong>凭证审核</strong>适用于座舱基础设置、补能打卡、遥控泊车、语音互动、远程解锁、远程开启哨兵模式、安全得分前 20% 等要求上传图片的任务。请按任务指引上传清晰的照片或截图，格式限 JPG / PNG / WebP、不超过 3MB，主办方<em>【7】</em>个工作日内审核。照片模糊、与任务无关、使用网图或重复凭证、篡改拼接的不予通过，可在活动期内按提示补交<em>【1】</em>次。</li>
                 <li><strong>电话回访：</strong>官方号码在<em>【？:00—？:00】</em>外呼，接通后客服会先告知来电目的；是否接听、是否配合由用户自主决定，拒接则视为回访不成功，不影响其他权益，明确不愿再接的不再外呼；为保证通话质量，通话可能录音；</li>
               </ol>
             </li>
@@ -186,6 +194,6 @@
     </div>
   </div>
   <div class="toast" id="toast" role="status"></div>
-  <script src="./app.js?v=28"></script>
+  <script src="./app.js?v=29"></script>
 </body>
 </html>
