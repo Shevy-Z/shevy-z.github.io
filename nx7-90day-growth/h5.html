@@ -84,6 +84,11 @@
                 <option value="claim">待领取</option>
                 <option value="completed">已完成</option>
               </select>
+              <label for="h5CountdownOptions">倒计时状态</label>
+              <select id="h5CountdownOptions">
+                <option value="start">倒计时开始</option>
+                <option value="end">倒计时结束</option>
+              </select>
               <button class="quiet-button" id="resetProgress" type="button">重置自动任务</button>
             </div>
           </details>
@@ -196,6 +201,6 @@
     </div>
   </div>
   <div class="toast" id="toast" role="status"></div>
-  <script src="./app.js?v=30"></script>
+  <script src="./app.js?v=31"></script>
 </body>
 </html>

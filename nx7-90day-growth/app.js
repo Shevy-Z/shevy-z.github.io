@@ -442,7 +442,7 @@ function saveActivity(state, message, onSuccess) {
 const H5_ACTIVITY_DAYS = 90;
 const H5_STARTER_TASKS = new Set(['d0-bind', 'd0-profile']);
 const H5_STARTER_DURATION = 7 * 24 * 60 * 60 * 1000;
-const H5_STARTER_CLOSED = '任务已关闭，超时完成不发放奖励';
+const H5_STARTER_CLOSED = '已过7天时效，任务已关闭';
 
 function starterCountdown(milliseconds) {
   const seconds = Math.ceil(Math.max(0, milliseconds) / 1000);
@@ -514,6 +514,7 @@ function initH5() {
   const previewControls = $('.h5-preview-controls');
   const weekOptions = $('#h5WeekOptions');
   const taskOptions = $('#h5TaskOptions');
+  const countdownOptions = $('#h5CountdownOptions');
   let preview = { ...H5_DEFAULT_PREVIEW, ...readJSON(storageKeys.h5Preview, {}) };
   const lastUnlockedWeek = () => preview.weeks === 'all' ? weekButtons.length : 1;
   const savePreview = () => writeJSON(storageKeys.h5Preview, preview);
@@ -523,21 +524,23 @@ function initH5() {
     starterDeadline = Date.now() + H5_STARTER_DURATION;
     writeJSON(storageKeys.h5StarterDeadline, starterDeadline);
   }
-  const starterExpired = id => H5_STARTER_TASKS.has(id) && Date.now() >= starterDeadline;
+  // 演示只覆盖当前预览的截止时间，保留首次进入活动页时记录的期限。
+  const countdownDeadline = () => preview.countdownDeadline ?? starterDeadline;
+  const starterExpired = id => H5_STARTER_TASKS.has(id) && Date.now() >= countdownDeadline();
   // 原型中的「待领取」表示已经达标。切换演示状态不能让超时任务获得新奖励。
   if (preview.taskMode !== 'todo' && !preview.taskModeAt) {
     preview.taskModeAt = Date.now();
     savePreview();
   }
   const earnedInTime = id => preview.claimed.includes(id) ||
-    (preview.taskMode !== 'todo' && preview.taskModeAt < starterDeadline);
+    (preview.taskMode !== 'todo' && preview.taskModeAt < countdownDeadline());
   const deadlineHint = (id, status) => {
     if (!H5_STARTER_TASKS.has(id)) return '';
     if (status === 'expired') return `<span class="task-closed">${H5_STARTER_CLOSED}</span>`;
     if (status !== 'todo') return '';
     return `<span class="task-countdown" role="timer" aria-live="off">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-      <span><b data-starter-clock>${starterCountdown(starterDeadline - Date.now())}</b> 后任务即将关闭</span>
+      <span><b data-starter-clock>${starterCountdown(countdownDeadline() - Date.now())}</b> 后任务即将关闭</span>
     </span>`;
   };
   const today = todayInShanghai();
@@ -868,7 +871,16 @@ function initH5() {
   let starterTick;
   function syncStarterClock() {
     clearTimeout(starterTick);
-    const remaining = starterDeadline - Date.now();
+    const remaining = countdownDeadline() - Date.now();
+    const mode = remaining > 0 ? 'start' : 'end';
+    if (countdownOptions.value !== mode) {
+      countdownOptions.value = mode;
+      if (mode === 'start' && guideDialog.open && H5_STARTER_TASKS.has(guideTask.id)) {
+        $('#h5GuideDeadline').innerHTML = deadlineHint(guideTask.id, 'todo');
+        updateGuideAction();
+      }
+      if (mode === 'start' && H5_STARTER_TASKS.has(params.get('task'))) renderTaskDestination();
+    }
     if (remaining > 0) {
       if (document.hidden) return;
       const text = starterCountdown(remaining);
@@ -912,6 +924,12 @@ function initH5() {
     preview.claimed = [];
     savePreview();
     render();
+  });
+  countdownOptions.addEventListener('change', () => {
+    preview.countdownDeadline = Date.now() + (countdownOptions.value === 'start' ? H5_STARTER_DURATION : 0);
+    savePreview();
+    render();
+    syncStarterClock();
   });
   document.addEventListener('click', event => {
     if (previewControls.open && !previewControls.contains(event.target)) previewControls.open = false;
@@ -983,6 +1001,7 @@ function initH5() {
     if (event.key === storageKeys.h5Preview) {
       preview = { ...H5_DEFAULT_PREVIEW, ...readJSON(storageKeys.h5Preview, {}) };
       render();
+      syncStarterClock();
       return;
     }
     if (event.key !== storageKeys.ownerActivity) return;
@@ -1003,7 +1022,9 @@ function initH5() {
   });
   renderOnEntry();
 
-  if (params.has('task')) {
+  if (params.has('task')) renderTaskDestination();
+
+  function renderTaskDestination() {
     const id = params.get('task');
     const week = h5TaskWeeks.get(id);
     const task = h5Tasks.get(id);
