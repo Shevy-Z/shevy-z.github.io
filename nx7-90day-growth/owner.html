@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>我的 · NX7 车主端</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./owner.css">
+  <script src="./owner.js" defer></script>
+</head>
+<body>
+  <main class="phone" aria-label="车主端我的页面">
+    <div class="scroll">
+      <div class="profile">
+        <div class="status" aria-hidden="true">
+          <b>11:08</b>
+          <svg viewBox="0 0 222 42" width="222" height="42">
+            <path d="M5 19v-3m15 3v-7m15 7V8m15 11V4M5 35v-2m15 2v-2m15 2v-2m15 2v-2" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+            <path d="M74 12Q98 -8 122 12L117 18Q98 3 79 18ZM83 22Q98 9 113 22L108 28Q98 19 88 28ZM92 32Q98 26 104 32L98 39Z"/>
+            <rect x="142" y="3" width="70" height="36" rx="10" fill="#bbb"/>
+            <path d="M216 15q8 6 0 12" fill="#bbb"/>
+            <path d="M196 3H152q-10 0-10 10v16q0 10 10 10h44Z"/>
+            <text x="177" y="32" fill="white" font-size="31" font-weight="650" text-anchor="middle">73</text>
+          </svg>
+        </div>
+        <div class="capsule">
+          <svg viewBox="0 0 50 24" aria-hidden="true"><circle cx="7" cy="12" r="5"/><circle cx="25" cy="12" r="8"/><circle cx="43" cy="12" r="5"/></svg>
+          <a href="./index.html" aria-label="返回项目首页"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18.5" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="22" cy="22" r="7"/></svg></a>
+        </div>
+        <div class="tools" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 60 60"><path d="M17 5h26l15 25-15 25H17L2 30Z"/><circle cx="30" cy="30" r="12"/></svg>
+          <svg class="icon" viewBox="0 0 60 60"><path d="M5 20v-8a7 7 0 0 1 7-7h8m20 0h8a7 7 0 0 1 7 7v8m0 20v8a7 7 0 0 1-7 7h-8m-20 0h-8a7 7 0 0 1-7-7v-8m12-10h26"/></svg>
+          <svg class="icon" viewBox="0 0 60 60"><path d="M5 35v-7a25 25 0 0 1 50 0v10a16 16 0 0 1-16 16h-12M5 27h9q4 0 4 4v6q0 5-4 5H9q-4 0-4-5Zm50 0h-9q-4 0-4 4v6q0 5 4 5h8"/></svg>
+        </div>
+        <section class="account" aria-label="车主信息">
+          <div class="avatar">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <defs>
+                <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#00a4f2"/><stop offset="1" stop-color="#10cafa"/></linearGradient>
+                <linearGradient id="sea" x2=".3" y2="1"><stop stop-color="#00a6ae"/><stop offset=".32" stop-color="#25d5d2"/><stop offset="1" stop-color="#e0f4e8"/></linearGradient>
+                <linearGradient id="sand"><stop stop-color="#faf6ef"/><stop offset=".57" stop-color="#fffefb"/><stop offset="1" stop-color="#e1e3d7"/></linearGradient>
+                <linearGradient id="shore" x2="0" y2="1"><stop stop-color="#31560d"/><stop offset=".72" stop-color="#6d9120"/><stop offset="1" stop-color="#e4c489"/></linearGradient>
+              </defs>
+              <path fill="url(#sky)" d="M0 0h200v118H0z"/>
+              <path fill="url(#sea)" d="M0 108h200v92H0z"/>
+              <path fill="url(#sand)" d="M0 102l89 6q23 11 3 42t18 50H0Z"/>
+              <path fill="#287d74" d="M99 108q27-6 51 0Z"/>
+              <path fill="url(#shore)" d="M0 80l9 9 4-5 4 5 5-6 3 10 9-3 7 6 9-2 5 4 9-1 8 7 18 4L0 118Z"/>
+              <path fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" d="M96 110q23 11 6 40t12 50m6-54q24 2 61 16"/>
+            </svg>
+          </div>
+          <div class="identity">
+            <h1>车主123</h1>
+            <div class="level"><span class="vip"><b>VIP</b>银卡</span><span>1勋章</span><i class="next"></i></div>
+          </div>
+          <div class="check-in">
+            <svg class="icon" viewBox="0 0 36 36"><rect x="3" y="5" width="30" height="28" rx="2"/><path d="M10 2v7m16-7v7M4 13h28M11 23l5 5 9-10"/></svg>签到
+          </div>
+        </section>
+        <ul class="assets">
+          <li><svg class="icon" viewBox="0 0 60 60"><path d="M12 6h24l17 15v26q0 7-7 7H12q-5 0-5-6V12q0-6 5-6ZM17 25h16M17 39h27"/></svg>订单</li>
+          <li><svg class="icon" viewBox="0 0 60 60"><ellipse cx="30" cy="17" rx="24" ry="10"/><path d="M11 23c-23 20 61 20 38 0M11 36c-23 20 61 20 38 0"/></svg><span>积分 <em>99+</em></span></li>
+          <li><svg class="icon" viewBox="0 0 60 60"><rect x="3" y="19" width="54" height="36" rx="5"/><path d="m11 19 4-9q2-4 6-2l26 11M22 30l7 14 7-14"/></svg>会员</li>
+          <li><svg class="icon" viewBox="0 0 60 60"><path d="M11 8h38q6 0 6 6v8a9 9 0 0 0 0 16v8q0 6-6 6H11q-6 0-6-6v-8a9 9 0 0 0 0-16v-8q0-6 6-6ZM22 30h16"/></svg><span>卡券 <em>9</em></span></li>
+        </ul>
+        <section class="vehicle" aria-label="认证车辆">
+          <svg class="car" viewBox="0 0 144 60" aria-hidden="true">
+            <path fill="#e9e9e9" d="m6 41 3-10 32-8C64 5 95 7 118 19l16 2 2 10 2 11-11 4H14Z"/>
+            <path fill="#dedede" d="M49 23q13-10 29-10v10Zm33-10q19-1 32 8l-32 2Z"/>
+            <path fill="#ddd" d="M6 42h132l-5 5H12Z"/><circle cx="31" cy="45" r="10" fill="#d8d8d8"/><circle cx="111" cy="45" r="10" fill="#d8d8d8"/>
+            <path fill="none" stroke="#eee" stroke-width="6" stroke-linecap="round" d="M31 45h.1M111 45h.1"/>
+          </svg>
+          <div><h2>奇骏</h2><div class="plate">粤A•••7X <span>认证车辆</span></div></div>
+          <span class="details">车辆详情<i class="next"></i></span>
+        </section>
+        <ul class="services">
+          <li><svg class="icon" viewBox="0 0 64 64"><rect x="4" y="19" width="56" height="8" rx="4"/><path d="M10 28v25q0 6 6 6h32q6 0 6-6V28M27 28v30m10 0V28m-5-10C2 20 21-9 32 13c11-22 30 7 0 5Z"/></svg>福利</li>
+          <li><svg class="icon" viewBox="0 0 64 64"><path d="M13 7h38q6 0 6 6v33q0 5-6 5H39l-7 6-7-6H13q-6 0-6-5V13q0-6 6-6Z"/><path d="m32 17 4 7 8 2-6 6 1 8-7-4-7 4 1-8-6-6 8-2Z"/></svg>口碑</li>
+          <li><svg class="icon" viewBox="0 0 64 64"><path d="M2 28h7l5-12q3-6 17-6t17 6l5 12h8M9 28 7 33v15q0 5 5 5h5l3-6h8m-7-16q9 2 19 0m8 2 4 8 9 1-7 7 2 9-8-4-8 4 1-9-6-7 9-1Z"/></svg>推荐</li>
+          <li><svg class="icon" viewBox="0 0 64 64"><path d="m32 4 25 13v30L32 60 7 47V17Zm-11 23 11 16 11-16"/></svg>活动</li>
+          <li><svg class="icon" viewBox="0 0 64 64"><path d="m3 54 9-6q11-8 12-22H13L31 3l19 23H39Q35 52 3 54Zm41-2h17m-8-8v17"/></svg>粉丝<small>3</small></li>
+          <li><svg class="icon" viewBox="0 0 64 64"><circle cx="31" cy="16" r="12"/><path d="M18 37Q1 42 2 53q1 6 31 5m17-24 4 8 9 1-7 7 2 9-8-4-8 4 1-9-6-7 9-1Z"/></svg>关注<small>2</small></li>
+          <li><svg class="icon" viewBox="0 0 64 64"><path d="M17 3h21q20 1 20 21v28q0 9-9 9H17Q6 61 6 51V13Q6 3 17 3ZM39 4v10q0 8 8 8h10M17 32h25M17 44h19"/></svg>发布<small>2</small></li>
+          <li><svg class="icon" viewBox="0 0 64 64"><path d="m32 3 10 19 21 3-16 15 4 21-19-10-19 10 4-21L2 25l21-3Z"/></svg>收藏<small>0</small></li>
+        </ul>
+        <i class="expand" aria-hidden="true"></i>
+        <section class="messages">
+          <h2>最新消息</h2><span>11条最新消息<i class="next"></i></span>
+        </section>
+      </div>
+    </div>
+    <ul class="tabs" aria-label="底部导航">
+      <li><svg class="icon" viewBox="0 0 60 60"><circle cx="30" cy="30" r="25"/><path d="m24 36 13-13"/></svg>发现</li>
+      <li><svg class="icon" viewBox="0 0 60 60"><path d="M11 50V12q0-5 6-5h26q6 0 6 5v38q0 5-5 3l-14-8-14 8q-5 2-5-3ZM23 24h14"/></svg>服务</li>
+      <li><svg class="icon" viewBox="0 0 64 60"><path d="M1 24h7l5-12q2-5 19-5t19 5l5 12h7M8 24l-3 7v17q0 4 5 4h6l5-5h22l5 5h6q5 0 5-4V31l-3-7m-32 8h16"/></svg>爱车</li>
+      <li><svg class="icon" viewBox="0 0 60 60"><path d="M14 7h32q5 0 5 5l3 36q0 5-5 5H11q-5 0-5-5l3-36q0-5 5-5Zm9 18q7 6 14 0"/></svg>商城</li>
+      <li aria-current="page"><svg class="icon" viewBox="0 0 60 60"><circle cx="30" cy="30" r="25"/><path d="M22 31q8 8 16 0"/></svg>我的</li>
+    </ul>
+    <div class="drag-area">
+      <a class="activity" href="./h5.html" draggable="false" aria-label="进入 NX7 90 天成长计划活动" title="点击进入成长计划，拖动可移动">
+        <svg viewBox="0 0 200 162" aria-hidden="true">
+          <defs>
+            <linearGradient id="box" x2="0" y2="1"><stop stop-color="#f23820"/><stop offset=".32" stop-color="#ff7541"/><stop offset="1" stop-color="#eb2722"/></linearGradient>
+            <linearGradient id="gold" x2=".3" y2="1"><stop stop-color="#ffea8a"/><stop offset=".5" stop-color="#ffbb3d"/><stop offset="1" stop-color="#f2930b"/></linearGradient>
+            <linearGradient id="lid" x2="1" y2=".2"><stop stop-color="#ff933e"/><stop offset=".5" stop-color="#ff5530"/><stop offset="1" stop-color="#fa3122"/></linearGradient>
+          </defs>
+          <circle cx="100" cy="92" r="72" fill="#fff1d6" stroke="white" stroke-width="6"/>
+          <path fill="#ffb022" d="m30 34 4 12 12 4-12 4-4 12-4-12-12-4 12-4zm141-6 3 8 8 3-8 3-3 8-3-8-8-3 8-3zM19 99l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+          <g transform="rotate(-7 100 90)">
+            <rect x="45" y="70" width="110" height="85" rx="12" fill="url(#box)"/>
+            <path d="M87 76h26v79H87z" fill="url(#gold)"/>
+            <path d="M98 55C67 10 38 50 98 55Zm4 0c31-45 60-5 0 0Z" transform="translate(0 -14) scale(1 1.23)" fill="none" stroke="url(#gold)" stroke-width="12" stroke-linejoin="round"/>
+            <rect x="37" y="50" width="126" height="31" rx="9" fill="url(#lid)"/>
+            <path d="M86 50h28v31H86z" fill="#ffdb60"/>
+            <rect x="57" y="88" width="86" height="46" rx="23" fill="#fff4c6" stroke="#ffc342" stroke-width="3"/>
+            <text x="100" y="123" text-anchor="middle" font-size="34" font-weight="800" fill="#db3519">90<tspan font-size="25">天</tspan></text>
+          </g>
+        </svg>
+        <span>成长计划</span>
+      </a>
+    </div>
+  </main>
+</body>
+</html>
