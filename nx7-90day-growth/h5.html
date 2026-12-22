@@ -7,7 +7,7 @@
   <meta name="description" content="NX7 车主 90 天成长计划 H5">
   <title>NX7 · 90 天成长计划</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./styles.css?v=30">
+  <link rel="stylesheet" href="./styles.css?v=31">
   <style>
     .activity-rules { margin-top: 32px; scroll-margin-top: 18px; }
     .activity-rules h2 { margin: 0 0 16px; font-size: 23px; }
@@ -34,13 +34,12 @@
   </style>
 </head>
 <body class="h5-page" data-page="h5">
-  <div class="h5-shell" hidden>
+  <div class="h5-shell">
     <header class="h5-header">
       <a class="h5-logo" href="./index.html" aria-label="返回项目首页"><span>N</span><b>NX7</b></a>
-      <nav class="h5-utils" aria-label="活动说明与交互入口">
+      <nav class="h5-utils" aria-label="活动说明">
         <a href="./product-doc.html">产品说明</a>
         <a href="./confirmations.html">待确认 <i id="h5PendingCount">0</i></a>
-        <a class="h5-demo-link" href="./h5.html?vehicleModel=other">非NX7车主交互</a>
       </nav>
     </header>
 
@@ -49,7 +48,7 @@
         <div class="h5-ambient h5-ambient-one"></div>
         <div class="h5-ambient h5-ambient-two"></div>
         <div class="h5-welcome">
-          <span>早上好，NX7 车主</span>
+          <span id="h5BindingStatus">未完成绑车认证</span>
           <div class="h5-version-switch" role="group" aria-label="切换版本">
             <button type="button" data-h5-version="1" aria-pressed="false">版本一</button>
             <button type="button" data-h5-version="2" aria-pressed="true">版本二</button>
@@ -114,7 +113,7 @@
           <ol>
             <li><strong>活动周期：</strong>NX7车主完成APP绑车且领取本活动任务90天内；</li>
             <li>「绑定 APP · 首见礼」和「新手报到」自首次进入活动页起限时 7 天。到期后未完成的任务关闭，超时完成不发放奖励。限时内已达标的奖励仍可领取。</li>
-            <li>活动期间，已购NX7车辆的用户可在东风日产 APP / 小程序活动页查看任务列表，按指引逐项完成任务，任务真实完成并达标后，按规则发放对应奖励；</li>
+            <li>未绑车也可进入活动页查看任务。请按「绑定 APP · 首见礼」的指引，在东风日产 APP 完成绑车认证。各项任务达标后，按规则发放对应奖励。</li>
             <li>登录APP或小程序所使用的手机号视为参与本活动的手机号，后续奖励均以该手机号为准；该手机号需与车主认证时预留的手机号码一致，号码不一致的，相关任务不予达标，亦不予发放奖励。</li>
             <li>各任务奖励以活动页实时展示为准，包括但不限于积分/成长值/电子勋章等；</li>
             <li>每位用户限参与 1 次，每个任务限达标领奖 1 次；奖励不可转赠、不可兑换现金、不可倒卖套现；</li>
@@ -148,14 +147,6 @@
       <section id="h5TaskDestinationContent"></section>
     </main>
   </div>
-
-  <dialog class="owner-eligibility-dialog" id="ownerEligibilityDialog" aria-labelledby="ownerEligibilityTitle" aria-describedby="ownerEligibilityMessage">
-    <h2 id="ownerEligibilityTitle">温馨提示</h2>
-    <p id="ownerEligibilityMessage">本次活动仅限NX7车主</p>
-    <form method="dialog">
-      <button class="primary-action" type="submit" autofocus>知道了</button>
-    </form>
-  </dialog>
 
   <dialog class="h5-guide-dialog" id="h5GuideDialog" aria-labelledby="h5GuideTitle">
     <header class="h5-guide-header">
@@ -201,6 +192,6 @@
     </div>
   </div>
   <div class="toast" id="toast" role="status"></div>
-  <script src="./app.js?v=31"></script>
+  <script src="./app.js?v=32"></script>
 </body>
 </html>

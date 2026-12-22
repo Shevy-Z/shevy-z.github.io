@@ -7,9 +7,10 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./owner.css">
   <script src="./owner.js" defer></script>
+  <script src="./app.js?v=32" defer></script>
 </head>
 <body>
-  <main class="phone" aria-label="车主端我的页面">
+  <main class="phone" aria-label="我的页面">
     <div class="scroll">
       <div class="profile">
         <div class="status" aria-hidden="true">
@@ -32,7 +33,7 @@
           <svg class="icon" viewBox="0 0 60 60"><path d="M5 20v-8a7 7 0 0 1 7-7h8m20 0h8a7 7 0 0 1 7 7v8m0 20v8a7 7 0 0 1-7 7h-8m-20 0h-8a7 7 0 0 1-7-7v-8m12-10h26"/></svg>
           <svg class="icon" viewBox="0 0 60 60"><path d="M5 35v-7a25 25 0 0 1 50 0v10a16 16 0 0 1-16 16h-12M5 27h9q4 0 4 4v6q0 5-4 5H9q-4 0-4-5Zm50 0h-9q-4 0-4 4v6q0 5 4 5h8"/></svg>
         </div>
-        <section class="account" aria-label="车主信息">
+        <section class="account" aria-label="用户信息">
           <div class="avatar">
             <svg viewBox="0 0 200 200" aria-hidden="true">
               <defs>
@@ -50,7 +51,7 @@
             </svg>
           </div>
           <div class="identity">
-            <h1>车主123</h1>
+            <h1>用户123</h1>
             <div class="level"><span class="vip"><b>VIP</b>银卡</span><span>1勋章</span><i class="next"></i></div>
           </div>
           <div class="check-in">
@@ -63,15 +64,15 @@
           <li><svg class="icon" viewBox="0 0 60 60"><rect x="3" y="19" width="54" height="36" rx="5"/><path d="m11 19 4-9q2-4 6-2l26 11M22 30l7 14 7-14"/></svg>会员</li>
           <li><svg class="icon" viewBox="0 0 60 60"><path d="M11 8h38q6 0 6 6v8a9 9 0 0 0 0 16v8q0 6-6 6H11q-6 0-6-6v-8a9 9 0 0 0 0-16v-8q0-6 6-6ZM22 30h16"/></svg><span>卡券 <em>9</em></span></li>
         </ul>
-        <section class="vehicle" aria-label="认证车辆">
+        <section class="vehicle" aria-label="我的车辆">
           <svg class="car" viewBox="0 0 144 60" aria-hidden="true">
             <path fill="#e9e9e9" d="m6 41 3-10 32-8C64 5 95 7 118 19l16 2 2 10 2 11-11 4H14Z"/>
             <path fill="#dedede" d="M49 23q13-10 29-10v10Zm33-10q19-1 32 8l-32 2Z"/>
             <path fill="#ddd" d="M6 42h132l-5 5H12Z"/><circle cx="31" cy="45" r="10" fill="#d8d8d8"/><circle cx="111" cy="45" r="10" fill="#d8d8d8"/>
             <path fill="none" stroke="#eee" stroke-width="6" stroke-linecap="round" d="M31 45h.1M111 45h.1"/>
           </svg>
-          <div><h2>奇骏</h2><div class="plate">粤A•••7X <span>认证车辆</span></div></div>
-          <span class="details">车辆详情<i class="next"></i></span>
+          <div><h2>我的车辆</h2><div class="plate" id="profileBindingStatus">未完成绑车认证</div></div>
+          <span class="details">车辆管理<i class="next"></i></span>
         </section>
         <ul class="services">
           <li><svg class="icon" viewBox="0 0 64 64"><rect x="4" y="19" width="56" height="8" rx="4"/><path d="M10 28v25q0 6 6 6h32q6 0 6-6V28M27 28v30m10 0V28m-5-10C2 20 21-9 32 13c11-22 30 7 0 5Z"/></svg>福利</li>

@@ -195,7 +195,7 @@ const CONFIRMATIONS = [
 ];
 
 const H5_GENERAL_FEATURES = [
-  ['车主端 H5', '活动首页', '参与资格', 'NX7 车主校验提示', '非 NX7 车主进入时显示活动资格提示，确认后返回项目首页。'],
+  ['车主端 H5', '活动首页', '车主认证', '绑车认证状态', '所有用户均可直接进入活动页，首次进入默认未认证。「绑定 APP · 首见礼」达标后，「我的」页和活动页同步显示已完成绑车认证。'],
   ['车主端 H5', '活动首页', '进度与奖励', '成长进度总览', '展示活动天数、当前阶段、任务完成进度、累计积分及成长值。'],
   ['车主端 H5', '活动首页', '进度与奖励', '活动结束提示', '活动天数最多显示 90 天，第 91 天起进入活动页时提示活动已结束。'],
   ['车主端 H5', '每周任务', '成长地图', '切换任务周次', '展示五周任务标签，选择已开放周次可切换任务列表，点击未开放周次时提示敬请期待。'],
@@ -469,6 +469,36 @@ const H5_WEEK_PURPOSES = {
 };
 const H5_DEFAULT_PREVIEW = { weeks: 'first', taskMode: 'todo', week: 1, claimed: [] };
 
+function readH5Preview() {
+  return { ...H5_DEFAULT_PREVIEW, ...readJSON(storageKeys.h5Preview, {}) };
+}
+
+function h5TaskStatus(id, preview, deadline) {
+  if (preview.claimed.includes(id)) return 'completed';
+  const earnedInTime = preview.taskMode !== 'todo' && preview.taskModeAt < deadline;
+  if (H5_STARTER_TASKS.has(id) && Date.now() >= deadline && !earnedInTime) return 'expired';
+  return preview.taskMode;
+}
+
+function bindingLabel(status) {
+  return status === 'claim' || status === 'completed' ? '已完成绑车认证' : '未完成绑车认证';
+}
+
+function initProfileBinding() {
+  const label = $('#profileBindingStatus');
+  if (!label) return;
+  // 「我的」页只读取任务状态，首次进入 H5 时才开始计时。
+  const refresh = () => {
+    const preview = readH5Preview();
+    const deadline = preview.countdownDeadline ?? readJSON(storageKeys.h5StarterDeadline, Infinity);
+    label.textContent = bindingLabel(h5TaskStatus('d0-bind', preview, deadline));
+  };
+  window.addEventListener('pageshow', refresh);
+  window.addEventListener('storage', event => {
+    if (!event.key || event.key === storageKeys.h5Preview || event.key === storageKeys.h5StarterDeadline) refresh();
+  });
+}
+
 function getH5Tasks(version = '2') {
   return Object.entries(H5_TASK_COPY).map(([id, [title, reward, desc]]) => {
     const task = { ...TASKS.find(item => item.id === id), id, title, reward, desc, guide: H5_TASK_GUIDES[id] };
@@ -486,18 +516,7 @@ function initH5() {
   const list = $('#h5TaskList');
   if (!list) return;
 
-  // URL-provided vehicle model supports the prototype's two entry states.
   const params = new URLSearchParams(window.location.search);
-  const vehicleModel = params.get('vehicleModel');
-  if (vehicleModel !== null && vehicleModel.trim().toUpperCase() !== 'NX7') {
-    const eligibilityDialog = $('#ownerEligibilityDialog');
-    eligibilityDialog.addEventListener('cancel', event => event.preventDefault());
-    eligibilityDialog.addEventListener('close', () => window.location.replace('./index.html'));
-    eligibilityDialog.showModal();
-    return;
-  }
-
-  $('.h5-shell').hidden = false;
   const versionButtons = $$('[data-h5-version]');
   const h5Tasks = new Map();
   const applyVersion = version => {
@@ -515,7 +534,7 @@ function initH5() {
   const weekOptions = $('#h5WeekOptions');
   const taskOptions = $('#h5TaskOptions');
   const countdownOptions = $('#h5CountdownOptions');
-  let preview = { ...H5_DEFAULT_PREVIEW, ...readJSON(storageKeys.h5Preview, {}) };
+  let preview = readH5Preview();
   const lastUnlockedWeek = () => preview.weeks === 'all' ? weekButtons.length : 1;
   const savePreview = () => writeJSON(storageKeys.h5Preview, preview);
   // DAY 只按上海日期计数。限时任务单独保存精确到毫秒的截止时间，两个版本共用。
@@ -532,8 +551,6 @@ function initH5() {
     preview.taskModeAt = Date.now();
     savePreview();
   }
-  const earnedInTime = id => preview.claimed.includes(id) ||
-    (preview.taskMode !== 'todo' && preview.taskModeAt < countdownDeadline());
   const deadlineHint = (id, status) => {
     if (!H5_STARTER_TASKS.has(id)) return '';
     if (status === 'expired') return `<span class="task-closed">${H5_STARTER_CLOSED}</span>`;
@@ -691,13 +708,14 @@ function initH5() {
     const selectedWeek = Math.max(1, Math.min(lastUnlockedWeek(), preview.week));
     const { reviews } = activity();
     const visibleTasks = [...h5Tasks.values()].map(task => {
-      let status = preview.claimed.includes(task.id) ? 'completed' : preview.taskMode;
-      if (starterExpired(task.id) && !earnedInTime(task.id)) status = 'expired';
+      let status = h5TaskStatus(task.id, preview, countdownDeadline());
       if (task.requiresPhoto && status === 'todo') {
         status = reviews[reviewKey(DEMO_OWNER, task.id)]?.status || status;
       }
       return { task, status };
     });
+    const binding = visibleTasks.find(({ task }) => task.id === 'd0-bind');
+    $('#h5BindingStatus').textContent = bindingLabel(binding?.status);
     const rows = visibleTasks.filter(({ task }) => h5TaskWeeks.get(task.id) === selectedWeek);
     const weekName = weekButtons[selectedWeek - 1].textContent;
     weekOptions.value = preview.weeks;
@@ -947,7 +965,7 @@ function initH5() {
     if (!button || preview.taskMode !== 'claim') return;
     const id = button.dataset.claimTask;
     if (preview.claimed.includes(id)) return;
-    if (starterExpired(id) && !earnedInTime(id)) return render();
+    if (h5TaskStatus(id, preview, countdownDeadline()) !== 'claim') return render();
     const week = h5TaskWeeks.get(id);
     if (!week || week > lastUnlockedWeek()) return;
     preview.claimed = [...preview.claimed, id];
@@ -999,7 +1017,7 @@ function initH5() {
       return;
     }
     if (event.key === storageKeys.h5Preview) {
-      preview = { ...H5_DEFAULT_PREVIEW, ...readJSON(storageKeys.h5Preview, {}) };
+      preview = readH5Preview();
       render();
       syncStarterClock();
       return;
@@ -1016,7 +1034,7 @@ function initH5() {
   };
   window.addEventListener('pageshow', event => {
     if (!event.persisted) return;
-    preview = { ...H5_DEFAULT_PREVIEW, ...readJSON(storageKeys.h5Preview, {}) };
+    preview = readH5Preview();
     day = elapsedDay();
     renderOnEntry();
   });
@@ -1456,6 +1474,7 @@ function initDocumentTOC() {
 }
 
 updatePendingBadges();
+initProfileBinding();
 initH5();
 initAdmin();
 initConfirmations();
