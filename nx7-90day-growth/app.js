@@ -16,7 +16,7 @@ const TASK_DEFINITIONS = [
   { id: 'co-report', stage: 'co-create', stageLabel: 'D30', icon: 'report', title: '30 天用车报告', reward: '成长值', type: '消息查看', mode: '系统自动', modeKey: 'auto', status: '接口依赖', desc: '在固定时间节点生成并推送 30 天用车报告，用户查看消息后完成任务。', action: '查看报告' },
   { id: 'co-maintenance', stage: 'co-create', stageLabel: 'D30+', icon: 'service', title: '首保提醒', reward: '+300积分', type: '首保提醒', mode: '系统自动', modeKey: 'auto', status: '可复用', desc: '首保回厂提醒信息查看后发放', action: '查看提醒' },
   { id: 'co-creator', stage: 'co-create', stageLabel: 'D30–D90', icon: 'creator', title: 'NX7 达人认证', reward: '+1000 积分 + 勋章', type: '社区活跃', mode: '系统自动', modeKey: 'auto', status: '需开发', desc: '90 天内累计发布 5 篇有效内容，系统在周期内判定内容存在性并发放勋章。', action: '查看进度' },
-  { id: 'co-referral', stage: 'co-create', stageLabel: 'D30–D90', icon: 'referral', title: '转介绍共创', reward: '试驾500积分/购车2000积分', type: '推荐购', mode: '系统自动', modeKey: 'auto', status: '需开发', desc: '推荐购车后发放（积分）', action: '去推荐' },
+  { id: 'co-referral', stage: 'co-create', stageLabel: 'D30–D90', icon: 'referral', title: '转介绍共创', reward: '购车2000积分', type: '推荐购', mode: '系统自动', modeKey: 'auto', status: '需开发', desc: '推荐购车后发放（积分）', action: '去推荐' },
   { id: 'co-shop', stage: 'co-create', stageLabel: 'D30–D90', icon: 'shopping', title: '积分首购任务', reward: '+100 / +300 积分', type: '商城购物', mode: '系统自动', modeKey: 'auto', status: '接口依赖', desc: '首次购买车品发放 100 积分，首次购买保养套餐发放 300 积分，需新商城回传数据。', action: '前往商城' },
   { id: 'graduate', stage: 'graduate', stageLabel: 'D90', icon: 'graduation', title: '90 天毕业礼', reward: '全勤证书 + 成长值', type: '固定节点', mode: '系统自动', modeKey: 'auto', status: '需开发', desc: '在提车后第 90 天定时触发，按任务完成情况发放全勤或普通毕业勋章。', action: '预览证书' },
   { id: 'd3-callback', stage: 'start', stageLabel: 'D3', icon: 'profile', title: '新手启航电话回访', reward: '+10成长值', type: '电话回访', mode: '人工审核', modeKey: 'manual', status: '可复用', desc: '电话回访确认后发放', action: '查看回访' },
@@ -26,67 +26,139 @@ const TASK_DEFINITIONS = [
   { id: 'co-advanced', stage: 'co-create', stageLabel: 'D30+', icon: 'video', title: '进阶学堂', reward: '+50成长值', type: '视频学习', mode: '系统自动', modeKey: 'auto', status: '需开发', desc: '完播视频后发放', action: '开始学习' }
 ];
 
-// 任务名称、奖励和顺序沿用任务清单。活动指引 H 列有暂行策略时，采用该列的完成条件。
+// 腾讯文档「活动指引」BB08J2。卡片用 B/G/D 列，弹窗用 J/K 列。两个版本仅区分操作方式。
 const H5_TASK_COPY = {
-  'd0-bind': ['绑定 APP · 首见礼', '+300积分', '完成认证后可领取'],
-  'd0-profile': ['新手报到', '+30成长值', '完善昵称、性别、我的地址满3项'],
-  'd0-course': ['新手第一课', '+20成长值', '完播视频后发放'],
-  'd3-callback': ['新手启航电话回访', '+10成长值', '电话回访确认后发放'],
-  'd1-cockpit': ['座舱基础设置', '+10成长值', '上传车机照片审核后发放'],
-  'd2-course': ['要点视频观看', '+10成长值', '完播视频后发放'],
-  'd3-energy': ['补能打卡', '+50成长值', '上传充电完成照片审核后发放'],
-  'd4-adas': ['遥控泊车', '+50成长值', '上传泊车照片审核后发放'],
-  'd5-voice': ['语音互动', '+30成长值', '上传APP开空调照片审核后发放'],
-  'remote-unlock': ['远程解锁', '+20成长值', '上传APP远程解锁照片审核后发放'],
-  'd6-custom': ['远程开启哨兵模式', '+20成长值', '上传APP远程开启哨兵模式照片审核后发放'],
-  'd7-quiz': ['新手小测', '+50积分', '完成问卷答题后发放'],
-  'week1-energy': ['能耗挑战周 · 平均电耗达标', '+30成长值', '上传能耗图片审核后发放'],
-  'week2-course': ['会员体系小课', '+20成长值', '完播视频后发放'],
-  'week3-ugc': ['攻略投稿', '+200积分', '社区投稿审核通过后发放'],
-  'week3-featured': ['功能探索 UGC内容精选', '加精 +400积分', '社区投稿评精选后发放'],
-  'week4-safe': ['7 天无急加急转', '+30成长值', '上传行车管家截图审核后发放'],
-  'week4-safe-rank': ['安全得分前 20%', '+50成长值', '上传行车管家得分截图审核后发放'],
-  'co-maintenance': ['首保提醒', '+300积分', '首保回厂提醒信息查看后发放'],
-  'co-advanced': ['进阶学堂', '+50成长值', '完播视频后发放'],
-  'co-creator': ['达人认证', '+1000积分+达人勋章', '90天内发帖≥5篇发放'],
-  'co-referral': ['转介绍共创', '试驾500积分/购车2000积分', '推荐购车后发放（积分）'],
-  'co-shop': ['积分首购任务', '购物100积分+套餐300积分', '使用积分下单后发放'],
-  graduate: ['90 天毕业礼', '勋章+成长值', '90天到期发放']
-};
-
-// 活动指引（BB08J2）用 I 列配套暂行策略，其余任务沿用原完成指引。
-const H5_TASK_GUIDES = {
-  'd0-bind': '打开东风日产APP-【我的】-【绑定车辆】，扫描车机二维码或手动填写绑定信息，按页面提示完成车主认证',
-  'd0-profile': '打开东风日产APP-【我的】-点击头像-完善昵称、性别、收货地址等个人信息',
-  'd0-course': '打开新手第一课，播放任务视频至结束',
-  'd3-callback': '接听新手启航电话回访，并按工作人员提示完成确认',
-  'd1-cockpit': '在车辆中控屏上完成座舱基础设置后，拍摄能看清车机设置的照片，上传并提交审核',
-  'd2-course': '观看指定要点视频',
-  'd3-energy': '上传充电完成照片',
-  'd4-adas': '上传泊车照片',
-  'd5-voice': '上传APP开空调照片',
-  'remote-unlock': '上传APP远程解锁照片',
-  'd6-custom': '上传APP远程开启哨兵模式照片',
-  'd7-quiz': '进入新手小测页面作答并提交试卷',
-  'week1-energy': '上传能耗得分截图',
-  'week2-course': '打开会员体系介绍课程，观看至视频结束',
-  'week3-ugc': '打开东风日产APP/人车生活小程序，点击右上角的“+”，发布用车攻略',
-  'week3-featured': '打开东风日产APP/人车生活小程序，点击右上角的“+”，发布用车攻略且内容被运营精选加精',
-  'week4-safe': '行车过程中连续 7 天平稳驾驶，无急加速、急减速等高危驾驶行为',
-  'week4-safe-rank': '上传行车管家得分截图',
-  'co-report': '交车满 30 天，等待系统自动推送用车报告后点击查看',
-  'co-maintenance': '首保回厂提醒信息查看',
-  'co-advanced': '依次观看进阶学堂全部 3 期课程视频',
-  'co-creator': '60天内发帖≥5篇',
-  'co-referral': '分享推荐链接，好友通过分享的推荐链接完成购车',
-  'co-shop': '在商城使用积分下单车品或保养套餐',
-  graduate: '自绑定车辆起，完成对应新手成长链路'
+  'd0-bind': {
+    title: '绑定 APP · 首见礼', desc: '完成认证后可领取', reward: '+300积分',
+    guide: '打开东风日产APP-【我的】-【绑定车辆】，扫描车机二维码或手动填写绑定信息，按页面提示完成车主认证',
+    condition: '完成车主认证后可领取'
+  },
+  'd0-profile': {
+    title: '新手报到', desc: '完善昵称、性别、我的地址满3项', reward: '+30成长值',
+    guide: '打开东风日产APP-【我的】-点击头像-完善昵称、性别、收货地址等个人信息',
+    condition: '完善昵称、性别、收货地址'
+  },
+  'd0-course': {
+    title: '新手第一课', desc: '完播视频后发放', reward: '+20成长值',
+    guide: '打开新手第一课，播放任务视频至结束',
+    condition: '视频完整播放'
+  },
+  'd3-callback': {
+    title: '新手启航电话回访', desc: '电话回访确认后发放', reward: '+10成长值',
+    guide: '接听新手启航电话回访，并按工作人员提示完成确认',
+    condition: '电话回访确认后发放'
+  },
+  'd1-cockpit': {
+    title: '座舱基础设置', desc: '上传车机照片审核后发放', reward: '+10成长值',
+    guide: '在车辆中控屏上完成座舱基础设置后，拍摄能看清车机设置的照片，上传并提交审核',
+    condition: '车机照片审核通过后发放'
+  },
+  'd2-course': {
+    title: '要点视频观看', desc: '完播视频后发放', reward: '+10成长值',
+    guide: '观看指定要点视频',
+    condition: '视频完整播放'
+  },
+  'd3-energy': {
+    title: '补能打卡', desc: '首次充电后发放', reward: '+50成长值',
+    guide: '完成首次充电（通过行车管家获取，时效性：慢充每天更新两次12:00&20:00，快充8:00~20:00，每4个小时更新一次，建议T+1）',
+    condition: '首次补能数据回传成功'
+  },
+  'd4-adas': {
+    title: '遥控泊车', desc: '完成遥控泊车后发放', reward: '+50成长值',
+    guide: '完成遥控泊车（车联反馈通过蓝牙实现，无后台数据！！）',
+    condition: '遥控泊车功能使用记录回传'
+  },
+  'd5-voice': {
+    title: '远程开空调', desc: '操作远程开空调功能后发放', reward: '+30成长值',
+    guide: '打开东风日产APP-【爱车】-远程开启空调',
+    condition: '上传APP开空调照片审核后发放'
+  },
+  'remote-unlock': {
+    title: '远程解锁', desc: '操作远程解锁功能后发放', reward: '+20成长值',
+    guide: '打开东风日产APP-【爱车】-远程解锁(实时获取数据，接口建群沟通，2~3周测试联调或者访问bdp数据表)',
+    condition: '远程解锁≥3次'
+  },
+  'd6-custom': {
+    title: '开启哨兵模式', desc: '操作远程开启哨兵模式后发放', reward: '+20成长值',
+    guide: '打开东风日产APP-【爱车】-开启哨兵模式(实时获取数据，接口建群沟通，2~3周测试联调或者访问bdp数据表)',
+    condition: '开启哨兵模式操作记录回传'
+  },
+  'd7-quiz': {
+    title: '新手小测', desc: '完成问卷答题后发放', reward: '+50积分',
+    guide: '进入新手小测页面作答并提交试卷',
+    condition: '10 道题目测试通关'
+  },
+  'week1-energy': {
+    title: '能耗挑战周 · 平均电耗达标', desc: '上传能耗图片审核后发放', reward: '+30成长值',
+    guide: '上传能耗得分截图',
+    condition: '上传能耗得分截图，且达到平均电耗值即发放'
+  },
+  'week2-course': {
+    title: '会员体系小课', desc: '完播视频后发放', reward: '+20成长值',
+    guide: '打开会员体系介绍课程，观看至视频结束',
+    condition: '视频完整播放'
+  },
+  'week3-ugc': {
+    title: '攻略投稿', desc: '社区投稿审核通过后发放', reward: '+200积分',
+    guide: '打开东风日产APP/人车生活小程序，点击右上角的“+”，发布用车攻略',
+    condition: '投稿内容审核通过'
+  },
+  'week3-featured': {
+    title: '功能探索 UGC内容精选', desc: '社区投稿评精选后发放', reward: '加精 +400积分',
+    guide: '打开东风日产APP/人车生活小程序，点击右上角的“+”，发布用车攻略且内容被精选',
+    condition: '帖子被标记精选'
+  },
+  'week4-safe': {
+    title: '7 天无急加急转', desc: '上传行车管家截图审核后发放', reward: '+30成长值',
+    guide: '行车过程中连续 7 天平稳驾驶，无急加速、急减速等高危驾驶行为',
+    condition: '行车管家数据校验达标'
+  },
+  'week4-safe-rank': {
+    title: '安全得分前 20%', desc: '安全得分排名赛前20%发放', reward: '+50成长值',
+    guide: '上传行车管家得分截图',
+    condition: '上传行车管家得分截图，且得分排名前20%'
+  },
+  'co-report': {
+    title: '30天用车报告', desc: null, reward: '-',
+    guide: '交车满 30 天，等待系统自动推送用车报告后点击查看',
+    condition: '点击查看30 天用车报告推送', hidden: true
+  },
+  'co-maintenance': {
+    title: '首保提醒', desc: '首保回厂提醒信息查看后发放', reward: '+300积分',
+    guide: '首保回厂提醒信息查看',
+    condition: '首保回厂提醒信息查看后发放'
+  },
+  'co-advanced': {
+    title: '进阶学堂', desc: '完播视频后发放', reward: '+50成长值',
+    guide: '依次观看进阶学堂全部 3 期课程视频',
+    condition: '3 期课程全部完播'
+  },
+  'co-creator': {
+    title: '达人认证', desc: '90天内发帖≥5篇发放', reward: '+1000积分+达人勋章',
+    guide: '60天内发帖≥5篇',
+    condition: '60天内发帖≥5篇'
+  },
+  'co-referral': {
+    title: '转介绍共创', desc: '推荐购车后发放（积分）', reward: '购车2000积分',
+    guide: '分享推荐链接，好友通过分享的推荐链接完成购车',
+    condition: '好友到店购车'
+  },
+  'co-shop': {
+    title: '积分首购任务', desc: '使用积分下单后发放', reward: '购物100积分+套餐300积分',
+    guide: '在商城使用积分下单车品或保养套餐',
+    condition: '订单支付完成、积分消耗成功'
+  },
+  'graduate': {
+    title: '90 天毕业礼', desc: '90天到期发放', reward: '勋章+成长值',
+    guide: '自绑定车辆起，完成对应新手成长链路',
+    condition: '绑车满 90 天且满足成长主线条件'
+  }
 };
 
 // 图片任务的审核记录和车主端共用相同的任务名称、奖励及完成条件。
 const TASKS = TASK_DEFINITIONS.map(task => {
   if (!task.requiresPhoto) return task;
-  const [title, reward, desc] = H5_TASK_COPY[task.id];
+  const { title, reward, desc } = H5_TASK_COPY[task.id];
   return { ...task, title, reward, desc, type: '图片上传', mode: '人工审核', modeKey: 'manual', status: '变通实现', action: '上传图片' };
 });
 const activeTaskIds = new Set(TASKS.map(task => task.id));
@@ -95,39 +167,25 @@ const H5_NO_JUMP_TASKS = new Set([
   'd3-callback', 'd1-cockpit', 'd3-energy',
   'co-maintenance', 'graduate'
 ]);
-const H5_CONTEST_TASKS = new Set([
-  'week1-energy', 'week3-ugc', 'week3-featured', 'week4-safe', 'week4-safe-rank'
-]);
-// 版本一沿用暂行策略前的车主端配置。安全得分任务在两个版本中都需要参赛和上传截图。
+// 有第一步的任务都保留第二步上传凭证。文案按任务 ID 区分，避免切换时沿用上一次的按钮。
+const H5_FIRST_STEPS = {
+  'week1-energy': '发帖',
+  'week3-ugc': '发帖',
+  'week3-featured': '参赛',
+  'week4-safe': '参赛',
+  'week4-safe-rank': '发帖'
+};
 const H5_VERSION_ONE_TASKS = {
-  'd3-energy': {
-    desc: '首次充电后发放', guide: '完成首次充电',
-    type: '首次充电', modeKey: 'auto', action: '查看进度'
-  },
-  'd4-adas': {
-    desc: '完成遥控泊车后发放', guide: '完成遥控泊车',
-    type: '遥控泊车', modeKey: 'auto', action: '体验功能'
-  },
-  'd5-voice': {
-    desc: '操作远程开空调功能后发放', guide: '通过车机语音指令操控导航、音乐或空调任一功能',
-    type: 'APP 远控', modeKey: 'auto', action: '打开远控'
-  },
-  'remote-unlock': {
-    desc: '远程解锁≥3次', guide: '打开东风日产APP-【爱车】-远程解锁',
-    type: 'APP 远控', modeKey: 'auto', action: '查看指引'
-  },
-  'd6-custom': {
-    desc: '操作远程开启哨兵模式后发放', guide: '打开东风日产APP-【爱车】-开启哨兵模式',
-    type: '个性化', modeKey: 'auto', action: '查看指引'
-  },
-  'week4-safe-rank': {
-    desc: '安全得分排名赛前20%发放', guide: '上传行车管家得分截图',
-    type: '排名', modeKey: 'manual', action: '查看排名任务'
-  }
+  'd3-energy': { type: '首次充电', modeKey: 'auto', action: '查看进度' },
+  'd4-adas': { type: '遥控泊车', modeKey: 'auto', action: '体验功能' },
+  'd5-voice': { type: 'APP 远控', modeKey: 'auto', action: '打开远控' },
+  'remote-unlock': { type: 'APP 远控', modeKey: 'auto', action: '查看指引' },
+  'd6-custom': { type: '个性化', modeKey: 'auto', action: '查看指引' },
+  'week4-safe-rank': { type: '排名', modeKey: 'manual', action: '查看排名任务' }
 };
 
 function needsImageProof(task) {
-  return task.type === '图片上传' || H5_CONTEST_TASKS.has(task.id);
+  return task.type === '图片上传' || Boolean(task.firstStep);
 }
 const H5_MINI_JUMP_RULES = {
   'd0-bind': 'app-toast',
@@ -397,8 +455,8 @@ function taskState(owner, task, state, reviews) {
 
 function rewardTotals(tasks) {
   return tasks.reduce((total, { task }) => {
-    const reward = H5_TASK_COPY[task.id]?.[1] ?? task.reward;
-    if (task.id !== 'co-shop') total.points += Number(reward.match(/\+(\d+)\s*积分/)?.[1] || 0);
+    const reward = H5_TASK_COPY[task.id]?.reward ?? task.reward;
+    if (task.id !== 'co-shop') total.points += Number(reward.match(/(\d+)\s*积分/)?.[1] || 0);
     total.growth += Number(reward.match(/\+(\d+)\s*成长值/)?.[1] || 0);
     return total;
   }, { points: 0, growth: 0 });
@@ -500,8 +558,8 @@ function initProfileBinding() {
 }
 
 function getH5Tasks(version = '2') {
-  return Object.entries(H5_TASK_COPY).map(([id, [title, reward, desc]]) => {
-    const task = { ...TASKS.find(item => item.id === id), id, title, reward, desc, guide: H5_TASK_GUIDES[id] };
+  return Object.entries(H5_TASK_COPY).filter(([, copy]) => !copy.hidden).map(([id, copy]) => {
+    const task = { ...TASKS.find(item => item.id === id), ...copy, firstStep: H5_FIRST_STEPS[id] };
     const original = version === '1' && H5_VERSION_ONE_TASKS[id];
     if (!original) return task;
     return { ...task, ...original, requiresPhoto: false, mode: original.modeKey === 'auto' ? '系统自动' : '人工审核' };
@@ -610,8 +668,8 @@ function initH5() {
       guideNotice.hidden = false;
       return;
     }
-    if (H5_CONTEST_TASKS.has(guideTask.id)) {
-      guideAction.textContent = '去参赛';
+    if (guideTask.firstStep) {
+      guideAction.textContent = '去' + guideTask.firstStep;
       return;
     }
     guideNotice.hidden = true;
@@ -657,14 +715,14 @@ function initH5() {
     guideTask = task;
     $('#h5GuideTitle').textContent = task.title;
     $('#h5GuideInstructions').textContent = task.guide;
-    $('#h5GuideCondition').textContent = task.desc;
+    $('#h5GuideCondition').textContent = task.condition;
     $('#h5GuideDeadline').innerHTML = deadlineHint(id, 'todo');
     const needsProof = needsImageProof(task);
-    const isContest = H5_CONTEST_TASKS.has(task.id);
-    $('#h5GuideRaceStep').hidden = !isContest;
-    $('#h5GuideProofStep').hidden = !isContest;
+    $('#h5GuideRaceTitle').textContent = task.firstStep ? '第一步 · ' + task.firstStep : '';
+    $('#h5GuideRaceStep').hidden = !task.firstStep;
+    $('#h5GuideProofStep').hidden = !task.firstStep;
     guideRaceNotice.hidden = true;
-    const actions = isContest ? $('#h5GuideRaceActions') : guideFooter;
+    const actions = task.firstStep ? $('#h5GuideRaceActions') : guideFooter;
     actions.append(guidePlatformLabel, guideAction);
     guideProofForm.hidden = !needsProof;
     guideFooter.hidden = needsProof;
@@ -682,9 +740,9 @@ function initH5() {
     if (starterExpired(guideTask.id)) return syncStarterClock();
     const jump = guideJump();
     if (jump === 'pending') {
-      if (H5_CONTEST_TASKS.has(guideTask.id)) {
+      if (guideTask.firstStep) {
         guideRaceNotice.hidden = false;
-        guideRaceNotice.textContent = '参赛入口待提供。';
+        guideRaceNotice.textContent = guideTask.firstStep + '入口待提供。';
         return;
       }
       guideNotice.textContent = '此任务的跳转页面待提供。';
@@ -1224,7 +1282,7 @@ function initOwnerDashboard() {
     const title = reject ? '驳回任务' : '查看凭证';
     dialogBody.innerHTML = `<h2 id="adminDialogTitle">${title}</h2>
       <p class="owner-detail-meta">${escapeHTML(owner.maskedName)} · ${escapeHTML(task.title)} · 第 ${record.attempt} 次提交</p>
-      ${task.requiresPhoto ? `<p class="proof-text">完成指引：${escapeHTML(H5_TASK_GUIDES[task.id])}</p>` : ''}
+      ${task.requiresPhoto ? `<p class="proof-text">完成指引：${escapeHTML(H5_TASK_COPY[task.id].guide)}</p>` : ''}
       <p class="proof-text">${escapeHTML(record.text || '已提交图片凭证')}</p>
       ${record.imageKey ? '<p class="review-image-error" role="status" hidden>图片暂不可读取。</p>' : ''}
       ${record.image && /^data:image\/(?:jpeg|png|webp);base64,/.test(record.image) ? `<img class="review-image" alt="任务提交凭证" src="${escapeHTML(record.image)}">` : ''}
