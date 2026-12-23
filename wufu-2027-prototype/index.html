@@ -46,6 +46,7 @@
     .prototype-note { color: #9f9591; font-size: 11px; line-height: 1.65; padding: 6px 3px 0; }
     .prototype-stage { min-width: 0; }
     .phone { width: 100%; height: 100vh; height: 100dvh; background: var(--cream); overflow: hidden; position: relative; }
+    .phone:has(.home-view) { container-type: inline-size; }
     .h5-app { height: 100%; overflow-y: auto; overflow-x: hidden; background: var(--cream); scrollbar-width: none; position: relative; }
     .h5-app::-webkit-scrollbar { display: none; }
     .view { min-height: 100%; padding-bottom: calc(26px + env(safe-area-inset-bottom)); background: var(--cream); }
@@ -114,36 +115,40 @@
     .progress-dots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 9px; }
     .progress-dots span { height: 5px; border-radius: 99px; background: #e8dac8; }
     .progress-dots span.lit { background: var(--red); }
-    .home-view { --home-gutter: clamp(14px,4vw,64px); display: flex; flex-direction: column; padding-bottom: 0; background: #fbefd9; }
-    .home-view .topbar { background: #861322; }
-    .home-view .hero { flex: 1 0 auto; min-height: clamp(154px,31dvh,340px); padding: 18px var(--home-gutter) 22px; display: flex; justify-content: space-between; gap: 20px; align-items: center; text-align: left; background: radial-gradient(ellipse at 80% 65%, #c74436, transparent 62%),linear-gradient(120deg,#841423,#ab292f); }
+    .home-view { --home-gutter: clamp(10px,4cqw,18px); display: flex; flex-direction: column; padding-bottom: 0; background: #fbefd9; }
+    .home-view .topbar { padding-inline: var(--home-gutter); background: #861322; }
+    .home-view .topbar-side.right { gap: 5px; }
+    .home-view .nav-toggle-label { display: none; }
+    .home-view .nav-toggle-short { display: inline; }
+    .home-view .mobile-nav-toggle { width: 31px; padding-inline: 6px; }
+    .home-view .hero { flex: 1 0 auto; min-height: clamp(130px,27dvh,215px); padding: 16px var(--home-gutter); display: flex; justify-content: space-between; gap: 10px; align-items: center; text-align: left; background: radial-gradient(ellipse at 80% 65%, #c74436, transparent 62%),linear-gradient(120deg,#841423,#ab292f); }
     .home-view .hero > * { position: relative; z-index: 1; }
-    .home-view .hero h1 { max-width: 13em; margin: 0; font-size: clamp(31px,5vw,78px); line-height: 1.07; text-wrap: balance; }
-    .home-view .hero-date { margin: 10px 0 0; font-size: clamp(12px,1.5vw,17px); }
-    .home-view .hero-seal { flex: none; margin: 0 clamp(0px,6vw,104px) 0 0; width: clamp(72px,15vw,206px); height: auto; aspect-ratio: 1; font-size: clamp(44px,10vw,145px); }
-    .home-content { flex: 1.7 0 auto; display: flex; flex-direction: column; min-height: 0; gap: clamp(8px,1.5dvh,14px); padding: clamp(10px,2.2dvh,23px) var(--home-gutter) calc(clamp(10px,2.2dvh,23px) + env(safe-area-inset-bottom)); }
-    .home-view .progress-wrap { margin: 0; padding: clamp(8px,1.5dvh,15px) clamp(10px,2vw,22px); border: 1px solid var(--line); box-shadow: none; }
-    .home-view .progress-copy { font-weight: 650; font-size: clamp(13px,1.4vw,17px); }
-    .home-view .progress-copy strong { font-size: clamp(19px,2vw,32px); }
+    .home-view .hero h1 { margin: 0; font-size: clamp(27px,9.5cqw,42px); line-height: 1.07; }
+    .home-view .hero-date { margin: 9px 0 0; font-size: 12px; }
+    .home-view .hero-seal { flex: none; margin: 0 4px 0 0; width: clamp(65px,22cqw,97px); height: auto; aspect-ratio: 1; font-size: clamp(41px,15cqw,67px); }
+    .home-content { flex: 1.7 0 auto; display: flex; flex-direction: column; gap: clamp(7px,1.3dvh,11px); padding: clamp(8px,1.55dvh,14px) var(--home-gutter) calc(clamp(8px,1.55dvh,14px) + env(safe-area-inset-bottom)); }
+    .home-view .progress-wrap { margin: 0; padding: 8px 10px; border: 1px solid var(--line); box-shadow: none; }
+    .home-view .progress-copy { font-weight: 650; font-size: 13px; }
+    .home-view .progress-copy strong { font-size: 20px; }
     .home-view .section-title { margin: 0; }
-    .home-view .section-title h2 { font-size: clamp(16px,2vw,24px); }
-    .home-view .section-title span { font-size: clamp(11px,1.15vw,14px); color: #705044; }
-    .fu-grid { flex: 1 0 auto; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: clamp(4px,1vw,14px); }
-    .fu-card { display: grid; justify-items: center; align-content: center; gap: clamp(4px,1.4dvh,12px); min-height: clamp(104px,22dvh,225px); min-width: 0; border-radius: clamp(10px,1.5vw,20px); padding: 6px 1px; background: linear-gradient(150deg,rgba(255,255,255,.28),transparent 80%),var(--card); color: #64231d; border: 1px solid rgba(139,70,40,.2); box-shadow: 0 6px 18px rgba(100,40,20,.08); line-height: 1.1; }
+    .home-view .section-title h2 { font-size: 17px; }
+    .home-view .section-title span { font-size: 11px; color: #705044; }
+    .fu-grid { flex: 1 0 auto; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: clamp(4px,1.3cqw,6px); }
+    .fu-card { display: grid; justify-items: center; align-content: center; gap: clamp(4px,1dvh,8px); min-height: clamp(92px,18dvh,150px); min-width: 0; border-radius: 11px; padding: 6px 1px; background: linear-gradient(150deg,rgba(255,255,255,.28),transparent 80%),var(--card); color: #64231d; border: 1px solid rgba(139,70,40,.2); box-shadow: 0 6px 18px rgba(100,40,20,.08); line-height: 1.1; }
     .fu-card:hover { border-color: #a65825; }
     .fu-card.lit { border-color: #a65825; box-shadow: inset 0 0 0 1px #a65825; }
-    .fu-card-mark { width: clamp(29px, min(6.4vw,12dvh), 90px); aspect-ratio: 1; border: 1px solid rgba(255,255,255,.55); border-radius: 23%; display: grid; place-items: center; background: rgba(255,255,255,.38); font: 900 clamp(20px,min(4.7vw,8dvh),64px)/1 "STKaiti", "KaiTi", serif; }
-    .fu-card-name { font-size: clamp(13px,2vw,26px); font-weight: 800; white-space: nowrap; }
-    .fu-card-date { color: #653b2e; font-size: clamp(10px,1.2vw,15px); white-space: nowrap; }
-    .fu-card .status-pill { padding: 4px clamp(3px,1vw,12px); font-size: clamp(10px,1.2vw,14px); color: #644136; background: rgba(255,255,255,.55); }
+    .fu-card-mark { width: clamp(30px,11cqw,47px); aspect-ratio: 1; border: 1px solid rgba(255,255,255,.55); border-radius: 23%; display: grid; place-items: center; background: rgba(255,255,255,.38); font: 900 clamp(21px,7.5cqw,33px)/1 "STKaiti", "KaiTi", serif; }
+    .fu-card-name { font-size: clamp(13px,3.8cqw,16px); font-weight: 800; white-space: nowrap; }
+    .fu-card-date { color: #653b2e; font-size: 11px; white-space: nowrap; }
+    .fu-card .status-pill { padding: 3px 4px; font-size: 10px; color: #644136; background: rgba(255,255,255,.55); }
     .fu-card .status-pill.on { color: #21533f; background: #e9f6ed; }
-    .home-footer { display: grid; grid-template-columns: minmax(0,2fr) minmax(0,1fr); gap: clamp(8px,1vw,14px); }
-    .final-banner { width: 100%; min-height: 62px; padding: 9px clamp(10px,2vw,23px); gap: 8px; border-radius: 14px; background: var(--red-deep); color: #fff4d4; text-align: left; display: flex; justify-content: space-between; align-items: center; }
-    .final-banner strong { display: block; font-size: clamp(16px,1.9vw,23px); }
-    .final-banner small { display: block; margin-top: 3px; color: #ffe3b2; font-size: clamp(11px,1.25vw,15px); }
-    .final-banner .final-go { flex: none; padding: 7px clamp(8px,1.1vw,16px); border-radius: 9px; background: var(--gold); color: var(--red-deep); font-weight: 800; font-size: clamp(12px,1.25vw,15px); }
-    .home-actions { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(7px,1vw,12px); }
-    .home-actions button { min-height: 44px; padding: 8px 5px; border-radius: 12px; background: #fffdf7; color: var(--red-deep); border: 1px solid var(--line); font-weight: 700; font-size: clamp(13px,1.4vw,17px); }
+    .home-footer { display: grid; gap: 7px; }
+    .final-banner { width: 100%; min-height: 60px; padding: 8px 12px; gap: 8px; border-radius: 14px; background: var(--red-deep); color: #fff4d4; text-align: left; display: flex; justify-content: space-between; align-items: center; }
+    .final-banner strong { display: block; font-size: 17px; }
+    .final-banner small { display: block; margin-top: 3px; color: #ffe3b2; font-size: 11px; }
+    .final-banner .final-go { flex: none; padding: 7px 9px; border-radius: 9px; background: var(--gold); color: var(--red-deep); font-weight: 800; font-size: 12px; }
+    .home-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .home-actions button { min-height: 44px; padding: 8px 5px; border-radius: 12px; background: #fffdf7; color: var(--red-deep); border: 1px solid var(--line); font-weight: 700; font-size: 14px; }
     .card-hero { margin: 5px 16px 13px; min-height: 158px; padding: 20px; border-radius: 22px; background: var(--card); position: relative; overflow: hidden; box-shadow: var(--shadow); }
     .card-hero::after { content: "福"; position: absolute; right: 8px; top: -25px; font-family: "STKaiti", "KaiTi", serif; font-size: 160px; color: rgba(255,255,255,.33); transform: rotate(8deg); }
     .card-hero-content { position: relative; z-index: 2; max-width: 230px; }
@@ -285,16 +290,15 @@
     @media (min-width: 761px) {
       .card-hero, .final-stage { max-width: 728px; margin-inline: auto; }
     }
+    @media (min-width: 641px) {
+      .prototype-stage:has(.home-view) { min-height: 100dvh; display: grid; place-items: center; padding: 12px; background: radial-gradient(ellipse at center,#f3e5d7 0,#e4d4c6 100%); }
+      .phone:has(.home-view) { width: 410px; height: min(844px, calc(100dvh - 24px)); border: 6px solid #2c2422; border-radius: 32px; box-shadow: 0 18px 54px rgba(54,31,24,.23); }
+    }
     @media (max-width: 640px) {
       .nav-toggle-label { display: none; }
       .nav-toggle-short { display: inline; }
       .mobile-nav-toggle { padding-inline: 6px; }
       .topbar-side.right { gap: 5px; }
-      .home-view .hero { gap: 10px; }
-      .home-view .hero h1 { max-width: 9em; font-size: clamp(31px,10vw,52px); }
-      .home-view .hero-seal { margin-right: 4px; }
-      .fu-card-mark { width: clamp(32px,11vw,56px); font-size: clamp(22px,7.5vw,37px); }
-      .home-footer { grid-template-columns: 1fr; }
     }
     @media (max-width: 360px) {
       .hero h1 { font-size: 27px; }
@@ -305,8 +309,8 @@
     }
     @media (max-height: 680px) {
       .home-view .hero { min-height: 120px; padding-block: 12px; }
-      .home-view .hero h1 { font-size: clamp(25px,5vw,58px); }
-      .home-view .hero-seal { width: clamp(64px,min(14vw,20dvh),108px); font-size: clamp(37px,min(9vw,12dvh),68px); }
+      .home-view .hero h1 { font-size: clamp(25px,8.5cqw,34px); }
+      .home-view .hero-seal { width: clamp(62px,18cqw,81px); font-size: clamp(38px,12cqw,55px); }
       .home-content { gap: 7px; padding-block: 8px calc(8px + env(safe-area-inset-bottom)); }
       .fu-card { min-height: 92px; gap: 4px; }
     }
