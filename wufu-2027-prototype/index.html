@@ -1,494 +1,791 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#881c25">
-<title>安心回家 · 开心纳五福</title>
-<style>
-:root{--red:#a42131;--wine:#741323;--gold:#f9d990;--paper:#fff8eb;--ink:#402528;--muted:#775658;--line:#ecd9ca;--serif:"Songti SC","Noto Serif SC","SimSun",serif;font:16px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 26% 24%,#64232d 0,#34171f 42%,#1e1019 100%);min-height:100vh}
-button,select{font:inherit}
-button{cursor:pointer}
-button:disabled{cursor:default}
-button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #2b8a80;outline-offset:3px}
-button,a{-webkit-tap-highlight-color:transparent}
-[hidden]{display:none!important}
-h1,h2,h3,p{margin:0}
-.stage{max-width:1060px;padding:32px 25px;margin:auto;display:grid;grid-template-columns:1fr minmax(340px,448px);gap:72px;align-items:start}
-.review{position:sticky;top:7vh;align-self:start;color:#fff3df;padding-top:9vh}
-.review h1{font:700 clamp(44px,6vw,76px)/1.12 var(--serif);letter-spacing:.015em;margin:20px 0}
-.review .kicker,.hero .tag{font-size:13px;letter-spacing:.18em;color:#f9d990;font-weight:750}
-.review p{color:#f4dacc;font-size:16px;max-width:370px}
-.review dl{margin-top:38px;max-width:365px}
-.review dl div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #b9897d66}
-.review dt,.review dd{margin:0;font-size:14px}
-.review dd{color:#f3d39a;text-align:right}
-.phone{background:var(--paper);border:6px solid #211318;border-radius:32px;overflow:hidden;box-shadow:0 25px 75px #12080dbb}
-.demo{background:#271a20;color:#f4dacc;padding:9px 12px}
-.demo summary{font-size:13px;cursor:pointer;user-select:none}
-.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin-top:9px}
-.demo label{display:grid;gap:3px;font-size:12px}
-.demo select,.demo button{color:#fff8e9;background:#483139;border:1px solid #9e737b;border-radius:8px;min-width:0;padding:4px 6px;font-size:13px;width:100%}
-.demo .wide{grid-column:1/-1}
-.appbar{color:#fff3df;background:var(--wine);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;min-height:48px}
-.appbar strong{font-size:15px}
-.appbar div{display:flex;gap:6px}
-.appbar button{background:none;color:inherit;border:0;padding:6px 5px;font-size:13px}
-.hero{position:relative;isolation:isolate;text-align:center;overflow:hidden;color:#fff1ce;background:radial-gradient(ellipse at 55% 90%,#ef7854 0,#c63739 41%,#801a29 100%);padding:29px 14px 17px}
-.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffd39877;width:255px;aspect-ratio:1;transform:rotate(45deg);border-radius:28px;z-index:-1}
-.hero:before{top:-182px;left:-146px}.hero:after{bottom:-206px;right:-71px}
-.hero h2{font:800 clamp(35px,8vw,46px)/1.08 var(--serif);margin:8px 0;text-shadow:0 3px 0 #72132655}
-.hero p{font-size:13px;color:#fff0d5}
-.hero-art{position:relative;width:234px;height:131px;margin:8px auto 0;display:grid;place-items:end center}
-.hero-art:before{content:"";position:absolute;inset:85px -25px 0;background:#f9a76a;filter:blur(25px);opacity:.65}
-.art-card{position:absolute;top:16px;width:56px;height:81px;border:2px solid #f7d18c;border-radius:11px;background:linear-gradient(156deg,#c5453d,#8c162a);color:#ffdf9e;font:700 31px/1 var(--serif);display:grid;place-items:center;box-shadow:0 6px 15px #650c2455;transform:translateX(var(--x)) rotate(var(--r)) translateY(var(--y))}
-.art-card::after{content:"";position:absolute;inset:4px;border:1px solid #ffd79177;border-radius:7px}
-.art-pocket{width:169px;height:59px;z-index:1;display:grid;place-items:center;background:linear-gradient(160deg,#fbd593,#e89b54);border:2px solid #ffecb9;border-radius:17px 17px 43px 43px;color:#8b2830;box-shadow:0 9px 18px #68162877}
-.art-pocket strong{font:800 29px/1 var(--serif);letter-spacing:.2em;margin-left:.2em}
-.content{padding:17px;display:grid;gap:15px}
-.panel{padding:16px;background:#fffdfa;border:1px solid var(--line);border-radius:18px}
-.panel h3{font-size:17px;margin-bottom:7px}
-.panel p,.panel li{font-size:14px;color:var(--muted)}
-.panel p+p{margin-top:7px}
-.panel ul{padding-left:21px;margin:8px 0}
-.meter-head,.between{display:flex;align-items:center;justify-content:space-between;gap:9px}
-.meter-head strong{font-size:23px;color:var(--red);white-space:nowrap}
-.meter{display:block;width:100%;height:9px;margin:9px 0;appearance:none;border:0;border-radius:999px;background:#f3e5db;overflow:hidden}
-.meter::-webkit-progress-bar{background:#f3e5db}.meter::-webkit-progress-value{background:#ab2938}.meter::-moz-progress-bar{background:#ab2938}
-.cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;justify-items:stretch}
-.card{grid-column:span 2;min-width:0;min-height:117px;padding:7px 3px;color:#70332c;background:#fffaf2;border:1px solid #e5cdb9;border-radius:14px;display:grid;justify-items:center;align-content:center;gap:1px}
-.card:nth-child(4){grid-column:2/span 2}
-.card .mark,.detail-mark{width:43px;height:45px;border-radius:10px;display:grid;place-items:center;background:var(--tone);color:#fff2cc;font:800 25px/1 var(--serif);box-shadow:inset 0 0 0 2px #ffffff65}
-.card strong{font-size:15px}.card small{font-size:11px}.card span:last-child{font-size:11px;color:#85343b}
-.card.locked .mark{filter:saturate(.1);opacity:.67}.card.lit{border-color:#c69967;background:#fff0ce}.card.lit .mark{box-shadow:0 0 0 2px #e8bc73,inset 0 0 0 2px #fff9}
-.card:hover,.chip:hover,.secondary:hover{border-color:#a42131}
-.action,.secondary{display:block;width:100%;min-height:43px;border-radius:11px;border:1px solid transparent;padding:8px 11px;font-weight:760;font-size:14px;text-align:center;text-decoration:none}
-.action{color:white;background:linear-gradient(135deg,#991b30,#ba343c)}
-.action:disabled{color:#795860;background:#ebded8;border-color:#dfcdc4}
-.secondary{border-color:#e3c8b7;color:#8f2130;background:#fff9eb}
-.primary-final{background:linear-gradient(130deg,#831626,#ad2635);color:#fff4da;border-color:#9b2739}
-.primary-final h3{color:#ffe2a3;font:800 25px/1.15 var(--serif)}.primary-final p{color:#ffe1c4}
-.primary-final .action{margin-top:13px;background:linear-gradient(130deg,#ffdf9d,#f0b864);color:#762131}.primary-final .action:disabled{background:#f3c7b44a;border-color:transparent;color:#ffead8}
-.menubar{display:flex;gap:8px}.menubar button{flex:1}.small-note{font-size:12px;color:#805c5d;text-align:center;padding:0 15px 17px}
-dialog{width:min(100% - 18px,414px);max-height:88dvh;margin:auto;border:1px solid #e1bf9e;border-radius:22px;padding:0;background:#fff8ee;color:var(--ink);overflow:auto;box-shadow:0 26px 80px #20091070}
-dialog::backdrop{background:#2a1019a6;backdrop-filter:blur(3px)}
-.dialog-head{position:sticky;top:0;z-index:3;background:#8e1d2f;color:#fff3da;padding:12px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.dialog-head h2{font-size:18px}.dialog-head button{border:1px solid #fff6;border-radius:99px;background:transparent;color:white;min-width:34px;min-height:34px;font-size:18px;line-height:1}
-.dialog-body{display:grid;gap:11px;padding:15px}.dialog-body p,.dialog-body li{font-size:14px}.dialog-body .panel{padding:13px}
-.intro{display:flex;align-items:center;gap:13px}.detail-mark{flex:none;width:54px;height:58px;font-size:32px}
-.intro strong{display:block;font-size:17px}.intro small{color:#87535a}
-.chips,.duo{display:flex;flex-wrap:wrap;gap:7px}.duo>*{flex:1;min-width:112px}
-.chip{border:1px solid #dec7b6;border-radius:30px;background:#fffdf8;color:#634046;padding:6px 12px;font-size:14px}.chip[aria-pressed="true"]{background:#9e2134;color:#fff;border-color:#9e2134}
-.info-list{display:grid;gap:7px;padding:0;margin:0;list-style:none}.info-list li{border-bottom:1px solid var(--line);padding:5px 0 8px}
-.info-list li:last-child{border:0;padding-bottom:0}
-.result{text-align:center;background:linear-gradient(#fff3d9,#fffdfa);border:1px solid #edd8b5;border-radius:16px;padding:19px 13px}
-.result .emblem{margin:0 auto 9px;width:78px;height:78px;background:#a32134;border:4px double #ffe3ac;color:#ffe3ac;border-radius:50%;display:grid;place-items:center;font:800 38px/1 var(--serif)}
-.result strong{font-size:22px;color:#941d30}.result p{margin-top:6px;color:var(--muted)}
-.merge{position:relative;isolation:isolate;height:145px;display:grid;place-items:center;overflow:hidden;border-radius:16px;background:radial-gradient(circle,#bd4d47,#86192c)}
-.merge .emblem{position:relative;color:#8e2531;background:#ffdc90;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font:800 40px/1 var(--serif);border:4px double #b6443b}
-.merge i{position:absolute;left:calc(50% - 15px);top:calc(50% - 18px);border:1px solid #ffd98e;border-radius:6px;background:#fbe0a9;color:#8d2330;font:800 16px/1 var(--serif);padding:8px;transform:translate(var(--x),var(--y));animation:join 800ms ease-in forwards;animation-delay:var(--delay)}
-@keyframes join{to{transform:translate(0,0) scale(.18);opacity:0}}
-.choice-grid{display:grid;gap:6px}.choice-grid button{text-align:left}
-.toast{position:fixed;z-index:5;bottom:20px;left:50%;transform:translateX(-50%);border-radius:28px;background:#2e1721;color:#fff9e7;padding:9px 15px;max-width:calc(100% - 28px);width:max-content;text-align:center;font-size:14px}
-.form-select{width:100%;padding:8px;border-radius:8px;background:#fff;color:var(--ink);border:1px solid #d0ae9f}
-.poster{max-width:100%;max-height:340px;justify-self:center;border-radius:10px}
-@media(max-width:780px){.stage{display:block;max-width:480px;padding:0;margin:auto}.review{display:none}.phone{border:0;border-radius:0;min-height:100vh}body{background:var(--paper)}}
-@media(prefers-reduced-motion:reduce){.merge i{animation-duration:1ms;animation-delay:0ms}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#a91420">
+  <title>新春集五福H5交互原型</title>
+  <style>
+    :root {
+      --red: #c9272c;
+      --red-deep: #8e111c;
+      --red-dark: #5e0c15;
+      --gold: #f4c96f;
+      --gold-light: #ffe8ac;
+      --cream: #fff8e9;
+      --paper: #fffdf7;
+      --ink: #44211e;
+      --muted: #96756c;
+      --line: #efdcbf;
+      --green: #31745a;
+      --shadow: 0 12px 34px rgba(93, 30, 25, .13);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; font-family: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif; color: var(--ink); }
+    body { background: #ece7e0; }
+    button, input { font: inherit; }
+    button { border: 0; cursor: pointer; }
+    button:disabled { cursor: not-allowed; }
+    button:focus-visible { outline: 3px solid #2e77d0; outline-offset: 2px; }
+    .prototype-shell { min-height: 100vh; display: grid; grid-template-columns: 244px 1fr; }
+    .prototype-sidebar { position: sticky; top: 0; height: 100vh; padding: 24px 18px; background: #201b1a; color: #fff; z-index: 60; display: flex; flex-direction: column; }
+    .prototype-brand { padding: 0 8px 20px; border-bottom: 1px solid #3e3634; }
+    .prototype-brand strong { display: block; font-size: 19px; letter-spacing: .04em; }
+    .prototype-brand span { display: block; margin-top: 6px; color: #bdb4b0; font-size: 12px; }
+    .prototype-nav { display: grid; gap: 5px; margin-top: 18px; overflow-y: auto; }
+    .prototype-nav button { width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; color: #d7ceca; background: transparent; text-align: left; font-size: 13px; }
+    .prototype-nav button:hover { background: #302927; color: #fff; }
+    .prototype-nav button.active { background: var(--red); color: #fff; font-weight: 700; }
+    .nav-index { width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center; background: rgba(255,255,255,.09); font-size: 10px; flex: 0 0 auto; }
+    .prototype-tools { margin-top: auto; padding-top: 16px; border-top: 1px solid #3e3634; display: grid; gap: 8px; }
+    .prototype-tools button { padding: 10px; border-radius: 9px; font-size: 12px; background: #f7e3ae; color: #5a3212; font-weight: 700; }
+    .prototype-tools button.secondary { background: #3c3432; color: #eee; }
+    .prototype-note { color: #9f9591; font-size: 11px; line-height: 1.65; padding: 6px 3px 0; }
+    .prototype-stage { min-width: 0; padding: 22px; display: grid; place-items: center; }
+    .mobile-nav-toggle { display: none; }
+    .phone { width: 390px; height: min(844px, calc(100vh - 44px)); min-height: 640px; background: var(--cream); border: 7px solid #2c2422; border-radius: 32px; overflow: hidden; box-shadow: 0 24px 70px rgba(36, 26, 23, .22); position: relative; }
+    .h5-app { height: 100%; overflow-y: auto; overflow-x: hidden; background: var(--cream); scrollbar-width: none; position: relative; }
+    .h5-app::-webkit-scrollbar { display: none; }
+    .view { min-height: 100%; padding-bottom: calc(26px + env(safe-area-inset-bottom)); background: var(--cream); }
+    .view-red { background: linear-gradient(180deg, #a91420 0, #c8272d 255px, #f9edda 255px, #fff8e9 100%); }
+    .topbar { min-height: 52px; padding: calc(10px + env(safe-area-inset-top)) 16px 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #fff; position: relative; z-index: 5; }
+    .topbar.light { color: var(--ink); }
+    .topbar-title { font-size: 14px; font-weight: 700; }
+    .topbar-side { display: flex; align-items: center; gap: 8px; min-width: 66px; }
+    .topbar-side.right { justify-content: flex-end; }
+    .icon-btn { width: 31px; height: 31px; border-radius: 50%; background: rgba(255,255,255,.15); color: inherit; display: grid; place-items: center; font-size: 12px; }
+    .topbar.light .icon-btn { background: #f3e8d7; }
+    .back-btn { font-size: 25px; line-height: 1; padding-bottom: 3px; }
+    .brand { font-size: 12px; letter-spacing: .13em; font-weight: 800; }
+    .brand small { display: block; font-size: 9px; letter-spacing: .2em; opacity: .78; margin-top: 2px; }
+    .hero { color: #fff; text-align: center; padding: 16px 22px 24px; position: relative; overflow: hidden; }
+    .hero::before, .hero::after { content: ""; position: absolute; border: 1px solid rgba(255,227,158,.25); border-radius: 50%; pointer-events: none; }
+    .hero::before { width: 230px; height: 230px; left: -145px; top: -85px; }
+    .hero::after { width: 180px; height: 180px; right: -110px; top: 12px; }
+    .hero-kicker { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border: 1px solid rgba(255,232,172,.55); border-radius: 99px; color: var(--gold-light); font-size: 11px; letter-spacing: .08em; }
+    .hero h1 { margin: 12px 0 6px; font-family: "STKaiti", "KaiTi", serif; font-size: 31px; line-height: 1.25; letter-spacing: .04em; }
+    .hero p { margin: 0; color: #ffe9c0; font-size: 13px; line-height: 1.65; }
+    .hero-date { margin-top: 12px; font-size: 11px; color: #ffdca1; }
+    .hero-seal { width: 74px; height: 74px; margin: 13px auto 0; border-radius: 50% 50% 45% 45%; background: var(--gold); color: var(--red-deep); display: grid; place-items: center; font-family: "STKaiti", "KaiTi", serif; font-size: 45px; font-weight: 900; transform: rotate(-4deg); box-shadow: 0 7px 0 #dca54e, 0 14px 25px rgba(77,0,0,.2); position: relative; }
+    .hero-seal::before { content: ""; position: absolute; inset: 7px; border: 2px solid rgba(142,17,28,.35); border-radius: inherit; }
+    .content { padding: 0 16px; }
+    .pull-up { margin-top: -12px; position: relative; z-index: 3; }
+    .panel { background: var(--paper); border: 1px solid rgba(214,174,111,.42); border-radius: 18px; padding: 16px; box-shadow: var(--shadow); }
+    .panel + .panel { margin-top: 12px; }
+    .panel-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .panel-title h2, .panel-title h3 { margin: 0; font-size: 16px; }
+    .panel-title span { color: var(--muted); font-size: 11px; }
+    .section-title { margin: 19px 2px 10px; display: flex; justify-content: space-between; align-items: baseline; }
+    .section-title h2 { margin: 0; font-size: 17px; }
+    .section-title span { color: var(--muted); font-size: 11px; }
+    .primary-btn, .secondary-btn, .gold-btn { width: 100%; min-height: 46px; border-radius: 13px; padding: 11px 16px; font-weight: 800; font-size: 15px; transition: transform .15s ease, opacity .15s ease; }
+    .primary-btn { background: var(--red); color: #fff; box-shadow: 0 6px 14px rgba(201,39,44,.2); }
+    .primary-btn:active, .gold-btn:active { transform: scale(.98); }
+    .primary-btn:disabled { background: #dccfc2; color: #a18e84; box-shadow: none; }
+    .secondary-btn { background: #fffaf0; color: var(--red-deep); border: 1px solid #e9c88e; }
+    .gold-btn { background: var(--gold); color: #6e241a; }
+    .text-btn { background: transparent; color: var(--red); padding: 5px; font-size: 12px; }
+    .button-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .button-row .primary-btn, .button-row .secondary-btn { font-size: 13px; padding-inline: 8px; }
+    .sticky-action { margin-top: 16px; position: sticky; bottom: 10px; z-index: 10; }
+    .hint { margin: 9px 0 0; color: var(--muted); font-size: 11px; line-height: 1.65; text-align: center; }
+    .status-pill { display: inline-flex; align-items: center; border-radius: 99px; padding: 4px 8px; font-size: 10px; background: #f5e9d5; color: #886d60; white-space: nowrap; }
+    .status-pill.on { background: #e6f2e8; color: var(--green); }
+    .status-pill.red { background: #ffe5dd; color: var(--red-deep); }
+    .demo-strip { margin: 10px 16px 0; padding: 9px 11px; border-radius: 10px; background: #eee9e3; color: #70645f; font-size: 10px; line-height: 1.5; }
+    .schedule { display: grid; gap: 8px; }
+    .schedule-item { display: grid; grid-template-columns: 43px 1fr auto; align-items: center; gap: 10px; padding: 10px; border-radius: 12px; background: #fff8ec; text-align: left; color: var(--ink); }
+    .schedule-dot { width: 39px; height: 39px; border-radius: 12px; display: grid; place-items: center; background: var(--card, #f5d1b1); color: #7e221c; font-family: "KaiTi", serif; font-weight: 900; font-size: 21px; }
+    .schedule-item strong { display: block; font-size: 13px; }
+    .schedule-item small { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+    .schedule-date { color: var(--red-deep); font-size: 10px; }
+    .progress-wrap { margin: 13px 16px 0; padding: 12px 14px; border-radius: 15px; background: rgba(255,250,236,.96); box-shadow: var(--shadow); }
+    .progress-copy { display: flex; align-items: center; justify-content: space-between; font-size: 12px; }
+    .progress-copy strong { color: var(--red-deep); font-size: 15px; }
+    .progress-dots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 9px; }
+    .progress-dots span { height: 5px; border-radius: 99px; background: #e8dac8; }
+    .progress-dots span.lit { background: var(--red); }
+    .fu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .fu-card { min-height: 151px; border-radius: 18px; padding: 13px; background: var(--card); color: #64231d; border: 1px solid rgba(139,70,40,.12); text-align: left; position: relative; overflow: hidden; box-shadow: 0 6px 15px rgba(100,40,20,.08); }
+    .fu-card:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 124px; }
+    .fu-card::after { content: "福"; position: absolute; right: -6px; bottom: -29px; font-family: "STKaiti", "KaiTi", serif; font-size: 106px; color: rgba(255,255,255,.32); transform: rotate(-10deg); pointer-events: none; }
+    .fu-card.lit { border: 2px solid rgba(193,111,27,.52); box-shadow: 0 0 0 3px rgba(255,221,144,.38), 0 8px 18px rgba(100,40,20,.13); }
+    .fu-card-top { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; }
+    .fu-card-name { font-family: "STKaiti", "KaiTi", serif; font-size: 23px; font-weight: 900; }
+    .fu-card p { margin: 11px 0 0; max-width: 115px; font-size: 11px; line-height: 1.55; position: relative; z-index: 1; }
+    .fu-card-date { display: block; margin-top: 10px; font-size: 10px; opacity: .75; position: relative; z-index: 1; }
+    .fu-card-arrow { position: absolute; right: 12px; top: 54px; width: 27px; height: 27px; border-radius: 50%; background: rgba(255,255,255,.55); display: grid; place-items: center; z-index: 2; }
+    .final-banner { width: 100%; margin-top: 13px; padding: 15px; border-radius: 17px; background: var(--red-deep); color: #fff4d4; text-align: left; display: flex; justify-content: space-between; align-items: center; }
+    .final-banner strong { display: block; font-size: 16px; }
+    .final-banner small { display: block; margin-top: 4px; opacity: .75; font-size: 10px; }
+    .final-banner .final-go { width: 43px; height: 43px; border-radius: 50%; background: var(--gold); color: var(--red-deep); display: grid; place-items: center; font-size: 20px; }
+    .home-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .home-actions button { padding: 13px 8px; border-radius: 14px; background: #fffdf7; color: var(--red-deep); border: 1px solid var(--line); font-weight: 700; font-size: 13px; }
+    .card-hero { margin: 5px 16px 13px; min-height: 158px; padding: 20px; border-radius: 22px; background: var(--card); position: relative; overflow: hidden; box-shadow: var(--shadow); }
+    .card-hero::after { content: "福"; position: absolute; right: 8px; top: -25px; font-family: "STKaiti", "KaiTi", serif; font-size: 160px; color: rgba(255,255,255,.33); transform: rotate(8deg); }
+    .card-hero-content { position: relative; z-index: 2; max-width: 230px; }
+    .card-hero h1 { margin: 10px 0 6px; font-family: "STKaiti", "KaiTi", serif; font-size: 34px; color: #681f19; }
+    .card-hero p { margin: 0; color: #7f493b; font-size: 12px; line-height: 1.65; }
+    .card-hero .mini-date { font-size: 10px; color: #8f5f4d; }
+    .segmented { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 12px; background: #f1e6d6; margin-bottom: 12px; }
+    .segmented button { padding: 8px; border-radius: 9px; background: transparent; color: var(--muted); font-size: 12px; }
+    .segmented button.active { background: #fff; color: var(--red-deep); font-weight: 700; box-shadow: 0 2px 8px rgba(90,40,20,.08); }
+    .checklist { display: grid; gap: 9px; }
+    .check-item { display: grid; grid-template-columns: 29px 1fr auto; align-items: center; gap: 10px; padding: 11px; background: #fff9ef; border: 1px solid #f0dfc8; border-radius: 12px; text-align: left; color: var(--ink); }
+    .check-item .check-num { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #f1dfc1; color: #8b4f2d; font-size: 11px; font-weight: 800; }
+    .check-item strong { display: block; font-size: 13px; }
+    .check-item small { display: block; color: var(--muted); margin-top: 3px; font-size: 10px; }
+    .check-item .check-state { color: #ad8c76; font-size: 10px; }
+    .check-item.checked { background: #f0f7ee; border-color: #c8dfc9; }
+    .check-item.checked .check-num { background: var(--green); color: #fff; }
+    .check-item.checked .check-state { color: var(--green); }
+    .service-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .service-grid button { background: #fff9ef; border: 1px solid var(--line); color: var(--red-deep); border-radius: 12px; padding: 12px 6px; font-size: 12px; }
+    .coupon-reveal { width: 100%; min-height: 150px; border-radius: 17px; padding: 18px; background: #a81420; color: #fff4d4; text-align: center; position: relative; overflow: hidden; }
+    .coupon-reveal::before, .coupon-reveal::after { content: ""; position: absolute; width: 22px; height: 22px; background: var(--paper); border-radius: 50%; top: calc(50% - 11px); }
+    .coupon-reveal::before { left: -11px; }
+    .coupon-reveal::after { right: -11px; }
+    .coupon-reveal .big { display: block; font-family: Georgia, serif; font-size: 48px; font-weight: 900; color: var(--gold); line-height: 1.1; }
+    .coupon-reveal strong { display: block; font-size: 18px; margin-top: 5px; }
+    .coupon-reveal small { display: block; margin-top: 9px; font-size: 11px; opacity: .8; }
+    .coupon-reveal .cover-fu { display: block; font-family: "KaiTi", serif; font-size: 45px; color: var(--gold); }
+    .mini-card { padding: 13px; border-radius: 13px; background: #fff7e9; border: 1px solid var(--line); }
+    .mini-card + .mini-card { margin-top: 9px; }
+    .mini-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .mini-card h3 { margin: 0; font-size: 13px; }
+    .mini-card p { margin: 6px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .mini-card .text-btn { margin-top: 7px; padding-left: 0; }
+    .blessing-options { display: grid; gap: 9px; }
+    .blessing-option { padding: 14px; border-radius: 13px; background: #fff7e9; border: 1px solid var(--line); text-align: left; color: var(--ink); }
+    .blessing-option strong { font-family: "KaiTi", serif; font-size: 20px; color: var(--red-deep); }
+    .blessing-option small { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; }
+    .blessing-option.selected { background: #ffe9d8; border: 2px solid var(--red); }
+    .product { display: grid; grid-template-columns: 49px 1fr auto; gap: 10px; align-items: center; padding: 11px 0; border-bottom: 1px dashed #e6d4ba; }
+    .product:last-child { border-bottom: 0; }
+    .product-art { width: 49px; height: 49px; border-radius: 13px; display: grid; place-items: center; background: #f7d6b0; color: var(--red-deep); font-family: "KaiTi", serif; font-size: 23px; font-weight: 900; }
+    .product strong { display: block; font-size: 12px; }
+    .product small { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; }
+    .product button { padding: 8px 10px; border-radius: 9px; background: var(--red); color: #fff; font-size: 10px; }
+    .quiz-progress { display: flex; gap: 6px; margin-bottom: 15px; }
+    .quiz-progress span { height: 4px; flex: 1; background: #eadbc6; border-radius: 99px; }
+    .quiz-progress span.done { background: var(--red); }
+    .quiz-count { color: var(--muted); font-size: 11px; }
+    .quiz-question { margin: 10px 0 14px; font-size: 16px; line-height: 1.55; }
+    .quiz-options { display: grid; gap: 9px; }
+    .quiz-option { padding: 12px; border-radius: 12px; background: #fff8ec; border: 1px solid var(--line); text-align: left; color: var(--ink); font-size: 12px; line-height: 1.55; }
+    .quiz-option.correct { background: #eaf5e9; border-color: #78a883; color: #245d43; }
+    .quiz-option.wrong { background: #ffebe5; border-color: #dc8d81; color: #9c2b28; }
+    .answer-feedback { margin: 12px 0; padding: 11px; border-radius: 11px; background: #f4ecdf; color: #76594c; font-size: 11px; line-height: 1.65; }
+    .scene-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .scene-option { min-height: 110px; padding: 13px; border-radius: 15px; background: #fff6e7; border: 1px solid var(--line); color: var(--ink); text-align: left; }
+    .scene-option .scene-icon { display: block; font-family: "KaiTi", serif; color: var(--red); font-size: 29px; font-weight: 900; }
+    .scene-option strong { display: block; margin-top: 8px; font-size: 13px; }
+    .scene-option small { display: block; margin-top: 4px; font-size: 10px; color: var(--muted); line-height: 1.5; }
+    .scene-option.selected { border: 2px solid var(--red); background: #ffe9d6; }
+    .scene-detail { margin-top: 12px; padding: 13px; border-radius: 13px; background: #fff9ef; }
+    .scene-detail strong { font-size: 13px; }
+    .scene-detail ul { margin: 9px 0 0; padding-left: 18px; color: #76594c; font-size: 11px; line-height: 1.9; }
+    .final-stage { min-height: 360px; margin: 8px 16px 14px; padding: 20px 14px; border-radius: 24px; background: #a91420; position: relative; overflow: hidden; text-align: center; color: #fff1c7; box-shadow: var(--shadow); }
+    .final-stage::before { content: ""; position: absolute; inset: 14px; border: 1px solid rgba(244,201,111,.4); border-radius: 18px; pointer-events: none; }
+    .final-stage h1 { margin: 13px 0 5px; font-family: "KaiTi", serif; font-size: 31px; }
+    .final-stage > p { margin: 0; font-size: 11px; opacity: .8; }
+    .five-ring { height: 214px; position: relative; margin: 6px auto 0; max-width: 290px; }
+    .ring-fu { position: absolute; width: 52px; height: 52px; border-radius: 15px; background: var(--card); color: #7a231c; display: grid; place-items: center; font-family: "KaiTi", serif; font-size: 25px; font-weight: 900; border: 2px solid #ffe4a2; box-shadow: 0 6px 15px rgba(60,0,0,.18); transition: all .6s ease; z-index: 2; }
+    .ring-fu:nth-child(1) { left: 10px; top: 75px; }
+    .ring-fu:nth-child(2) { left: 62px; top: 15px; }
+    .ring-fu:nth-child(3) { right: 62px; top: 15px; }
+    .ring-fu:nth-child(4) { right: 10px; top: 75px; }
+    .ring-fu:nth-child(5) { left: calc(50% - 26px); bottom: 0; }
+    .five-ring.composed .ring-fu:nth-child(1) { left: 28px; top: 82px; transform: scale(.75) rotate(-20deg); }
+    .five-ring.composed .ring-fu:nth-child(2) { left: 65px; top: 36px; transform: scale(.75) rotate(-10deg); }
+    .five-ring.composed .ring-fu:nth-child(3) { right: 65px; top: 36px; transform: scale(.75) rotate(10deg); }
+    .five-ring.composed .ring-fu:nth-child(4) { right: 28px; top: 82px; transform: scale(.75) rotate(20deg); }
+    .five-ring.composed .ring-fu:nth-child(5) { bottom: 18px; transform: scale(.75); }
+    .final-core { position: absolute; left: calc(50% - 52px); top: 72px; width: 104px; height: 104px; border-radius: 50%; background: var(--gold); color: var(--red-deep); display: grid; place-items: center; font-family: "KaiTi", serif; font-size: 55px; font-weight: 900; z-index: 1; box-shadow: 0 0 0 10px rgba(255,222,139,.12), 0 0 40px rgba(255,211,112,.4); }
+    .five-ring.composed .final-core { animation: corePulse 1.2s ease infinite alternate; }
+    @keyframes corePulse { to { transform: scale(1.06); box-shadow: 0 0 0 16px rgba(255,222,139,.08), 0 0 55px rgba(255,211,112,.6); } }
+    .red-packet { width: 145px; min-height: 178px; margin: 15px auto; border-radius: 15px 15px 28px 28px; background: #d93634; border: 3px solid #f6cf76; color: #ffe9ac; display: grid; place-items: center; font-family: "KaiTi", serif; font-size: 59px; font-weight: 900; box-shadow: inset 0 0 0 6px rgba(255,221,139,.13), 0 12px 22px rgba(62,0,0,.25); }
+    .missing-list { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-top: 13px; }
+    .missing-list button { padding: 7px 10px; border-radius: 99px; background: rgba(255,255,255,.14); color: #fff1c7; font-size: 11px; }
+    .blessing-poster { padding: 22px 18px; border-radius: 18px; background: #fff5df; border: 1px solid #e7bd70; text-align: center; }
+    .blessing-poster .poster-fu { width: 64px; height: 64px; margin: 0 auto 13px; border-radius: 50%; background: var(--red); color: var(--gold-light); display: grid; place-items: center; font-family: "KaiTi", serif; font-size: 40px; }
+    .blessing-poster h2 { margin: 0; font-family: "KaiTi", serif; color: var(--red-deep); font-size: 24px; }
+    .blessing-poster p { color: #815448; font-size: 12px; line-height: 1.9; }
+    .invite-poster { min-height: 292px; padding: 26px 20px; border-radius: 22px; background: #ad1722; color: #fff0c7; text-align: center; position: relative; overflow: hidden; box-shadow: var(--shadow); }
+    .invite-poster::after { content: "福"; position: absolute; right: -23px; bottom: -67px; font-family: "KaiTi", serif; font-size: 210px; color: rgba(255,222,144,.1); }
+    .invite-poster h1 { margin: 17px 0 8px; font-family: "KaiTi", serif; font-size: 29px; }
+    .invite-poster p { margin: 0 auto; max-width: 250px; font-size: 12px; line-height: 1.8; }
+    .invite-five { display: flex; justify-content: center; gap: 7px; margin-top: 25px; }
+    .invite-five span { width: 38px; height: 45px; border-radius: 10px; background: var(--card); color: #7c241e; display: grid; place-items: center; font-family: "KaiTi", serif; font-size: 20px; font-weight: 900; }
+    .invite-progress { text-align: center; padding: 16px; }
+    .invite-progress strong { display: block; color: var(--red-deep); font-size: 25px; }
+    .invite-progress span { color: var(--muted); font-size: 11px; }
+    .record { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 12px; }
+    .record:last-child { border-bottom: 0; }
+    .record span { color: var(--green); font-size: 10px; }
+    .demo-panel { margin-top: 10px; padding: 10px; border-radius: 10px; background: #eee8df; color: #766861; font-size: 10px; }
+    .demo-panel button { margin-left: 6px; padding: 5px 8px; border-radius: 7px; background: #fff; color: #66544c; font-size: 10px; }
+    .points-card { padding: 20px; border-radius: 18px; background: var(--red-deep); color: #fff1c8; text-align: center; }
+    .points-card small { display: block; font-size: 11px; opacity: .75; }
+    .points-card strong { display: block; margin-top: 7px; font-size: 37px; color: var(--gold); }
+    .prize-item { display: grid; grid-template-columns: 42px 1fr auto; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+    .prize-item:last-child { border-bottom: 0; }
+    .prize-icon { width: 42px; height: 42px; border-radius: 12px; background: #f7ddae; display: grid; place-items: center; color: var(--red-deep); font-family: "KaiTi", serif; font-size: 20px; font-weight: 900; }
+    .prize-item strong { display: block; font-size: 12px; }
+    .prize-item small { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; }
+    .prize-item button { background: #fff5e3; color: var(--red-deep); border: 1px solid #e5c58f; border-radius: 8px; padding: 6px 8px; font-size: 10px; }
+    .empty { padding: 45px 20px; text-align: center; color: var(--muted); }
+    .empty .empty-fu { width: 72px; height: 72px; margin: 0 auto 14px; border-radius: 50%; background: #f3e4cc; color: #c59764; display: grid; place-items: center; font-family: "KaiTi", serif; font-size: 38px; }
+    .empty strong { display: block; color: #785b4d; font-size: 14px; }
+    .empty p { font-size: 11px; line-height: 1.7; }
+    .rules-body { font-size: 12px; line-height: 1.85; color: #6f5046; }
+    .rules-body h2 { margin: 18px 0 6px; color: var(--ink); font-size: 15px; }
+    .rules-body p { margin: 6px 0; }
+    .rules-body ol { margin: 6px 0; padding-left: 19px; }
+    .toast { position: fixed; left: 50%; bottom: 35px; transform: translate(-50%, 15px); max-width: min(340px, calc(100vw - 36px)); padding: 11px 16px; border-radius: 12px; background: rgba(36,29,27,.94); color: #fff; font-size: 12px; line-height: 1.55; opacity: 0; pointer-events: none; transition: .2s ease; z-index: 200; text-align: center; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(31,15,13,.58); display: grid; place-items: center; padding: 20px; z-index: 150; backdrop-filter: blur(3px); }
+    .modal { width: min(340px, 100%); max-height: 88vh; overflow-y: auto; border-radius: 22px; background: var(--paper); padding: 23px; box-shadow: 0 25px 70px rgba(30,0,0,.28); text-align: center; position: relative; }
+    .modal-close { position: absolute; right: 12px; top: 12px; width: 29px; height: 29px; border-radius: 50%; background: #f2e7d7; color: #7b6258; }
+    .modal-fu { width: 84px; height: 84px; margin: 5px auto 16px; border-radius: 24px; background: var(--red); color: var(--gold-light); display: grid; place-items: center; font-family: "KaiTi", serif; font-size: 50px; font-weight: 900; transform: rotate(-4deg); box-shadow: 0 8px 0 #8f1720; }
+    .modal h2 { margin: 0 0 8px; font-family: "KaiTi", serif; color: var(--red-deep); font-size: 24px; }
+    .modal p { color: #7b5a4e; font-size: 12px; line-height: 1.8; }
+    .modal .primary-btn, .modal .secondary-btn { margin-top: 9px; }
+    .reward-number { margin: 15px 0; color: var(--red); font-size: 37px; font-weight: 900; }
+    .reward-number small { display: block; color: var(--muted); font-size: 10px; font-weight: 400; margin-top: 4px; }
+    .guide-steps { text-align: left; display: grid; gap: 12px; margin: 16px 0; }
+    .guide-step { display: grid; grid-template-columns: 31px 1fr; gap: 10px; align-items: start; }
+    .guide-step span { width: 30px; height: 30px; border-radius: 50%; background: #f5dfb7; color: var(--red-deep); display: grid; place-items: center; font-weight: 800; }
+    .guide-step strong { display: block; font-size: 13px; }
+    .guide-step small { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    #effects { position: fixed; inset: 0; pointer-events: none; z-index: 180; overflow: hidden; }
+    .spark { position: absolute; left: 50%; top: 46%; width: 9px; height: 15px; border-radius: 3px; background: var(--spark); animation: sparkFly .85s ease-out forwards; }
+    @keyframes sparkFly { to { transform: translate(var(--dx), var(--dy)) rotate(250deg); opacity: 0; } }
+    .prototype-mobile-head { display: none; }
+    @media (max-width: 820px) {
+      .prototype-shell { display: block; }
+      .prototype-sidebar { position: fixed; left: 0; top: 0; width: 260px; transform: translateX(-105%); transition: transform .22s ease; box-shadow: 12px 0 40px rgba(0,0,0,.25); }
+      .prototype-sidebar.open { transform: translateX(0); }
+      .prototype-stage { padding: 0; display: block; }
+      .phone { width: 100%; height: 100dvh; min-height: 100dvh; border: 0; border-radius: 0; box-shadow: none; }
+      .prototype-mobile-head { display: flex; position: fixed; z-index: 50; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); }
+      .mobile-nav-toggle { display: block; padding: 10px 13px; border-radius: 99px; background: #25201e; color: #fff; font-size: 11px; box-shadow: 0 5px 18px rgba(0,0,0,.22); }
+      .demo-strip { margin-bottom: 4px; }
+    }
+    @media (max-width: 360px) {
+      .hero h1 { font-size: 27px; }
+      .content { padding-inline: 12px; }
+      .card-hero, .final-stage { margin-inline: 12px; }
+      .fu-card { min-height: 145px; padding: 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
-<main class="stage">
-  <aside class="review" aria-label="原型导览">
-    <div class="kicker">2027 年 1–2 月车主关怀</div>
-    <h1>安心回家<br>开心纳五福</h1>
-    <p>给返乡、出行和节后用车的五份关怀。用右侧「原型演示设置」切换日期、绑车身份和奖池状态。</p>
-    <dl>
-      <div><dt>预热预约</dt><dd>01.08–01.14</dd></div>
-      <div><dt>五福陆续上线</dt><dd>01.15–02.02</dd></div>
-      <div><dt>五福临门开奖演示</dt><dd>02.02–02.20</dd></div>
-    </dl>
-  </aside>
-  <section class="phone" aria-label="五福活动 H5">
-    <details class="demo">
-      <summary>原型演示设置</summary>
-      <div class="demo-grid">
-        <label>演示时间<select id="demo-date">
-          <option value="0108">1.08 · 预热</option><option value="011500">1.15 00:00 · 首页上线</option><option value="011510">1.15 10:00 · 平安福</option><option value="0120">1.20 10:00 · 省钱福</option><option value="0125">1.25 10:00 · 年味福</option><option value="0130">1.30 10:00 · 守护福</option><option value="0202" selected>2.02 10:00 · 五福全开</option><option value="0221">2.21 · 开奖窗口结束</option><option value="0301">3.01 · 活动结束</option>
-        </select></label>
-        <label>车主身份<select id="demo-owner"><option value="fuel">已绑车 · 油车</option><option value="electric">已绑车 · 电车</option><option value="guest">未绑车 · 浏览</option></select></label>
-        <label>最近回厂<select id="demo-visit"><option value="old">超过 1 年</option><option value="new">不足 1 年</option></select></label>
-        <label>限量红包<select id="demo-stock"><option value="available">库存充足</option><option value="empty">已发完</option></select></label>
-        <button class="wide" data-action="reset" type="button">重置演示进度</button>
+  <div class="prototype-shell">
+    <aside class="prototype-sidebar" id="prototypeSidebar" aria-label="原型页面导航">
+      <div class="prototype-brand">
+        <strong>安心回家·开心纳五福</strong>
+        <span>H5交互原型 · 开发评审版</span>
       </div>
-    </details>
-    <div class="appbar"><strong>车主关怀</strong><div>
-      <button data-action="music" id="music-button" aria-pressed="false">音乐关</button><button data-action="rules">活动规则</button><button data-action="prizes">我的奖品</button>
-    </div></div>
-    <header class="hero">
-      <div class="tag">一路有礼 · 福气满满</div>
-      <h2>安心回家<br>开心纳五福</h2>
-      <p id="phase">2027.01.15–02.28</p>
-      <div class="hero-art" aria-hidden="true">
-        <i class="art-card" style="--x:-72px;--r:-25deg;--y:19px">安</i>
-        <i class="art-card" style="--x:-39px;--r:-14deg;--y:4px">省</i>
-        <i class="art-card" style="--x:0px;--r:0deg;--y:-3px">年</i>
-        <i class="art-card" style="--x:39px;--r:14deg;--y:4px">守</i>
-        <i class="art-card" style="--x:72px;--r:25deg;--y:19px">新</i>
-        <div class="art-pocket"><strong>五福</strong></div>
+      <nav class="prototype-nav" id="prototypeNav"></nav>
+      <div class="prototype-tools">
+        <button type="button" data-action="complete-all">一键集齐（演示）</button>
+        <button type="button" class="secondary" data-action="reset">重置全部进度</button>
+        <div class="prototype-note">当前为交互演示。奖励、库存、邀请记录及业务跳转均为模拟，不代表正式活动政策。</div>
       </div>
-    </header>
-    <section class="content" id="home"></section>
-    <p class="small-note">运营评审原型 · 车主身份、奖励、预约与库存均为演示</p>
-  </section>
-</main>
-<dialog id="sheet" aria-labelledby="sheet-title">
-  <div class="dialog-head"><h2 id="sheet-title"></h2><button id="sheet-close" aria-label="关闭">×</button></div>
-  <div id="sheet-body" class="dialog-body"></div>
-</dialog>
-<div id="toast" class="toast" role="status" hidden></div>
-<script>
-"use strict";
-const cards = [
-  {id:"peace", name:"平安福", mark:"安", opens:11510, label:"1.15 10:00", tone:"#b43b3d", summary:"返乡前给爱车做个检查", blessing:"愿你一路平安，团圆到家", draw:true},
-  {id:"saving", name:"省钱福", mark:"省", opens:12010, label:"1.20 10:00", tone:"#a76322", summary:"上门取送车与透明车间", blessing:"新的一年少走弯路，多多省心", draw:true},
-  {id:"taste", name:"年味福", mark:"年", opens:12510, label:"1.25 10:00", tone:"#9e2838", summary:"商城限量新春礼品", blessing:"愿你所念皆团圆，所行皆坦途", draw:false},
-  {id:"guard", name:"守护福", mark:"守", opens:13010, label:"1.30 10:00", tone:"#40796d", summary:"春节出行保障与 95027", blessing:"愿你路上有守护，平安到万家", draw:true},
-  {id:"renew", name:"焕新福", mark:"新", opens:20210, label:"2.02 10:00", tone:"#66648e", summary:"节后自检与养护", blessing:"拂去一路风尘，新一年顺顺当当", draw:false}
-];
-const dateTimes = {"0108":10800,"011500":11500,"011510":11510,"0120":12010,"0125":12510,"0130":13010,"0202":20210,"0221":22100,"0301":30100};
-const finalPool = [[1,70],[8,20],[18,5],[28,3],[68,1.5],[88,.49],[8888,.01]];
-const blank = () => ({date:"0202",owner:"fuel",visit:"old",stock:"available",lit:[],draws:{},invites:0,inviteDraws:0,prizes:[],final:null,reminded:false,card:"",code:"",inviteSource:""});
-const storageKey = "wufu-2027-review-v1";
-let state = blank();
-try { state = {...state,...JSON.parse(localStorage.getItem(storageKey) || "{}")}; } catch {}
-const params = new URLSearchParams(location.search);
-const invitedBy = params.has("invite") && /^[a-z0-9]{6,16}$/i.test(params.get("invite")) ? params.get("invite") : "";
-if (invitedBy && invitedBy!==state.inviteSource && !state.lit.length) {
-  state.owner = "guest";
-  state.inviteSource = invitedBy;
-}
-let currentCard = null, renewMode = "parked", quizIndex = 0, quizScore = 0, quizFinished = false;
-let audio = null, musicTimer = null, toastTimer;
-const byId = id => document.getElementById(id);
-const sheet = byId("sheet");
-const body = byId("sheet-body");
-const save = () => { try {localStorage.setItem(storageKey,JSON.stringify(state));} catch {} };
-const now = () => dateTimes[state.date] ?? 20210;
-const ended = () => now() >= 30100;
-const preheat = () => now() < 11500;
-const opened = card => now() >= card.opens;
-const canFinal = () => now() >= 20210 && now() < 22100;
-const count = () => state.lit.length;
-const isBound = () => state.owner !== "guest";
-const action = (label, event, arg="", disabled=false, secondary=false) =>
-  `<button type="button" class="${secondary ? "secondary" : "action"}" data-action="${event}" data-arg="${arg}" ${disabled?"disabled":""}>${label}</button>`;
-const panel = (title, inner) => `<section class="panel"><h3>${title}</h3>${inner}</section>`;
-const result = (icon,title,copy) => `<div class="result"><span class="emblem" aria-hidden="true">${icon}</span><strong>${title}</strong><p>${copy}</p></div>`;
-function popup(title, html) {
-  byId("sheet-title").textContent = title;
-  body.innerHTML = html;
-  if (!sheet.open) sheet.showModal();
-  sheet.scrollTop = 0;
-}
-function toast(message) {
-  const box = byId("toast");
-  box.textContent = message;
-  box.hidden = false;
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(()=>{box.hidden=true;},2400);
-}
-function render() {
-  for (const key of ["date","owner","visit","stock"]) byId("demo-"+key).value=state[key];
-  byId("phase").textContent=preheat()?"2027.01.08–01.14 · 活动预热":ended()?"活动已结束 · 可查看奖品":"2027.01.15–02.28 · 新春集五福";
-  const progress = !count() ? "五福分批到，福气慢慢集。" : count()<5 ? `你已收集 ${count()} 份福气，还差 ${5-count()} 张就能五福临门。` : "五福已集齐，愿新一年平安、省心、有味、有守护、常焕新。";
-  const next = cards.find(c=>!opened(c));
-  const reminders = preheat() ? panel("预约开五福提醒", `<p>福卡开放时，可从 APP 消息或小程序弹窗进入活动。</p><br>${action(state.reminded?"已预约开福提醒":"预约开五福提醒","remind","",state.reminded)}<br>${action("查看集五福攻略","rules","",false,true)}`) : "";
-  const identity = !isBound() ? panel(invitedBy ? "好友邀请你一起集福" : "绑车后领取福卡", "<p>未绑车可以浏览卡片与权益，绑车后可以点亮福卡、参与抽奖。</p><br>"+action("模拟绑车认证","bind")) : "";
-  const tiles=cards.map(c=>{
-    const lit=state.lit.includes(c.id);
-    const badge=lit?(c.draw&&!Object.hasOwn(state.draws,c.id)&&!ended()?"福气红包待开":"已点亮"):!opened(c)?"待开放":ended()?"已结束":"可点亮";
-    return `<button class="card ${lit?"lit":!opened(c)?"locked":""}" type="button" data-action="detail" data-arg="${c.id}"><span class="mark" style="--tone:${c.tone}">${c.mark}</span><strong>${c.name}</strong><small>${c.label}</small><span>${badge}</span></button>`;
-  }).join("");
-  let finalLabel=count()<5?`还差 ${5-count()} 张福卡`:"合成五福";
-  if(state.final!==null) finalLabel="查看五福红包结果";
-  else if(count()===5&&!canFinal()) finalLabel="当前不在开奖时段";
-  byId("home").innerHTML=reminders+identity+
-    `<section class="panel"><div class="meter-head"><h3>我的五福</h3><strong>${count()} / 5</strong></div><progress class="meter" aria-label="集福进度" max="5" value="${count()}"></progress><p>${progress}</p>${next ? `<p>下一张 · ${next.name} ${next.label}</p>`:""}</section><div class="cards" aria-label="五张福卡">${tiles}</div>`+
-    `<section class="panel primary-final"><h3>五福临门</h3><p>限定会员勋章 + 过年红包，100% 有礼，最高 8888 积分</p>${action(finalLabel,"final","",state.final===null&&(count()<5||!canFinal()))}</section><nav class="menubar" aria-label="活动入口">${action("邀好友集福","invite","",false,true)}${action("我的奖品","prizes","",false,true)}</nav>`;
-  save();
-}
-function list(items) {
-  return `<ul class="info-list">${items.map(x=>`<li>${x}</li>`).join("")}</ul>`;
-}
-function service(name,copy) { return panel(name,`<p>${copy}</p>`); }
-function details(card) {
-  const opening = opened(card);
-  const lit=state.lit.includes(card.id);
-  let specific="";
-  if(card.id==="peace"){
-    const vehicle=state.owner==="guest"?"绑车后匹配车型，当前展示通用项目":state.owner==="electric"?"电车返乡自检":"油车返乡自检";
-    const items=state.owner==="electric"?["轮胎与胎压","低压蓄电池状态","制动系统与能量回收提示","充电口状态与沿途补能规划"]:["轮胎与胎压","蓄电池状态","制动系统","机油、冷却液等油液"];
-    specific=panel(vehicle,list(items))+`<div class="duo">${action("查看保养建议","service","advice",false,true)}${action("预约维保","service","maintain",false,true)}</div>`;
-  } else if(card.id==="saving"){
-    specific=panel("上门取送车",list(["符合条件的车主可享 4 折取送车权益","定向车主可享 20 公里免费取送车券","预约前可查看服务范围、门店和取送车规则"]))+
-      `<div class="duo">${action("预约上门取送车","service","pickup",false,true)}${action("查看透明车间门店","service","shops",false,true)}</div>`;
-  } else if(card.id==="taste"){
-    specific=panel("新春年货",`<p>1 月 25 日 10:00 限量开售，先到先得。以下商品与价格为方案示例。</p><br>${list(["新春礼袋 · 99 积分 + ¥1 · 限量 200 份","春联礼盒 · 88 积分 + ¥1 · 限量 200 份","保温包 · 66 积分 + ¥1 · 限量 200 份"])}<br>${action("查看商城年货","service","shop",false,true)}<p>购买或兑换不影响点亮。快递停发时，发货时间以商品页说明为准。</p>`);
-  } else if(card.id==="guard"){
-    specific=panel("春节出行保障","<p>车辆故障时，可通过 95027 联系救援。滴滴代步券按实际故障及里程核定，示例面额 100 元、50 元、20 元。</p>")+
-      `<div class="duo">${action("查看出行保障","service","protect",false,true)}${action("联系 95027","service","rescue",false,true)}</div>`+action(quizFinished?`安全答题已完成 · ${quizScore}/3`:"出行安全答题 · 3 题","quiz","",false,true);
-  } else {
-    const parked=renewMode==="parked";
-    specific=panel("返程焕新检查",`<div class="chips"><button class="chip" data-action="renew" data-arg="parked" aria-pressed="${parked}">出游久停</button><button class="chip" data-action="renew" data-arg="busy" aria-pressed="${!parked}">过年高频用车</button></div><br>${list(parked?["检查蓄电池状态","检查轮胎外观和胎压"]:["检查轮胎磨损和胎压","查看返程保养建议","预约上门取送车"])}<br>${action(parked?"查看备件与服务":"查看保养建议","service",parked?"parts":"advice",false,true)}${!parked?action("预约上门取送车","service","pickup",false,true):""}`);
-  }
-  const hint=!opening ? `${card.label} 开放点亮`:ended()?"活动已结束":lit?"已点亮":`开放时间 ${card.label}`;
-  const buttons=!lit?action(!opening?"未到开放时间":ended()?"活动已结束":`点亮${card.name}`,"light",card.id,!opening||ended()):card.draw?
-    action(Object.hasOwn(state.draws,card.id)?"查看红包结果":card.id==="saving"?"抽取送车权益":"开福气红包","draw",card.id,ended()&&!Object.hasOwn(state.draws,card.id)):card.id==="renew"?
-    action(count()===5?"查看五福临门":"返回集齐其他福卡",count()===5?"final":"home","",count()===5&&!canFinal()&&state.final===null):"";
-  popup(card.name,`<div class="intro"><span class="detail-mark" style="--tone:${card.tone}">${card.mark}</span><div><strong>${card.summary}</strong><small>${hint}</small></div></div>${specific}${buttons}`);
-}
-function light(card) {
-  if (!card || !opened(card) || ended() || state.lit.includes(card.id)) return;
-  if (!isBound()) { popup("先进行绑车认证", "<p>绑定车辆后即可点亮福卡，参与集福和抽奖。</p>"+action("模拟绑车认证","bind")); return; }
-  state.lit.push(card.id);
-  render();
-  playTone(523,.17);
-  const next=card.draw?action(card.id==="saving"?"抽取送车权益":"开福气红包","draw",card.id):count()===5&&canFinal()?action("合成五福","final"):action(card.id==="renew"?"返回集齐其他福卡":"返回集福","home");
-  popup(card.name+"已到账",result(card.mark,card.name+"已点亮",card.blessing)+next+action("返回福卡详情","detail",card.id,false,true));
-}
-function prize(name,kind,points=0){
-  state.prizes.unshift({name,kind,points});
-}
-function draw(card) {
-  if(!card || !card.draw || !state.lit.includes(card.id)) return;
-  if (!Object.hasOwn(state.draws,card.id)) {
-    if(ended()||!isBound()) return;
-    if(card.id==="saving") {
-      const label=state.visit==="old"?"20 公里免费取送车券 × 2":"4 折取送车券 × 2";
-      state.draws[card.id]=label;
-      prize(label,"卡券");
-    } else {
-      state.draws[card.id]=state.stock==="empty"?"本轮红包已发完":"2 积分";
-      if(state.stock!=="empty") prize(card.name+" · 2 积分","积分",2);
-    }
-  }
-  const label=state.draws[card.id];
-  const empty=label==="本轮红包已发完";
-  const next=card.id==="peace"?"1 月 20 日来集省钱福。":"2 月 2 日来集焕新福。";
-  render();
-  popup("福气红包",result(card.mark,label,empty?`${card.name}已点亮。${next}`:card.id==="saving"?"卡券可在「我的奖品」查看。":"积分发放前请在「我的奖品」确认会员卡号。")+action(empty?"返回集福":"查看我的奖品",empty?"home":"prizes")+action("返回福卡详情","detail",card.id,false,true));
-}
-function finalPage() {
-  if(state.final!==null){
-    popup("五福临门",result("福",`${state.final} 积分 + 限定会员勋章`,"愿新一年，所行皆顺，所归皆安。")+action("查看我的奖品","prizes")+action("生成新春祝福海报","poster","final",false,true));
-    return;
-  }
-  if(count()!==5||!canFinal()||!isBound())return;
-  const pile=cards.map((c,i)=>`<i style="--x:${[-95,-58,0,58,95][i]}px;--y:${[-22,33,-49,33,-22][i]}px;--delay:${i*110}ms">${c.mark}</i>`).join("");
-  popup("五福临门",`<div class="merge" aria-hidden="true"><span class="emblem">福</span>${pile}</div><div class="result"><strong>五福已集齐，新春好礼到</strong><p>平安有路，省钱有方，年味有家，守护有你，焕新有你。</p></div>`+action("开启五福红包","draw-final"));
-  playTone(659,.2);
-}
-function drawFinal() {
-  if (state.final===null && isBound() && canFinal() && count()===5) {
-    let roll=Math.random()*100;
-    const reward=finalPool.find(([,weight])=>{roll-=weight;return roll<0;});
-    state.final=reward?.[0] ?? 1;
-    prize(`五福红包 · ${state.final} 积分`,"积分",state.final);
-    prize("五福临门限定会员勋章","勋章");
-    render();
-    playTone(784,.24);
-  }
-  finalPage();
-}
-function inviteUrl(){
-  if(!state.code) {
-    state.code=Math.random().toString(36).slice(2,12).padEnd(10,"0");
-    save();
-  }
-  const url=new URL(location.href);
-  url.search=""; url.hash="";
-  url.searchParams.set("invite",state.code);
-  return url.href;
-}
-function invitations() {
-  const remaining=state.invites-state.inviteDraws;
-  const disabled=!isBound()||preheat()||ended();
-  popup("邀好友集福",result("友",`已邀请 ${state.invites} / 5 位车主`,"好友通过邀请链接登录绑车，并在活动期首次点亮任一福卡，即为有效邀请。")+
-    panel("邀请福气红包",`<p>每位有效好友带来 1 次机会。红包有库存时每份 5 积分，共 6000 份。</p><p>待开红包 ${remaining} 个</p>`)+
-    action("分享邀请链接","share-invite","",disabled)+
-    `<div class="duo">${action("复制链接","copy-invite","",disabled,true)}${action("生成邀请海报","poster","invite",disabled,true)}</div>`+
-    action(`开邀请红包（${remaining}）`,"invite-draw","",disabled||remaining===0)+action("模拟好友首次点亮","simulate-invite","",disabled||state.invites>=5,true)+(!isBound()?action("模拟绑车认证","bind"):""));
-}
-function showPrizes() {
-  const total=state.prizes.reduce((sum,p)=>sum+p.points,0);
-  const items=state.prizes.length?list(state.prizes.map(p=>`${p.name} · ${p.kind==="积分"?(state.card?"会员卡已确认":"待确认会员卡") : p.kind==="卡券"?"演示卡券":"已解锁"}`)):"<p>点亮福卡、开启红包后，奖品会显示在这里。</p>";
-  popup("我的奖品",result("礼",`${total} 积分`,"积分在活动结束后统一处理，具体发放时间以正式通知为准。")+panel("获奖记录",items)+
-  (total>0?panel("确认积分充值会员卡",`<label for="member-card">选择演示会员卡</label><select class="form-select" id="member-card"><option value="">请选择会员卡</option><option value="1028" ${state.card==="1028"?"selected":""}>会员卡尾号 1028</option><option value="2688" ${state.card==="2688"?"selected":""}>会员卡尾号 2688</option></select><br><br>${action("确认积分会员卡","confirm-card")}`):""));
-}
-function showRules(){
-  popup("活动规则与集五福攻略",panel("活动时间",list(["1 月 8–14 日预热。预约提醒为可选项。","1 月 15 日 00:00 展示活动主页面，首福于 10:00 开放。五福依次于 1 月 15、20、25、30 日及 2 月 2 日 10:00 开放。","本原型按方案第 11 页演示 2 月 2–20 日开奖，活动首页保留至 2 月 28 日。方案中的 2 月 15 日、2 月 20 日、2 月 28 日对应口径待确认。"]))+
-    panel("如何参与",list(["绑车车主可点亮福卡。未开放时可查看权益预告。","按各福卡详情演示奖励：平安福、守护福抢积分红包，省钱福抽取送车券，年味福可选商城兑换，焕新福点亮后引导五福临门。","每张福卡只点亮一次。邀请有效车主最多 5 位。"]))+
-    panel("五福临门",list(["集齐 5 张福卡后合成，开奖一次，获得红包和限定会员勋章。", "红包积分面额为 1、8、18、28、68、88、8888。","积分在「我的奖品」确认会员卡号后，待活动结束统一发放。"])));
-}
-const questions=[
-  {text:"出发前，应该在什么时候检查轮胎胎压？", options:["车辆冷态时","长途行驶刚结束时","只在出现故障时"],answer:0},
-  {text:"遇到车辆故障，活动页提供哪个服务入口？", options:["商城兑换","联系 95027","我的福卡"],answer:1},
-  {text:"春节长期停放后，再次用车可先检查什么？", options:["仅擦拭车窗","直接开始长途行驶","蓄电池和轮胎"],answer:2}
-];
-function showQuiz(){
-  if(quizFinished){popup("出行安全答题",result("守",`答对 ${quizScore} / 3 题`,"可返回守护福详情查看出行保障。")+action("返回守护福","detail","guard")+action("重新答题","quiz-reset","",false,true));return;}
-  const q=questions[quizIndex];
-  popup("出行安全答题",panel(`第 ${quizIndex+1} / 3 题`,`<p>${q.text}</p><br><div class="choice-grid">${q.options.map((s,i)=>action(s,"answer",String(i),false,true)).join("")}</div>`));
-}
-const entries={
-  advice:["保养建议","按车型、里程和用车场景查看保养建议。此处演示原业务入口。"],
-  maintain:["预约维保","正式页面将进入车主服务，选择车辆、服务门店和预约时间。"],
-  pickup:["预约上门取送车","正式页面将展示服务范围、门店、取还车地址和可用卡券。"],
-  shops:["透明车间门店","正式页面按地区查询提供透明车间服务的门店。"],
-  shop:["商城年货","抢购商品、积分抵扣与可售库存由商城商品页管理。"],
-  protect:["查看出行保障","将展示春节救援、适用对象和代步券领取方式。权益以故障和服务核定结果为准。"],
-  rescue:["联系 95027","此处预览联络入口，正式活动通过 95027 提供实时在线救援。"],
-  parts:["备件与服务","按车型查询轮胎、蓄电池及相关服务。"]
-};
-function makePoster(type) {
-  if(type==="final"&&state.final===null)return;
-  if(type==="invite"&&(!isBound()||preheat()||ended()))return;
-  const canvas=document.createElement("canvas");
-  canvas.width=720; canvas.height=1000;
-  const ctx=canvas.getContext("2d");
-  const gradient=ctx.createLinearGradient(0,0,720,1000);
-  gradient.addColorStop(0,"#7f1532");gradient.addColorStop(1,"#cf4c3e");
-  ctx.fillStyle=gradient;ctx.fillRect(0,0,720,1000);
-  ctx.strokeStyle="#ffe4a4";ctx.lineWidth=4;ctx.strokeRect(32,32,656,936);
-  ctx.textAlign="center";ctx.fillStyle="#ffe4a4";
-  ctx.font="bold 54px serif";ctx.fillText(type==="final"?"五福临门":"邀你开心纳五福",360,170);
-  ctx.font="bold 74px serif";ctx.fillText("安 省 年 守 新",360,365);
-  ctx.beginPath();ctx.arc(360,550,91,0,2*Math.PI);ctx.fill();
-  ctx.fillStyle="#952439";ctx.font="bold 100px serif";ctx.fillText(type==="final"?"福":"友",360,588);
-  ctx.fillStyle="#ffe4a4";ctx.font="bold 32px serif";
-  const blessings=["愿新一年，所行皆顺，所归皆安","愿新一年，山海可期，归途温暖","愿新一年，归家皆暖，一路平安"];
-  ctx.fillText(type==="final"?blessings[Math.floor(Math.random()*blessings.length)]:"安心回家，一起点亮五福",360,758);
-  ctx.font="24px sans-serif";
-  ctx.fillText(type==="final"?"五福临门限定会员勋章":"邀请口令 "+new URL(inviteUrl()).searchParams.get("invite"),360,854);
-  const data=canvas.toDataURL("image/png");
-  const route=type==="final"?"final":"invite";
-  popup(type==="final"?"新春祝福海报":"邀请海报",`<img class="poster" alt="新春五福海报预览" src="${data}"><a class="action" download="五福活动海报.png" href="${data}">保存海报</a>`+(type==="invite"?action("复制邀请链接","copy-invite","",false,true):"")+action("返回",route,"",false,true));
-}
-function playTone(freq,duration) {
-  if(!audio || !musicTimer)return;
-  try {
-    const oscillator=audio.createOscillator();
-    const gain=audio.createGain();
-    oscillator.type="sine";oscillator.frequency.value=freq;
-    gain.gain.setValueAtTime(.065,audio.currentTime);
-    gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
-    oscillator.connect(gain);gain.connect(audio.destination);
-    oscillator.start();oscillator.stop(audio.currentTime+duration);
-  } catch {}
-}
-function toggleMusic(){
-  if(musicTimer){clearInterval(musicTimer);musicTimer=null;}
-  else {
-    try {
-      audio ||= new (window.AudioContext || window.webkitAudioContext)();
-      audio.resume().catch(()=>{});
-      const tune=[392,440,523,587,523,440,392,330];
-      let index=0;
-      const chime=()=>playTone(tune[index++%tune.length],.43);
-      musicTimer=setInterval(chime,590);chime();
-    } catch {toast("当前浏览器无法播放音乐");return;}
-  }
-  byId("music-button").textContent=musicTimer?"音乐开":"音乐关";
-  byId("music-button").setAttribute("aria-pressed",String(Boolean(musicTimer)));
-}
-async function copyInvite() {
-  try { await navigator.clipboard.writeText(inviteUrl()); }
-  catch {
-    const input=document.createElement("input");
-    input.readOnly=true;input.value=inviteUrl();body.append(input);input.select();
-    try {if(!document.execCommand("copy")){input.className="form-select";return;}} catch {input.className="form-select";return;}
-    input.remove();
-  }
-  if(sheet.open) body.insertAdjacentHTML("beforeend",'<p role="status">邀请链接已复制。</p>');
-  else toast("邀请链接已复制");
-}
-async function shareInvite() {
-  if (!navigator.share) { await copyInvite(); return; }
-  try { await navigator.share({title:"安心回家 · 开心纳五福",url:inviteUrl()}); }
-  catch(error) { if(error.name!=="AbortError") await copyInvite(); }
-}
-document.addEventListener("click",event=>{
-  const button=event.target.closest("button[data-action]");
-  if(!button||button.disabled)return;
-  const {action:eventName,arg}=button.dataset;
-  const card=cards.find(c=>c.id===arg);
-  switch(eventName){
-    case "home": sheet.close();break;
-    case "detail": if(card){currentCard=card;details(card);}break;
-    case "rules": showRules();break;
-    case "music": toggleMusic();break;
-    case "prizes": showPrizes();break;
-    case "remind":
-      state.reminded=true;render();
-      popup("预约成功",result("福","福气到点提醒您","可在福卡开放日通过 APP 或小程序进入活动。")+action("返回预热页","home"));
-      break;
-    case "bind":
-      state.owner="fuel";render();
-      if(currentCard) details(currentCard); else sheet.close();
-      break;
-    case "reset":state=blank();currentCard=null;renewMode="parked";quizIndex=0;quizScore=0;quizFinished=false;if(sheet.open)sheet.close();render();toast("演示进度已重置");break;
-    case "light":light(card);break;
-    case "draw":draw(card);break;
-    case "final":finalPage();break;
-    case "draw-final":drawFinal();break;
-    case "invite":invitations();break;
-    case "copy-invite":if(isBound()&&!preheat()&&!ended())copyInvite();break;
-    case "share-invite":if(isBound()&&!preheat()&&!ended())shareInvite();break;
-    case "simulate-invite":
-      if(isBound()&&!preheat()&&!ended()&&state.invites<5){state.invites++;render();invitations();}
-      break;
-    case "invite-draw":
-      if(isBound()&&!preheat()&&!ended()&&state.inviteDraws<state.invites){
-        state.inviteDraws++;
-        const hasStock=state.stock!=="empty";
-        if(hasStock)prize("邀请福气红包 · 5 积分","积分",5);
-        render();
-        popup("邀请福气红包",result("友",hasStock?"获得 5 积分":"本轮红包已发完",hasStock?"奖品已记录，记得确认积分充值会员卡。":"本次抽奖机会已使用。")+action("返回邀请页","invite"));
+    </aside>
+    <main class="prototype-stage">
+      <div class="phone">
+        <div class="h5-app" id="app"></div>
+      </div>
+    </main>
+  </div>
+  <div class="prototype-mobile-head"><button class="mobile-nav-toggle" type="button" data-action="toggle-nav">原型导航</button></div>
+  <div id="modalRoot"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div id="effects"></div>
+
+  <script>
+    const pages = [
+      { id: 'preheat', name: '预热与攻略', index: 'P00' },
+      { id: 'home', name: '集福主页', index: 'P01' },
+      { id: 'pingan', name: '平安福', index: 'P02' },
+      { id: 'shengqian', name: '省钱福', index: 'P03' },
+      { id: 'nianwei', name: '年味福', index: 'P04' },
+      { id: 'shouhu', name: '守护福', index: 'P05' },
+      { id: 'huanxin', name: '焕新福', index: 'P06' },
+      { id: 'final', name: '五福临门', index: 'P07' },
+      { id: 'invite', name: '邀请好友', index: 'P08' },
+      { id: 'prizes', name: '我的奖品', index: 'P09' },
+      { id: 'rules', name: '活动规则', index: 'P10' }
+    ];
+
+    const cardDefs = [
+      { id: 'pingan', name: '平安福', char: '安', date: '1月15日 10:00', color: '#f6c8a9', blessing: '一路平安，团圆到家', intro: '勾一份返乡安心，让每一次出发都更有底气。' },
+      { id: 'shengqian', name: '省钱福', char: '省', date: '1月20日 10:00', color: '#f4d58c', blessing: '少走弯路，多省心', intro: '揭开新春省心权益，把更多时间留给团圆。' },
+      { id: 'nianwei', name: '年味福', char: '年', date: '1月25日 10:00', color: '#f2b8aa', blessing: '所念皆团圆，所行皆坦途', intro: '选一句新春祝福，把年味和心意一起带回家。' },
+      { id: 'shouhu', name: '守护福', char: '守', date: '1月30日 10:00', color: '#c6d8bd', blessing: '路上有守护，平安到万家', intro: '完成三道出行小题，把安心带在身边。' },
+      { id: 'huanxin', name: '焕新福', char: '新', date: '2月2日 10:00', color: '#c9dce3', blessing: '拂去风尘，新一年顺顺当当', intro: '选择你的过年用车场景，给爱车一份返程关怀。' }
+    ];
+
+    const quizData = [
+      {
+        question: '春节长途出发前，哪项做法更合适？',
+        options: ['检查轮胎、制动等关键项目', '赶时间可以省略检查', '故障灯亮也继续行驶'],
+        answer: 0,
+        tip: '出发前先了解车况，再安心上路。'
+      },
+      {
+        question: '行车途中车辆出现异常，应优先怎么做？',
+        options: ['继续高速行驶', '确保安全的前提下减速并妥善处理', '在行车道内停留查看'],
+        answer: 1,
+        tip: '先保障人员安全，再按实际情况联系救援。'
+      },
+      {
+        question: '需要东风日产道路救援时，可联系哪个号码？',
+        options: ['95027', '随意搜索陌生号码', '只在车友群询问'],
+        answer: 0,
+        tip: '95027实时守护回家路，具体服务以实际政策为准。'
       }
-      break;
-    case "confirm-card":{
-      const choice=byId("member-card").value;
-      if(!choice){byId("member-card").focus();return;}
-      state.card=choice;save();showPrizes();
-      body.insertAdjacentHTML("beforeend",'<p role="status">积分充值会员卡已确认。</p>');
-      break;
+    ];
+
+    function freshState() {
+      const cards = {};
+      cardDefs.forEach(c => cards[c.id] = { lit: false, redUsed: false });
+      return {
+        page: 'home', subscribed: false, music: false, vehicle: 'oil',
+        cards, checks: [false, false, false, false], savingRevealed: false,
+        coupon4: false, eligible: true, targetedCoupon: false,
+        nianweiBlessing: '', quiz: { index: 0, selected: null, correct: 0 },
+        huanxinScene: '', composed: false, finalOpened: false,
+        invited: 0, inviteUsed: 0, points: 0, prizes: []
+      };
     }
-    case "poster":makePoster(arg);break;
-    case "quiz":showQuiz();break;
-    case "quiz-reset":quizIndex=0;quizScore=0;quizFinished=false;showQuiz();break;
-    case "answer":
-      if(!quizFinished&&questions[quizIndex]){
-        if(Number(arg)===questions[quizIndex].answer)quizScore++;
-        quizIndex++;quizFinished=quizIndex===questions.length;showQuiz();
+
+    let state = freshState();
+    let toastTimer;
+    const app = document.getElementById('app');
+    const modalRoot = document.getElementById('modalRoot');
+
+    function cardDef(id) { return cardDefs.find(c => c.id === id); }
+    function litCount() { return cardDefs.filter(c => state.cards[c.id].lit).length; }
+    function allLit() { return litCount() === 5; }
+    function esc(text) { return String(text).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s])); }
+
+    function topbar(title, options = {}) {
+      const light = options.light ? ' light' : '';
+      const left = options.back
+        ? '<button class="icon-btn back-btn" type="button" data-nav="home" aria-label="返回集福主页">‹</button>'
+        : '<div class="brand">NISSAN<small>东风日产</small></div>';
+      return `<div class="topbar${light}">
+        <div class="topbar-side">${left}</div>
+        <div class="topbar-title">${esc(title)}</div>
+        <div class="topbar-side right">
+          <button class="icon-btn" type="button" data-action="toggle-music" aria-label="切换背景音乐">${state.music ? '乐' : '静'}</button>
+          <button class="icon-btn" type="button" data-nav="rules" aria-label="活动规则">规</button>
+        </div>
+      </div>`;
+    }
+
+    function redPacketBlock(id) {
+      const card = state.cards[id];
+      if (!card.lit) return '';
+      return `<div class="panel">
+        <div class="panel-title"><h3>福气红包</h3><span>${card.redUsed ? '已开启' : '待开启1次'}</span></div>
+        <p class="hint" style="text-align:left;margin:0 0 10px">福卡已点亮，红包结果不影响集福进度。奖励及库存以正式配置为准。</p>
+        <button type="button" class="gold-btn" data-action="open-red" data-id="${id}" ${card.redUsed ? 'disabled' : ''}>${card.redUsed ? '福气已收入奖品' : '开福气红包'}</button>
+      </div>`;
+    }
+
+    function cardPage(id, body, actionHtml) {
+      const def = cardDef(id);
+      const card = state.cards[id];
+      return `<section class="view" style="--card:${def.color}">
+        ${topbar(def.name, { back: true, light: true })}
+        <div class="card-hero">
+          <div class="card-hero-content">
+            <span class="mini-date">${def.date} 开放</span>
+            <h1>${def.name}</h1>
+            <p>${def.intro}</p>
+            <div style="margin-top:10px"><span class="status-pill ${card.lit ? 'on' : 'red'}">${card.lit ? '已点亮 · ' + def.blessing : '完成小互动即可点亮'}</span></div>
+          </div>
+        </div>
+        <div class="content">${body}${actionHtml}${redPacketBlock(id)}</div>
+        <div class="demo-strip">原型演示：本页权益、服务和红包均为模拟，点亮状态可在其他页面同步查看。</div>
+      </section>`;
+    }
+
+    function renderPreheat() {
+      return `<section class="view view-red">
+        ${topbar('活动预热')}
+        <div class="hero">
+          <span class="hero-kicker">2027 新春车主关怀</span>
+          <h1>安心回家·开心纳五福</h1>
+          <p>一路有礼，福气满满，安心到家</p>
+          <div class="hero-seal">福</div>
+          <div class="hero-date">集福时间 1月15日—2月20日</div>
+        </div>
+        <div class="content pull-up">
+          <div class="panel">
+            <div class="panel-title"><h2>五福分批到</h2><span>点击查看预告</span></div>
+            <div class="schedule">${cardDefs.map(c => `<button type="button" class="schedule-item" data-nav="${c.id}" style="--card:${c.color}">
+              <span class="schedule-dot">${c.char}</span><span><strong>${c.name}</strong><small>${c.blessing}</small></span><span class="schedule-date">${c.date}</span>
+            </button>`).join('')}</div>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><h2>到点接福，不错过</h2><span>一次预约即可</span></div>
+            <p class="hint" style="text-align:left;margin:0 0 12px">预约成功后，在每个福卡开启节点接收活动提醒。未开启通知也不影响直接参与。</p>
+            <button type="button" class="primary-btn" data-action="subscribe">${state.subscribed ? '已预约 · 福气到点提醒你' : '预约开五福提醒'}</button>
+            <button type="button" class="text-btn" data-action="show-guide" style="width:100%;margin-top:7px">查看集福攻略</button>
+          </div>
+          <button type="button" class="secondary-btn" data-nav="home" style="margin-top:12px">进入集福主页（演示）</button>
+          <p class="hint">新的一年，愿每一次出发都有好兆头，<br>每一段归途都有安心相伴。</p>
+        </div>
+      </section>`;
+    }
+
+    function renderHome() {
+      const count = litCount();
+      return `<section class="view view-red">
+        ${topbar('新春集五福')}
+        <div class="hero" style="padding-bottom:32px">
+          <span class="hero-kicker">安心回家 · 新春五福大礼包</span>
+          <h1>开心纳五福</h1>
+          <p>做一个小互动，收一份新春祝福</p>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-copy"><span>${count === 5 ? '五福已集齐，好运正当时' : '你已收集 ' + count + ' 份福气'}</span><strong>${count}/5</strong></div>
+          <div class="progress-dots">${cardDefs.map(c => `<span class="${state.cards[c.id].lit ? 'lit' : ''}"></span>`).join('')}</div>
+        </div>
+        <div class="content">
+          <div class="section-title"><h2>点福卡，接祝福</h2><span>原型中均已开放</span></div>
+          <div class="fu-grid">${cardDefs.map(c => {
+            const s = state.cards[c.id];
+            return `<button type="button" class="fu-card ${s.lit ? 'lit' : ''}" data-nav="${c.id}" style="--card:${c.color}">
+              <div class="fu-card-top"><span class="fu-card-name">${c.name}</span><span class="status-pill ${s.lit ? 'on' : ''}">${s.lit ? '已点亮' : '待点亮'}</span></div>
+              <p>${c.blessing}</p><span class="fu-card-date">${c.date}</span><span class="fu-card-arrow">›</span>
+            </button>`;
+          }).join('')}</div>
+          <button type="button" class="final-banner" data-nav="final">
+            <span><strong>${allLit() ? '五福临门 · 好礼待启' : '集齐五福 · 解锁新春好礼'}</strong><small>${allLit() ? (state.finalOpened ? '奖励已领取，查看你的新春祝福' : '五卡汇合，开启五福红包') : '五福合成、限定勋章与新春祝福'}</small></span><span class="final-go">›</span>
+          </button>
+          <div class="home-actions"><button type="button" data-nav="invite">邀好友集福</button><button type="button" data-nav="prizes">我的奖品</button></div>
+          <p class="hint">平安、省心、年味、守护、焕新<br>愿这一趟回家路，有福也有安心。</p>
+        </div>
+      </section>`;
+    }
+
+    function renderPingan() {
+      const items = state.vehicle === 'oil'
+        ? ['轮胎与胎压', '制动系统', '蓄电池状态', '灯光与油液']
+        : ['轮胎与胎压', '制动系统', '动力电池与充电', '灯光与冷却液'];
+      const done = state.checks.filter(Boolean).length;
+      const body = `<div class="panel">
+        <div class="panel-title"><h2>返乡安心自检</h2><span>${done}/4 项已了解</span></div>
+        <div class="segmented"><button type="button" class="${state.vehicle === 'oil' ? 'active' : ''}" data-action="set-vehicle" data-value="oil">油车车主</button><button type="button" class="${state.vehicle === 'electric' ? 'active' : ''}" data-action="set-vehicle" data-value="electric">电车车主</button></div>
+        <div class="checklist">${items.map((item, i) => `<button type="button" class="check-item ${state.checks[i] ? 'checked' : ''}" data-action="toggle-check" data-index="${i}">
+          <span class="check-num">${state.checks[i] ? '✓' : i + 1}</span><span><strong>${item}</strong><small>点一下，记下这一项</small></span><span class="check-state">${state.checks[i] ? '已了解' : '待查看'}</span>
+        </button>`).join('')}</div>
+        <p class="hint">本清单用于新春知识互动，具体检测建议以专业检查结果为准。</p>
+      </div>
+      <div class="panel"><div class="panel-title"><h3>需要更多安心？</h3><span>服务直达</span></div><div class="service-grid"><button type="button" data-action="service" data-name="保养建议">查看保养建议</button><button type="button" data-action="service" data-name="预约维保">预约维保</button></div></div>`;
+      const action = `<div class="sticky-action"><button type="button" class="primary-btn" data-action="light-card" data-id="pingan" ${state.cards.pingan.lit ? 'disabled' : (done < 4 ? 'disabled' : '')}>${state.cards.pingan.lit ? '平安福已点亮' : (done < 4 ? '点亮平安福 · 还差' + (4 - done) + '项' : '点亮平安福')}</button></div>`;
+      return cardPage('pingan', body, action);
+    }
+
+    function renderShengqian() {
+      const body = `<div class="panel">
+        <div class="panel-title"><h2>新春省心权益</h2><span>点卡揭晓</span></div>
+        <button type="button" class="coupon-reveal" data-action="reveal-saving">
+          ${state.savingRevealed ? '<span class="big">4折</span><strong>上门取送车新春权益</strong><small>单程低至24元起 · 具体以券详情为准</small>' : '<span class="cover-fu">省</span><strong>点我揭晓省心福礼</strong><small>把麻烦留给我们，把团圆留给你</small>'}
+        </button>
+      </div>
+      <div class="panel">
+        <div class="mini-card"><div class="mini-card-head"><h3>上门取送车4折券</h3><span class="status-pill ${state.coupon4 ? 'on' : 'red'}">${state.coupon4 ? '已领取' : '可领取'}</span></div><p>适用门店、里程、有效期及积分抵扣规则以券详情为准。</p><button type="button" class="text-btn" data-action="claim-coupon">${state.coupon4 ? '已领取 · 去使用' : '领取4折券'}</button></div>
+        ${state.eligible ? `<div class="mini-card"><div class="mini-card-head"><h3>20km免费上门取送车券</h3><span class="status-pill red">定向权益</span></div><p>已通过原型资格校验。抽券机会、库存及适用条件以正式配置为准。</p><button type="button" class="text-btn" data-action="targeted-draw">${state.targetedCoupon ? '已获得演示卡券' : '抽取定向免费券'}</button></div>` : '<div class="mini-card"><h3>更多省心服务</h3><p>当前账号不展示定向免费券抽取入口，仍可使用上方通用权益。</p></div>'}
+        <div class="demo-panel">原型资格状态：<button type="button" data-action="set-eligible" data-value="yes">符合</button><button type="button" data-action="set-eligible" data-value="no">不符合</button></div>
+      </div>
+      <div class="panel"><div class="service-grid"><button type="button" data-action="service" data-name="服务透明门店列表">服务透明门店</button><button type="button" data-action="service" data-name="预约上门取送车">预约上门取送车</button></div></div>`;
+      const action = `<div class="sticky-action"><button type="button" class="primary-btn" data-action="light-card" data-id="shengqian" ${state.cards.shengqian.lit || !state.savingRevealed ? 'disabled' : ''}>${state.cards.shengqian.lit ? '省钱福已点亮' : (state.savingRevealed ? '点亮省钱福' : '先揭开权益，再点亮')}</button></div>`;
+      return cardPage('shengqian', body, action);
+    }
+
+    function renderNianwei() {
+      const blessings = [
+        { id: '团圆到家', sub: '灯火可亲，家人闲坐' },
+        { id: '福气满满', sub: '一路有喜，岁岁常欢' },
+        { id: '万事顺意', sub: '心有所愿，行有所成' }
+      ];
+      const products = [
+        { name: '新春礼袋', stock: '限量200份（示例）', price: '99积分+1元', char: '礼' },
+        { name: '春联礼盒', stock: '限量100份（示例）', price: '88积分+1元', char: '春' },
+        { name: 'NISSAN保温包', stock: '限量100份（示例）', price: '66积分+1元', char: '暖' }
+      ];
+      const body = `<div class="panel"><div class="panel-title"><h2>选一句年味祝福</h2><span>三选一</span></div><div class="blessing-options">${blessings.map(b => `<button type="button" class="blessing-option ${state.nianweiBlessing === b.id ? 'selected' : ''}" data-action="select-blessing" data-value="${b.id}"><strong>${b.id}</strong><small>${b.sub}</small></button>`).join('')}</div></div>
+        <div class="panel"><div class="panel-title"><h3>把年味带回家</h3><span>1月25日10:00开售</span></div>${products.map(p => `<div class="product"><span class="product-art">${p.char}</span><span><strong>${p.name}</strong><small>${p.stock} · ${p.price}</small></span><button type="button" data-action="buy-gift" data-name="${p.name}">去兑换</button></div>`).join('')}<p class="hint">购买或兑换不是点亮条件；物流停发及发货时间以商品页为准。</p><button type="button" class="text-btn" data-action="service" data-name="其他商城年货">看看其他年货</button></div>`;
+      const action = `<div class="sticky-action"><button type="button" class="primary-btn" data-action="light-card" data-id="nianwei" ${state.cards.nianwei.lit || !state.nianweiBlessing ? 'disabled' : ''}>${state.cards.nianwei.lit ? '年味福已点亮' : (state.nianweiBlessing ? '点亮年味福' : '先选一句新春祝福')}</button></div>`;
+      return cardPage('nianwei', body, action);
+    }
+
+    function quizContent() {
+      if (state.quiz.index >= quizData.length) {
+        return `<div class="panel" style="text-align:center"><div class="modal-fu" style="width:65px;height:65px;font-size:38px;box-shadow:none">守</div><div class="panel-title" style="justify-content:center;margin:0"><h2>3题已完成</h2></div><p class="hint">本次答对 ${state.quiz.correct} 题。答错不扣分，也不影响点亮。<br>愿你带着安心出发，伴着团圆到家。</p><button type="button" class="text-btn" data-action="reset-quiz">再答一次</button></div>`;
       }
-      break;
-    case "renew":renewMode=arg;details(cards[4]);break;
-    case "service":{
-      const entry=entries[arg];
-      if(entry)popup(entry[0],service(entry[0],entry[1])+action("返回福卡详情","detail",currentCard.id));
-      break;
+      const q = quizData[state.quiz.index];
+      const selected = state.quiz.selected;
+      return `<div class="panel">
+        <div class="quiz-progress">${quizData.map((_, i) => `<span class="${i < state.quiz.index || selected !== null && i === state.quiz.index ? 'done' : ''}"></span>`).join('')}</div>
+        <span class="quiz-count">第 ${state.quiz.index + 1} / 3 题</span><h2 class="quiz-question">${q.question}</h2>
+        <div class="quiz-options">${q.options.map((opt, i) => {
+          let cls = '';
+          if (selected !== null && i === q.answer) cls = 'correct';
+          else if (selected === i) cls = 'wrong';
+          return `<button type="button" class="quiz-option ${cls}" data-action="answer" data-index="${i}">${String.fromCharCode(65 + i)}. ${opt}</button>`;
+        }).join('')}</div>
+        ${selected !== null ? `<div class="answer-feedback"><strong>${selected === q.answer ? '答对了' : '这一题记住啦'}</strong><br>${q.tip}</div><button type="button" class="primary-btn" data-action="next-question">${state.quiz.index === 2 ? '完成守护小测试' : '下一题'}</button>` : ''}
+      </div>`;
     }
-  }
-});
-for (const key of ["date","owner","visit","stock"]) byId("demo-"+key).addEventListener("change",event=>{state[key]=event.target.value;render();});
-byId("sheet-close").addEventListener("click",()=>sheet.close());
-sheet.addEventListener("click",event=>{if(event.target===sheet){
-  const box=sheet.getBoundingClientRect();
-  if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)sheet.close();
-}});
-render();
-</script>
+
+    function renderShouhu() {
+      const body = `${quizContent()}<div class="panel"><div class="mini-card"><div class="mini-card-head"><h3>95027实时守护回家路</h3><span class="status-pill on">服务保障</span></div><p>春节出行如遇车辆问题，可按实际服务政策联系救援。</p><button type="button" class="text-btn" data-action="call-service">联系95027</button></div><div class="mini-card"><div class="mini-card-head"><h3>出行保障 · 滴滴代步券</h3><span class="status-pill">权益说明</span></div><p>100元、50元、20元等为原稿示例，适用条件及发放结果以正式政策为准。</p><button type="button" class="text-btn" data-action="show-didi">查看权益说明</button></div></div>`;
+      const complete = state.quiz.index >= quizData.length;
+      const action = `<div class="sticky-action"><button type="button" class="primary-btn" data-action="light-card" data-id="shouhu" ${state.cards.shouhu.lit || !complete ? 'disabled' : ''}>${state.cards.shouhu.lit ? '守护福已点亮' : (complete ? '点亮守护福' : '完成3题后点亮')}</button></div>`;
+      return cardPage('shouhu', body, action);
+    }
+
+    function renderHuanxin() {
+      const scenes = {
+        rest: { title: '出游久停', subtitle: '爱车久停不用，回来先做这些查看', items: ['查看蓄电池与启动状态', '查看胎压及轮胎外观', '查看灯光、雨刮与车辆提示'] },
+        busy: { title: '过年高频用车', subtitle: '拉货、载人、走亲访友后重点留意', items: ['查看轮胎磨损与胎压', '留意制动及车辆异常提示', '根据实际车况安排养护'] }
+      };
+      const current = scenes[state.huanxinScene];
+      const body = `<div class="panel"><div class="panel-title"><h2>你的爱车怎么过年？</h2><span>任选一个场景</span></div><div class="scene-options">
+        <button type="button" class="scene-option ${state.huanxinScene === 'rest' ? 'selected' : ''}" data-action="select-scene" data-value="rest"><span class="scene-icon">歇</span><strong>出游久停</strong><small>车辆停放一段时间后</small></button>
+        <button type="button" class="scene-option ${state.huanxinScene === 'busy' ? 'selected' : ''}" data-action="select-scene" data-value="busy"><span class="scene-icon">行</span><strong>过年高频用车</strong><small>长途、载货、走亲访友后</small></button>
+      </div>${current ? `<div class="scene-detail"><strong>${current.title} · 返程关怀清单</strong><ul>${current.items.map(i => `<li>${i}</li>`).join('')}</ul></div>` : ''}</div>
+      <div class="panel"><div class="panel-title"><h3>返程焕新服务</h3><span>复用省钱福权益</span></div><p class="hint" style="text-align:left;margin:0 0 10px">上门取送车4折权益及定向券资格与省钱福一致，不重复发券。</p><div class="service-grid"><button type="button" data-action="service" data-name="保养建议">查看保养建议</button><button type="button" data-action="service" data-name="预约上门取送车">预约上门取送车</button></div></div>`;
+      const action = `<div class="sticky-action"><button type="button" class="primary-btn" data-action="light-card" data-id="huanxin" ${state.cards.huanxin.lit || !state.huanxinScene ? 'disabled' : ''}>${state.cards.huanxin.lit ? '焕新福已点亮' : (state.huanxinScene ? '点亮焕新福' : '先选择你的用车场景')}</button></div>`;
+      return cardPage('huanxin', body, action);
+    }
+
+    function renderFinal() {
+      const count = litCount();
+      let center = '';
+      if (!allLit()) {
+        const missing = cardDefs.filter(c => !state.cards[c.id].lit);
+        center = `<div class="five-ring">${cardDefs.map(c => `<span class="ring-fu" style="--card:${c.color}">${c.char}</span>`).join('')}<div class="final-core">福</div></div><p>还差 ${5 - count} 张福卡，集齐后即可合成</p><div class="missing-list">${missing.map(c => `<button type="button" data-nav="${c.id}">去点亮${c.name}</button>`).join('')}</div>`;
+      } else if (!state.composed) {
+        center = `<div class="five-ring">${cardDefs.map(c => `<span class="ring-fu" style="--card:${c.color}">${c.char}</span>`).join('')}<div class="final-core">福</div></div><p>五份祝福已集齐，点击让它们汇合</p>`;
+      } else if (!state.finalOpened) {
+        center = `<div class="five-ring composed">${cardDefs.map(c => `<span class="ring-fu" style="--card:${c.color}">${c.char}</span>`).join('')}<div class="final-core">福</div></div><div class="red-packet">开</div><p>五福临门，新春好礼待开启</p>`;
+      } else {
+        center = `<div class="five-ring composed">${cardDefs.map(c => `<span class="ring-fu" style="--card:${c.color}">${c.char}</span>`).join('')}<div class="final-core">福</div></div><p>限定会员勋章已点亮 · 五福红包已领取</p>`;
+      }
+      const action = !allLit()
+        ? '<button type="button" class="secondary-btn" data-nav="home">返回继续集福</button>'
+        : !state.composed
+          ? '<button type="button" class="gold-btn" data-action="compose">合成五福</button>'
+          : !state.finalOpened
+            ? '<button type="button" class="gold-btn" data-action="open-final">开启五福红包</button>'
+            : '<button type="button" class="gold-btn" data-action="show-poster">查看我的新春祝福</button>';
+      return `<section class="view" style="background:#fff3da">${topbar('五福临门')}
+        <div class="final-stage"><span class="hero-kicker">五卡汇聚 · 好运到家</span><h1>${state.finalOpened ? '五福已至，新岁顺遂' : '五福临门'}</h1>${center}</div>
+        <div class="content">${action}${state.finalOpened ? '<button type="button" class="secondary-btn" data-nav="prizes" style="margin-top:10px">查看我的奖品</button>' : ''}<p class="hint">平安有路，省钱有方，年味有家，<br>守护有你，焕新有你。</p></div>
+      </section>`;
+    }
+
+    function renderInvite() {
+      const available = state.invited - state.inviteUsed;
+      return `<section class="view" style="background:linear-gradient(180deg,#fff0d5,#fff9ed)">${topbar('邀请好友集福', { back: true, light: true })}
+        <div class="content">
+          <div class="invite-poster"><span class="hero-kicker">新春有福 · 一起回家</span><h1>把福气分享给你</h1><p>愿你的回家路一路顺心，<br>愿每一次团圆都如期而至。</p><div class="invite-five">${cardDefs.map(c => `<span style="--card:${c.color}">${c.char}</span>`).join('')}</div></div>
+          <div class="panel invite-progress"><strong>${state.invited}/5</strong><span>有效好友 · 每位好友带来1次额外红包机会</span><div class="progress-dots">${[0,1,2,3,4].map(i => `<span class="${i < state.invited ? 'lit' : ''}"></span>`).join('')}</div></div>
+          <button type="button" class="primary-btn" data-action="share-invite">生成邀请海报</button>
+          <button type="button" class="gold-btn" data-action="open-extra" style="margin-top:10px" ${available <= 0 ? 'disabled' : ''}>开额外福气红包 · 剩余${available}次</button>
+          <div class="panel" style="margin-top:12px"><div class="panel-title"><h3>接福记录</h3><span>达到5次后不再增加</span></div>${state.invited === 0 ? '<p class="hint">好友通过邀请链接进入并首次点亮任一福卡后，会出现在这里。</p>' : Array.from({length: state.invited}, (_, i) => `<div class="record"><strong>好友 ${i + 1} · 已完成首次点亮</strong><span>已接福</span></div>`).join('')}</div>
+          <div class="demo-panel">原型操作：<button type="button" data-action="simulate-invite">模拟1位好友点亮</button></div>
+          <p class="hint">同一好友仅计1次；自身账号、同一绑车账号及异常账号不计入。</p>
+        </div>
+      </section>`;
+    }
+
+    function renderPrizes() {
+      return `<section class="view">${topbar('我的奖品', { back: true, light: true })}<div class="content">
+        <div class="points-card"><small>新春活动积分（演示）</small><strong>${state.points}</strong><small>积分明细以正式账户记录为准</small></div>
+        <div class="section-title"><h2>我的福气好礼</h2><span>${state.prizes.length} 项奖励记录</span></div>
+        <div class="panel">${state.prizes.length === 0 ? '<div class="empty"><div class="empty-fu">福</div><strong>福气正在路上</strong><p>先去点亮一张福卡，<br>新春好礼会在这里等你。</p><button type="button" class="primary-btn" data-nav="home">去集福</button></div>' : state.prizes.map(p => `<div class="prize-item"><span class="prize-icon">${p.icon}</span><span><strong>${esc(p.name)}</strong><small>${esc(p.desc)}</small></span><button type="button" data-action="service" data-name="${esc(p.name)}">${p.type === 'badge' ? '查看' : '去使用'}</button></div>`).join('')}</div>
+        <p class="hint">卡券提供使用入口，实物查看订单与物流，<br>未到账奖励显示处理中，不展示虚假成功。</p>
+      </div></section>`;
+    }
+
+    function renderRules() {
+      return `<section class="view">${topbar('活动规则', { back: true, light: true })}<div class="content"><div class="panel rules-body">
+        <h2 style="margin-top:0">参与对象</h2><p>已登录并完成绑车认证的东风日产车主可集卡、抽奖及领取权益；潜客可浏览页面。</p>
+        <h2>集福方式</h2><ol><li>五张福卡按页面节点开放，完成对应轻互动即可点亮。</li><li>每张福卡仅点亮一次，对应基础红包机会按正式配置发放。</li><li>五福全部点亮后，可合成并开启一次五福红包。</li></ol>
+        <h2>邀请规则</h2><p>好友通过邀请链接进入并首次点亮任一福卡，记为一位有效好友。每位有效好友增加一次额外机会，最多五次。</p>
+        <h2>奖励说明</h2><p>积分、卡券、实物和勋章分类型发放，奖励、概率、库存、有效期及使用限制以正式上线配置和奖品详情为准。限量奖励先到先得。</p>
+        <h2>特别说明</h2><p>本页面为交互原型，展示的时间、积分、库存、邀请记录和业务跳转均为演示数据，不作为正式活动承诺。</p>
+      </div></div></section>`;
+    }
+
+    function render(resetScroll = false) {
+      const renderers = { preheat: renderPreheat, home: renderHome, pingan: renderPingan, shengqian: renderShengqian, nianwei: renderNianwei, shouhu: renderShouhu, huanxin: renderHuanxin, final: renderFinal, invite: renderInvite, prizes: renderPrizes, rules: renderRules };
+      app.innerHTML = (renderers[state.page] || renderHome)();
+      document.querySelectorAll('[data-nav]').forEach(el => {
+        if (el.closest('#prototypeNav')) el.classList.toggle('active', el.dataset.nav === state.page);
+      });
+      document.querySelectorAll('#prototypeNav [data-nav]').forEach(el => el.classList.toggle('active', el.dataset.nav === state.page));
+      if (resetScroll) app.scrollTop = 0;
+    }
+
+    function buildNav() {
+      document.getElementById('prototypeNav').innerHTML = pages.map(p => `<button type="button" data-nav="${p.id}"><span class="nav-index">${p.index}</span>${p.name}</button>`).join('');
+    }
+
+    function navigate(page) {
+      if (!pages.some(p => p.id === page)) return;
+      state.page = page;
+      closeModal();
+      document.getElementById('prototypeSidebar').classList.remove('open');
+      render(true);
+    }
+
+    function toast(message) {
+      const el = document.getElementById('toast');
+      clearTimeout(toastTimer);
+      el.textContent = message;
+      el.classList.add('show');
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function openModal(html) {
+      modalRoot.innerHTML = `<div class="modal-backdrop" data-action="close-modal"><div class="modal" role="dialog" aria-modal="true" data-modal-panel><button type="button" class="modal-close" data-action="close-modal" aria-label="关闭">×</button>${html}</div></div>`;
+    }
+    function closeModal() { modalRoot.innerHTML = ''; }
+
+    function burst() {
+      const effects = document.getElementById('effects');
+      const colors = ['#f4c96f', '#c9272c', '#fff1c4', '#e98662'];
+      for (let i = 0; i < 22; i++) {
+        const s = document.createElement('span');
+        s.className = 'spark';
+        s.style.setProperty('--dx', (Math.random() * 360 - 180) + 'px');
+        s.style.setProperty('--dy', (Math.random() * 300 - 130) + 'px');
+        s.style.setProperty('--spark', colors[i % colors.length]);
+        effects.appendChild(s);
+        setTimeout(() => s.remove(), 900);
+      }
+    }
+
+    function lightCard(id) {
+      const def = cardDef(id);
+      if (!def || state.cards[id].lit) return;
+      state.cards[id].lit = true;
+      burst();
+      render();
+      if (allLit()) {
+        openModal(`<div class="modal-fu">福</div><h2>五福已集齐</h2><p>${def.name}已点亮，五份新春祝福都到齐了。<br>现在去合成五福，开启新春好礼。</p><button type="button" class="gold-btn" data-nav="final">去五福临门</button><button type="button" class="secondary-btn" data-action="close-modal">先看看本页</button>`);
+      } else {
+        openModal(`<div class="modal-fu">${def.char}</div><h2>${def.name}已点亮</h2><p>${def.blessing}<br>你已收集 ${litCount()} 份福气，还差 ${5 - litCount()} 张。</p><button type="button" class="gold-btn" data-action="open-red" data-id="${id}">${state.cards[id].redUsed ? '红包已开启' : '开福气红包'}</button><button type="button" class="secondary-btn" data-nav="home">返回集福主页</button>`);
+      }
+    }
+
+    function openRed(id) {
+      const card = state.cards[id];
+      if (!card || !card.lit || card.redUsed) { toast('本次红包机会已使用或当前不可开启'); return; }
+      card.redUsed = true;
+      state.points += 2;
+      state.prizes.unshift({ name: cardDef(id).name + '福气红包', desc: '2积分 · 原型演示奖励', icon: '福', type: 'points' });
+      burst();
+      render();
+      openModal(`<div class="modal-fu">福</div><h2>福气到啦</h2><div class="reward-number">2积分<small>原型演示结果 · 非正式奖励</small></div><p>积分已放入“我的奖品”演示记录。</p><button type="button" class="primary-btn" data-nav="prizes">查看我的奖品</button><button type="button" class="secondary-btn" data-action="close-modal">收下祝福</button>`);
+    }
+
+    document.addEventListener('click', event => {
+      const nav = event.target.closest('[data-nav]');
+      if (nav) { navigate(nav.dataset.nav); return; }
+      const target = event.target.closest('[data-action]');
+      if (!target) return;
+      const action = target.dataset.action;
+      if (action === 'close-modal') {
+        if (target.classList.contains('modal-backdrop') && event.target !== target) return;
+        closeModal(); return;
+      }
+      if (action === 'toggle-nav') { document.getElementById('prototypeSidebar').classList.toggle('open'); return; }
+      if (action === 'toggle-music') { state.music = !state.music; render(); toast(state.music ? '背景音乐已开启（原型不播放音频）' : '背景音乐及音效已关闭'); return; }
+      if (action === 'subscribe') { state.subscribed = true; render(); toast('预约成功，福气到点提醒你'); return; }
+      if (action === 'show-guide') {
+        openModal('<h2>安心回家·开心纳五福攻略</h2><div class="guide-steps"><div class="guide-step"><span>1</span><div><strong>绑车登录</strong><small>在东风日产APP或人车生活小程序完成绑车认证。</small></div></div><div class="guide-step"><span>2</span><div><strong>到点点亮</strong><small>按节点进入福卡，完成一次轻互动即可点亮。</small></div></div><div class="guide-step"><span>3</span><div><strong>集齐开奖</strong><small>五福集齐后合成，开启五福红包和新春祝福。</small></div></div></div><button type="button" class="primary-btn" data-action="close-modal">我知道啦</button>');
+        return;
+      }
+      if (action === 'set-vehicle') { state.vehicle = target.dataset.value; state.checks = [false, false, false, false]; render(); return; }
+      if (action === 'toggle-check') { const i = Number(target.dataset.index); state.checks[i] = !state.checks[i]; render(); return; }
+      if (action === 'reveal-saving') { state.savingRevealed = true; render(); toast('省心权益已揭晓，愿新一年省时又省心'); return; }
+      if (action === 'set-eligible') { state.eligible = target.dataset.value === 'yes'; render(); return; }
+      if (action === 'claim-coupon') {
+        if (!state.coupon4) { state.coupon4 = true; state.prizes.unshift({ name: '上门取送车4折券', desc: '原型演示卡券 · 以正式券详情为准', icon: '省', type: 'coupon' }); }
+        render(); toast('4折券已放入我的奖品（原型演示）'); return;
+      }
+      if (action === 'targeted-draw') {
+        if (!state.targetedCoupon) { state.targetedCoupon = true; state.prizes.unshift({ name: '20km免费上门取送车券', desc: '定向权益 · 原型演示卡券', icon: '行', type: 'coupon' }); }
+        render(); toast('定向免费券已获得（原型演示）'); return;
+      }
+      if (action === 'select-blessing') { state.nianweiBlessing = target.dataset.value; render(); return; }
+      if (action === 'buy-gift') { openModal(`<div class="modal-fu">年</div><h2>${esc(target.dataset.name)}</h2><p>正式活动将跳转商城商品详情页，完成积分及现金支付。价格、库存和发货说明以商品页为准。</p><button type="button" class="primary-btn" data-action="close-modal">知道了</button>`); return; }
+      if (action === 'answer') {
+        if (state.quiz.selected !== null) return;
+        const i = Number(target.dataset.index);
+        state.quiz.selected = i;
+        if (i === quizData[state.quiz.index].answer) state.quiz.correct += 1;
+        render(); return;
+      }
+      if (action === 'next-question') { if (state.quiz.selected === null) return; state.quiz.index += 1; state.quiz.selected = null; render(); return; }
+      if (action === 'reset-quiz') { state.quiz = { index: 0, selected: null, correct: 0 }; render(); return; }
+      if (action === 'call-service') { openModal('<div class="modal-fu">守</div><h2>95027</h2><p>正式H5可结合当前终端能力调起客服或服务说明。具体救援政策及响应以实际服务为准。</p><button type="button" class="primary-btn" data-action="close-modal">知道了</button>'); return; }
+      if (action === 'show-didi') { openModal('<h2>滴滴代步券权益说明</h2><p>原稿示例面额为100元、50元、20元等。实际适用对象、车辆故障条件、发放方式、有效期和使用范围须经业务确认后展示。</p><button type="button" class="primary-btn" data-action="close-modal">知道了</button>'); return; }
+      if (action === 'select-scene') { state.huanxinScene = target.dataset.value; render(); return; }
+      if (action === 'light-card') { lightCard(target.dataset.id); return; }
+      if (action === 'open-red') { openRed(target.dataset.id); return; }
+      if (action === 'compose') { if (!allLit()) return; state.composed = true; burst(); render(); toast('五福汇合，新岁好运已就位'); return; }
+      if (action === 'open-final') {
+        if (!allLit() || !state.composed || state.finalOpened) return;
+        state.finalOpened = true; state.points += 88;
+        state.prizes.unshift({ name: '五福临门新春红包', desc: '88积分 · 原型演示结果', icon: '福', type: 'points' });
+        state.prizes.unshift({ name: '五福临门限定会员勋章', desc: '2027新春 · 原型演示勋章', icon: '章', type: 'badge' });
+        burst(); render();
+        openModal('<div class="modal-fu">福</div><h2>五福临门，好运到家</h2><div class="reward-number">88积分<small>原型演示结果 · 正式面额待配置</small></div><p>限定会员勋章已同步点亮。<br>愿新一年，所行皆顺，所归皆安。</p><button type="button" class="gold-btn" data-action="show-poster">查看新春祝福</button><button type="button" class="secondary-btn" data-nav="prizes">查看我的奖品</button>');
+        return;
+      }
+      if (action === 'show-poster') { openModal('<div class="blessing-poster"><div class="poster-fu">福</div><h2>五福已至，新岁顺遂</h2><p>平安有路，省钱有方，年味有家，<br>守护有你，焕新有你。<br>愿新一年，所行皆顺，所归皆安。</p><span class="status-pill red">五福临门限定会员勋章</span></div><button type="button" class="primary-btn" data-action="poster-saved">生成祝福海报（演示）</button>'); return; }
+      if (action === 'poster-saved') { toast('祝福海报已生成（原型演示）'); return; }
+      if (action === 'share-invite') { openModal('<div class="modal-fu">福</div><h2>邀请海报已生成</h2><p>正式活动可分享至微信、企微等渠道；不支持直接分享时，可保存海报或复制邀请链接。</p><button type="button" class="primary-btn" data-action="poster-saved">保存海报（演示）</button><button type="button" class="secondary-btn" data-action="close-modal">返回</button>'); return; }
+      if (action === 'simulate-invite') {
+        if (state.invited < 5) { state.invited += 1; burst(); render(); toast('好友已接福，你获得1次额外开红包机会'); }
+        else toast('已达到5位有效好友上限，仍可继续分享祝福');
+        return;
+      }
+      if (action === 'open-extra') {
+        if (state.invited - state.inviteUsed <= 0) return;
+        state.inviteUsed += 1; state.points += 2;
+        state.prizes.unshift({ name: '邀请好友福气红包', desc: '2积分 · 原型演示奖励', icon: '友', type: 'points' });
+        burst(); render();
+        openModal('<div class="modal-fu">友</div><h2>好友接福，好运同享</h2><div class="reward-number">2积分<small>原型演示结果 · 非正式奖励</small></div><button type="button" class="primary-btn" data-action="close-modal">收下福气</button>');
+        return;
+      }
+      if (action === 'service') { toast('即将跳转“' + target.dataset.name + '”（原型演示）'); return; }
+      if (action === 'complete-all') {
+        cardDefs.forEach(c => state.cards[c.id].lit = true);
+        if (!state.finalOpened) state.composed = false;
+        navigate('final'); toast(state.finalOpened ? '已集齐五福，可查看已领取的新春好礼' : '已集齐五福，可体验合成与开奖'); return;
+      }
+      if (action === 'reset') { state = freshState(); closeModal(); navigate('home'); toast('全部演示进度已重置'); return; }
+    });
+
+    buildNav();
+    render(true);
+  </script>
 </body>
 </html>
