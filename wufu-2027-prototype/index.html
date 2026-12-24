@@ -241,6 +241,27 @@
     .invite-progress { text-align: center; padding: 16px; }
     .invite-progress strong { display: block; color: var(--red-deep); font-size: 25px; }
     .invite-progress span { color: var(--muted); font-size: 11px; }
+    .share-preview { text-align: left; }
+    .share-preview .share-channels { margin: 13px 0; }
+    .share-preview .share-channels button { min-height: 36px; font-size: 14px; }
+    .share-card { overflow: hidden; border: 1px solid var(--line); border-radius: 13px; background: #fff; }
+    .share-app-body { display: grid; grid-template-columns: minmax(0,1fr) 54px; align-items: start; gap: 10px; padding: 13px 11px; }
+    .share-app-body h3 { margin: 0 0 6px; font-size: 16px; line-height: 1.4; }
+    .share-app-body p { margin: 0; font-size: 13px; }
+    .share-brand-icon { display: grid; place-items: center; flex: none; width: 54px; aspect-ratio: 1; border-radius: 12px; background: #ba1e30; color: #fff; font: 800 9px/1 system-ui,sans-serif; letter-spacing: .06em; }
+    .share-brand-icon.is-small { width: 20px; border-radius: 5px; font-size: 4px; }
+    .share-card-source { display: flex; align-items: center; gap: 7px; padding: 8px 11px; font-size: 12px; color: #654d47; }
+    .share-card-source.is-footer { border-top: 1px solid #f2e6d7; }
+    .share-card-type { margin-left: auto; }
+    .share-cover { margin: 0 7px 7px; padding: 4px; background: #fff1d6; border-radius: 11px; }
+    .share-cover .invite-poster { min-height: 0; padding: 14px 6px; border-radius: 9px; box-shadow: none; }
+    .share-cover .invite-poster h3 { position: relative; z-index: 1; margin: 7px 0 4px; font: 750 21px/1.25 "KaiTi", serif; }
+    .share-cover .hero-kicker { padding: 3px 7px; font-size: 10px; }
+    .share-cover .invite-poster p { position: relative; z-index: 1; margin: 0; color: #fff0c7; font-size: 11px; }
+    .share-cover .invite-five { position: relative; z-index: 1; gap: 5px; margin-top: 12px; }
+    .share-cover .invite-five span { width: 28px; height: 32px; border-radius: 7px; font-size: 16px; }
+    .share-cover .invite-progress { padding: 8px; border-radius: 9px; box-shadow: none; }
+    .share-cover .invite-progress strong { font-size: 20px; }
     .record { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 12px; }
     .record:last-child { border-bottom: 0; }
     .record span { color: var(--green); font-size: 10px; }
@@ -417,6 +438,7 @@
     const actionDock = document.getElementById('actionDock');
     const params = new URLSearchParams(location.search);
     const previewProduct = newYearProducts.find(product => product.id === params.get('product'));
+    let shareChannel = params.get('channel') === 'mini' ? 'mini' : 'app';
 
     function cardDef(id) { return cardDefs.find(c => c.id === id); }
     function litCount() { return cardDefs.filter(c => state.cards[c.id].lit).length; }
@@ -630,12 +652,48 @@
       </section>`;
     }
 
+    function renderInvitePoster(preview = false) {
+      const heading = preview ? 'h3' : 'h1';
+      return `<div class="invite-poster"><span class="hero-kicker">新春有福 · 一起回家</span>
+        <${heading}>把福气分享给你</${heading}>
+        <p>愿你的回家路一路顺心，<br>愿每一次团圆都如期而至。</p>
+        <div class="invite-five">${cardDefs.map(c => `<span style="--card:${c.color}">${c.char}</span>`).join('')}</div></div>`;
+    }
+
+    function renderInviteProgress() {
+      return `<div class="panel invite-progress"><strong>${state.invited}/5</strong>
+        <span>有效好友 · 每位好友带来1次额外红包机会</span>
+        <div class="progress-dots" aria-hidden="true">${cardDefs.map((_, i) => `<span class="${i < state.invited ? 'lit' : ''}"></span>`).join('')}</div></div>`;
+    }
+
+    function showInviteSharePreview() {
+      const brandIcon = (small = false) => `<span class="share-brand-icon${small ? ' is-small' : ''}" aria-hidden="true">NISSAN</span>`;
+      const card = shareChannel === 'mini'
+        ? `<div class="share-card" aria-label="小程序分享卡片">
+            <div class="share-card-source">${brandIcon(true)}<strong>东风日产 人车生活</strong></div>
+            <div class="share-cover">${renderInvitePoster(true)}${renderInviteProgress()}</div>
+            <div class="share-card-source is-footer"><span>小程序</span></div>
+          </div>`
+        : `<div class="share-card" aria-label="APP 分享卡片">
+            <div class="share-app-body"><div><h3>安心回家 · 开心纳五福</h3><p>邀你一起点亮五福，把新春祝福带回家。</p></div>${brandIcon()}</div>
+            <div class="share-card-source is-footer">${brandIcon(true)}<span>日产智联</span><span class="share-card-type">APP</span></div>
+          </div>`;
+      const channels = [['app', 'APP'], ['mini', '小程序']].map(([value, label]) => {
+        const selected = shareChannel === value;
+        return `<button type="button" class="${selected ? 'active' : ''}" data-action="switch-share-channel" data-value="${value}" aria-pressed="${selected}">${label}</button>`;
+      }).join('');
+      openModal(`<div class="share-preview"><h2>分享预览</h2>
+        <div class="segmented share-channels" role="group" aria-label="分享渠道">${channels}</div>
+        ${card}</div><button type="button" class="secondary-btn" data-action="close-modal">返回邀请页</button>`);
+      modalRoot.querySelector('[aria-pressed="true"]')?.focus();
+    }
+
     function renderInvite() {
       return `<section class="view" style="background:linear-gradient(180deg,#fff0d5,#fff9ed)">${topbar('邀请好友集福', { back: true, light: true })}
         <div class="content">
-          <div class="invite-poster"><span class="hero-kicker">新春有福 · 一起回家</span><h1>把福气分享给你</h1><p>愿你的回家路一路顺心，<br>愿每一次团圆都如期而至。</p><div class="invite-five">${cardDefs.map(c => `<span style="--card:${c.color}">${c.char}</span>`).join('')}</div></div>
-          <div class="panel invite-progress"><strong>${state.invited}/5</strong><span>有效好友 · 每位好友带来1次额外红包机会</span><div class="progress-dots">${[0,1,2,3,4].map(i => `<span class="${i < state.invited ? 'lit' : ''}"></span>`).join('')}</div></div>
-          <button type="button" class="primary-btn" data-action="share-invite">生成邀请海报</button>
+          ${renderInvitePoster()}
+          ${renderInviteProgress()}
+          <button type="button" class="primary-btn" data-action="share-invite">戳我分享</button>
           <div class="panel" style="margin-top:12px"><div class="panel-title"><h3>接福记录</h3><span>达到5次后不再增加</span></div>${state.invited === 0 ? '<p class="hint">好友通过邀请链接进入并首次点亮任一福卡后，会出现在这里。</p>' : Array.from({length: state.invited}, (_, i) => `<div class="record"><strong>好友 ${i + 1} · 已完成首次点亮</strong><span>已接福</span></div>`).join('')}</div>
           <div class="demo-panel">原型操作：<button type="button" data-action="simulate-invite">模拟1位好友点亮</button></div>
           <p class="hint">同一好友仅计1次；自身账号、同一绑车账号及异常账号不计入。</p>
@@ -841,7 +899,12 @@
       }
       if (action === 'show-poster') { openModal('<div class="blessing-poster"><div class="poster-fu">福</div><h2>五福已至，新岁顺遂</h2><p>平安有路，省钱有方，年味有家，<br>守护有你，焕新有你。<br>愿新一年，所行皆顺，所归皆安。</p><span class="status-pill red">五福临门限定会员勋章</span></div><button type="button" class="primary-btn" data-action="poster-saved">生成祝福海报（演示）</button>'); return; }
       if (action === 'poster-saved') { toast('祝福海报已生成（原型演示）'); return; }
-      if (action === 'share-invite') { openModal('<div class="modal-fu">福</div><h2>邀请海报已生成</h2><p>正式活动可分享至微信、企微等渠道；不支持直接分享时，可保存海报或复制邀请链接。</p><button type="button" class="primary-btn" data-action="poster-saved">保存海报（演示）</button><button type="button" class="secondary-btn" data-action="close-modal">返回</button>'); return; }
+      if (action === 'share-invite') { showInviteSharePreview(); return; }
+      if (action === 'switch-share-channel') {
+        shareChannel = target.dataset.value === 'mini' ? 'mini' : 'app';
+        showInviteSharePreview();
+        return;
+      }
       if (action === 'simulate-invite') {
         if (state.invited < 5) { state.invited += 1; burst(); render(); toast('好友已接福，你获得1次额外开红包机会'); }
         else toast('已达到5位有效好友上限，仍可继续分享祝福');
