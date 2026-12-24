@@ -40,6 +40,9 @@
     .prototype-tools { margin-top: auto; padding-top: 16px; border-top: 1px solid #3e3634; display: grid; gap: 8px; }
     .prototype-tools button { padding: 10px; border-radius: 9px; font-size: 12px; background: #f7e3ae; color: #5a3212; font-weight: 700; }
     .prototype-tools button.secondary { background: #3c3432; color: #eee; }
+    .prototype-doc-links { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .prototype-doc-links a { display: grid; place-items: center; min-height: 34px; padding: 5px 3px; border: 1px solid #78645a; border-radius: 8px; color: #ffe9be; text-decoration: none; text-align: center; font-size: 12px; }
+    .prototype-doc-links a:hover, .prototype-doc-links a:focus-visible { color: #fff; background: #44362f; }
     .prototype-note { color: #9f9591; font-size: 11px; line-height: 1.65; padding: 6px 3px 0; }
     .prototype-stage { min-width: 0; min-height: 0; position: relative; }
     .phone { width: 100%; height: 100%; background: var(--cream); overflow: hidden; position: relative; container-type: inline-size; }
@@ -262,6 +265,23 @@
     .share-cover .invite-five span { width: 28px; height: 32px; border-radius: 7px; font-size: 16px; }
     .share-cover .invite-progress { padding: 8px; border-radius: 9px; box-shadow: none; }
     .share-cover .invite-progress strong { font-size: 20px; }
+    .subscription-button:disabled { background: var(--red); color: #fff; }
+    .subscription-shade { position: absolute; inset: 0; z-index: 35; display: grid; align-items: end; background: rgba(31,15,13,.56); }
+    .subscription-sheet { max-height: 100%; overflow-y: auto; padding: 21px 18px calc(18px + env(safe-area-inset-bottom)); border-top: 1px solid #eed7bc; border-radius: 22px 22px 0 0; background: #fffdf8; box-shadow: 0 -8px 38px rgba(58,20,14,.18); }
+    .subscription-sheet h2 { margin: 12px 0 4px; font-size: 20px; }
+    .subscription-sheet p { margin: 0; color: #705044; font-size: 13px; }
+    .notification-brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13px; }
+    .notification-brand .share-brand-icon { width: 30px; border-radius: 50%; font-size: 5px; }
+    .subscription-topic { margin: 14px 0 16px; padding: 11px 10px; border: 1px solid #efdec6; border-radius: 11px; background: #fff5e5; font-size: 14px; }
+    .subscription-topic span { margin-inline-end: 5px; color: var(--green); }
+    .notice-view { background: #f5eee4; }
+    .notice-view .notice-card { margin-top: 14px; }
+    .notice-card h1 { margin: 14px 0 10px; font-size: 20px; }
+    .notice-details { margin: 8px 0 14px; display: grid; gap: 9px; font-size: 14px; }
+    .notice-details div { display: grid; grid-template-columns: 4.4em 1fr; gap: 8px; }
+    .notice-details dt { color: #705044; }
+    .notice-details dd { margin: 0; }
+    .notice-card .secondary-btn { display: flex; align-items: center; justify-content: space-between; }
     .record { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 12px; }
     .record:last-child { border-bottom: 0; }
     .record span { color: var(--green); font-size: 10px; }
@@ -314,8 +334,10 @@
       .prototype-nav { display: flex; gap: 4px; margin: 0 0 5px; overflow: auto hidden; scrollbar-width: thin; scrollbar-color: #92827b #201b1a; }
       .prototype-nav button { flex: 0 0 auto; width: auto; gap: 4px; padding: 6px 8px; white-space: nowrap; }
       .prototype-nav .nav-index { width: 20px; height: 20px; }
-      .prototype-tools { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 5px; padding-top: 0; border-top: 0; }
-      .prototype-tools button { padding: 5px 6px; }
+      .prototype-tools { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 3px; padding-top: 0; border-top: 0; }
+      .prototype-tools button { padding: 4px 2px; font-size: 11px; }
+      .prototype-doc-links { display: contents; }
+      .prototype-doc-links a { min-height: 27px; padding: 3px 1px; font-size: 11px; }
     }
     @media (max-width: 360px) {
       .hero h1 { font-size: 27px; }
@@ -334,9 +356,9 @@
       .preheat-view .hero-seal { width: 54px; height: 54px; font-size: 34px; margin-top: 8px; }
     }
     @media (max-width: 360px) and (max-height: 680px) {
-      .home-view .hero { min-height: 102px; padding-block: 8px; }
+      .home-view .hero { min-height: 94px; padding-block: 5px; }
       .home-view .progress-dots { margin-top: 6px; }
-      .home-content { gap: 6px; }
+      .home-content { gap: 5px; padding-block: 7px calc(7px + env(safe-area-inset-bottom)); }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
@@ -354,6 +376,10 @@
       <div class="prototype-tools">
         <button type="button" data-action="complete-all">一键集齐（演示）</button>
         <button type="button" class="secondary" data-action="reset">重置全部进度</button>
+        <div class="prototype-doc-links">
+          <a href="./product-doc.html" target="_blank" rel="noopener">产品说明文档</a>
+          <a href="./features.html" target="_blank" rel="noopener">功能清单</a>
+        </div>
         <div class="prototype-note">原型演示。奖励、库存和邀请记录为示例。</div>
       </div>
     </aside>
@@ -361,6 +387,7 @@
       <div class="phone">
         <div class="h5-app" id="app"></div>
         <div class="action-dock" id="actionDock" role="group" aria-label="当前页面主要操作" hidden></div>
+        <div id="subscriptionRoot"></div>
       </div>
       <div id="modalRoot"></div>
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -380,7 +407,8 @@
       { id: 'final', name: '五福临门', index: 'P07' },
       { id: 'invite', name: '邀请好友', index: 'P08' },
       { id: 'prizes', name: '我的奖品', index: 'P09' },
-      { id: 'rules', name: '活动规则', index: 'P10' }
+      { id: 'rules', name: '活动规则', index: 'P10' },
+      { id: 'notices', name: '服务通知', index: 'P11' }
     ];
 
     const cardDefs = [
@@ -418,11 +446,14 @@
       }
     ];
 
+    const params = new URLSearchParams(location.search);
+    const initialChannel = params.get('channel') === 'mini' ? 'mini' : 'app';
+
     function freshState() {
       const cards = {};
       cardDefs.forEach(c => cards[c.id] = { lit: false, redUsed: false });
       return {
-        page: 'home', subscribed: false, music: false, vehicle: 'oil',
+        page: 'home', reminderChannel: initialChannel, subscribed: false, music: false, vehicle: 'oil',
         cards, checks: [false, false, false, false], savingRevealed: false,
         coupon4: false, eligible: true, targetedCoupon: false,
         quiz: { index: 0, selected: null, correct: 0 },
@@ -435,10 +466,10 @@
     let toastTimer;
     const app = document.getElementById('app');
     const modalRoot = document.getElementById('modalRoot');
+    const subscriptionRoot = document.getElementById('subscriptionRoot');
     const actionDock = document.getElementById('actionDock');
-    const params = new URLSearchParams(location.search);
     const previewProduct = newYearProducts.find(product => product.id === params.get('product'));
-    let shareChannel = params.get('channel') === 'mini' ? 'mini' : 'app';
+    let shareChannel = initialChannel;
 
     function cardDef(id) { return cardDefs.find(c => c.id === id); }
     function litCount() { return cardDefs.filter(c => state.cards[c.id].lit).length; }
@@ -478,8 +509,9 @@
     }
 
     function renderPreheat() {
+      const inMini = state.reminderChannel === 'mini';
       return `<section class="view view-red preheat-view">
-        ${topbar('活动预热')}
+        ${topbar(inMini ? '活动预热 · 小程序' : '活动预热')}
         <div class="hero">
           <span class="hero-kicker">2027 新春车主关怀</span>
           <h1>安心回家·开心纳五福</h1>
@@ -490,7 +522,8 @@
         <div class="content pull-up">
           <div class="panel">
             <div class="panel-title"><h2>到点接福，不错过</h2><span>一次预约即可</span></div>
-            <button type="button" class="primary-btn" data-action="subscribe">${state.subscribed ? '已预约 · 福气到点提醒你' : '预约开五福提醒'}</button>
+            <button type="button" class="primary-btn subscription-button" data-action="subscribe" aria-describedby="subscribe-flow" ${state.subscribed ? 'disabled' : ''}>${state.subscribed ? '已预约 · 福气到点提醒你' : '预约开五福提醒'}</button>
+            <p class="hint" id="subscribe-flow" style="text-align:left">${inMini ? '在小程序预热页点击后，打开订阅通知授权。' : '在 APP 内点击后跳转至「东风日产 人车生活」小程序的活动预热页，到达后唤起小程序订阅通知。'}</p>
             <p class="hint" style="text-align:left">预约后可在福卡开启时收到提醒，未预约也可参与。</p>
             <button type="button" class="text-btn" data-action="show-guide" style="width:100%;margin-top:4px">查看集福攻略</button>
           </div>
@@ -720,6 +753,23 @@
       </div></div></section>`;
     }
 
+    function renderNotices() {
+      return `<section class="view notice-view">${topbar('服务通知', { back: true, light: true })}
+        <div class="content">
+          <article class="panel notice-card">
+            <div class="notification-brand"><span class="share-brand-icon" aria-hidden="true">NISSAN</span>东风日产 人车生活</div>
+            <h1>预约开五福提醒</h1>
+            <dl class="notice-details">
+              <div><dt>活动名称</dt><dd>预约开五福</dd></div>
+              <div><dt>开启时间</dt><dd><time datetime="2027-01-08T10:00:00+08:00">2027-01-08 10:00:00</time></dd></div>
+              <div><dt>活动描述</dt><dd>安心回家 · 开心纳五福</dd></div>
+            </dl>
+            <button class="secondary-btn" type="button" data-action="notice-open-mini">进入小程序查看 <span aria-hidden="true">›</span></button>
+          </article>
+          <p class="hint">服务通知示例</p>
+        </div></section>`;
+    }
+
     function lightRequirement(id) {
       switch (id) {
         case 'pingan': {
@@ -764,7 +814,7 @@
     }
 
     function render(resetScroll = false) {
-      const renderers = { preheat: renderPreheat, home: renderHome, pingan: renderPingan, shengqian: renderShengqian, nianwei: renderNianwei, shouhu: renderShouhu, huanxin: renderHuanxin, final: renderFinal, invite: renderInvite, prizes: renderPrizes, rules: renderRules, product: renderProductPreview };
+      const renderers = { preheat: renderPreheat, home: renderHome, pingan: renderPingan, shengqian: renderShengqian, nianwei: renderNianwei, shouhu: renderShouhu, huanxin: renderHuanxin, final: renderFinal, invite: renderInvite, prizes: renderPrizes, rules: renderRules, notices: renderNotices, product: renderProductPreview };
       app.innerHTML = (renderers[state.page] || renderHome)();
       const dock = renderDock(state.page);
       actionDock.innerHTML = dock;
@@ -791,6 +841,7 @@
       if (!pages.some(p => p.id === page)) return;
       state.page = page;
       closeModal();
+      closeSubscription();
       render(true);
     }
 
@@ -806,6 +857,32 @@
       modalRoot.innerHTML = `<div class="modal-backdrop" data-action="close-modal"><div class="modal" role="dialog" aria-modal="true" data-modal-panel><button type="button" class="modal-close" data-action="close-modal" aria-label="关闭">×</button>${html}</div></div>`;
     }
     function closeModal() { modalRoot.innerHTML = ''; }
+
+    function closeSubscription() {
+      subscriptionRoot.innerHTML = '';
+      app.inert = false;
+    }
+
+    function previewSubscription() {
+      if (state.subscribed) return;
+      if (state.reminderChannel === 'app') {
+        state.reminderChannel = 'mini';
+        render(true);
+      }
+      subscriptionRoot.innerHTML = `<div class="subscription-shade" data-action="subscribe-backdrop">
+        <section class="subscription-sheet" role="dialog" aria-modal="true" aria-labelledby="subscription-title">
+          <div class="notification-brand"><span class="share-brand-icon" aria-hidden="true">NISSAN</span>东风日产 人车生活</div>
+          <h2 id="subscription-title">小程序订阅通知</h2>
+          <p>申请发送以下消息</p>
+          <div class="subscription-topic"><span aria-hidden="true">✓</span>预约开五福提醒</div>
+          <div class="button-row">
+            <button type="button" class="secondary-btn" data-action="subscribe-decline">取消</button>
+            <button type="button" class="primary-btn" data-action="subscribe-accept">允许</button>
+          </div>
+        </section></div>`;
+      app.inert = true;
+      subscriptionRoot.querySelector('[data-action="subscribe-accept"]')?.focus({preventScroll: true});
+    }
 
     function burst() {
       const effects = document.getElementById('effects');
@@ -856,7 +933,26 @@
         closeModal(); return;
       }
       if (action === 'toggle-music') { state.music = !state.music; render(); toast(state.music ? '背景音乐已开启（原型不播放音频）' : '背景音乐及音效已关闭'); return; }
-      if (action === 'subscribe') { state.subscribed = true; render(); toast('预约成功，福气到点提醒你'); return; }
+      if (action === 'subscribe') { previewSubscription(); return; }
+      if (action === 'subscribe-accept') {
+        state.subscribed = true;
+        closeSubscription();
+        render();
+        toast('预约成功，福气到点提醒你');
+        return;
+      }
+      if (action === 'subscribe-decline' || action === 'subscribe-backdrop') {
+        if (action === 'subscribe-backdrop' && event.target !== target) return;
+        closeSubscription();
+        app.querySelector('[data-action="subscribe"]')?.focus({preventScroll: true});
+        toast('本次未预约，仍可参与集福');
+        return;
+      }
+      if (action === 'notice-open-mini') {
+        state.reminderChannel = 'mini';
+        navigate('preheat');
+        return;
+      }
       if (action === 'show-guide') {
         openModal('<h2>安心回家·开心纳五福攻略</h2><div class="guide-steps"><div class="guide-step"><span>1</span><div><strong>绑车登录</strong><small>在东风日产APP或人车生活小程序完成绑车认证。</small></div></div><div class="guide-step"><span>2</span><div><strong>到点点亮</strong><small>按节点进入福卡，完成一次轻互动即可点亮。</small></div></div><div class="guide-step"><span>3</span><div><strong>集齐开奖</strong><small>五福集齐后合成，开启五福红包和新春祝福。</small></div></div></div><button type="button" class="primary-btn" data-action="close-modal">我知道啦</button>');
         return;
@@ -927,6 +1023,12 @@
       if (action === 'reset') { state = freshState(); closeModal(); navigate('home'); toast('全部演示进度已重置'); return; }
     });
 
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && subscriptionRoot.firstElementChild) {
+        closeSubscription();
+        app.querySelector('[data-action="subscribe"]')?.focus({preventScroll: true});
+      }
+    });
     buildNav();
     if (previewProduct) state.page = 'product';
     render(true);
