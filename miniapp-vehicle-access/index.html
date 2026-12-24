@@ -1,0 +1,345 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1"><title>小程序副账号车辆与权益实现方案</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:74px}body{margin:0;color:#17242c;font:16px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--green:#006c60;--line:#dae4e4}header{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:4}nav,main{max-width:1090px;margin:auto;padding:0 32px}nav{display:flex;gap:24px;align-items:center;white-space:nowrap;height:58px;overflow:auto;scrollbar-width:none}nav b{margin-right:auto;display:flex;align-items:center;gap:10px;font-size:15px}nav b:before{content:"";width:14px;height:14px;display:block;background:#008677;border-radius:4px;transform:rotate(45deg)}a{color:#526269;text-decoration:none;font-size:14px}a:hover,a.active{color:var(--green);font-weight:600}h1{font-size:clamp(27px,4vw,42px);line-height:1.28;letter-spacing:-.035em;margin:46px 0 12px}h1+p{font-size:14px;color:var(--green);margin-top:0}h1+p+p{font-size:18px}h1+p+p+p{border-left:3px solid #008677;background:#eff8f5;padding:16px 20px;color:#16443e}h2{font-size:26px;line-height:1.4;margin:54px 0 16px;border-top:1px solid var(--line);padding-top:36px}h2:first-letter{color:var(--green)}h3{margin:32px 0 10px;font-size:19px}strong{font-weight:650;color:#0c423e}table{width:100%;border-collapse:collapse;line-height:1.7;font-size:15px;margin:18px 0 22px}th,td{text-align:left;padding:14px 16px;vertical-align:top;border-bottom:1px solid var(--line)}th{background:#eaf2f2;color:#325251}td:first-child{font-weight:600;width:20%}td:nth-child(2){width:36%}tr:hover td{background:#f6f9f9}li{padding:4px}ol,ul{padding-left:22px}pre{background:#172a34;color:#dcf3eb;padding:24px;overflow:auto;font-size:14px;line-height:1.6;border-radius:10px}footer{margin:40px 0;color:#63737c;font-size:13px;border-top:1px solid var(--line);padding:20px 0}
+button{cursor:pointer;color:inherit;font:inherit;line-height:1.55;border:0;background:none;padding:0}button:hover{color:var(--green)}.demo{padding:24px;background:#f0f4f5;border-radius:16px;margin:32px 0}.demo h3{margin:0;font-size:20px}.ctrl,.screenhead,.row,.tabs,.desc{display:flex;align-items:center;justify-content:space-between;gap:8px}.ctrl{flex-wrap:wrap;margin:16px 0;justify-content:flex-start}.ctrl button{background:white;padding:7px 15px;border-radius:7px;font-size:14px}.ctrl button.on,.dark{background:#103f3b!important;color:white!important}.screens{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:820px;margin:auto}.screen{background:white;border:1px solid #dfe7e8;border-radius:19px;padding:18px;min-height:360px;color:#171a1c;font-size:14px}.screenhead{font-size:16px;margin-bottom:18px}.screenhead small{border:1px solid #e5e6e8;padding:0 9px;border-radius:17px}.avatar{width:48px;height:48px;border-radius:50%;background:#e4e8ee;display:grid;place-items:center;color:#536879}.row>div:nth-child(2){margin-right:auto}.muted,.demo small{font-size:13px;color:#67747c}.assets{display:flex;justify-content:space-around;margin:24px 0;font-size:14px}.card{padding:14px;background:#f6f7f8;border-radius:10px;width:100%;text-align:left}.card b{font-size:16px}.tag{font-size:12px;color:#036c59;background:#dff3eb;display:inline-block;padding:2px 6px;border-radius:4px}.tabs{justify-content:flex-start;gap:22px;margin-bottom:14px}.tabs button{color:#69767c;border-bottom:2px solid transparent;padding-bottom:4px}.tabs .sel{color:#111;border-color:#111;font-weight:600}.action{border:1px solid #9ca6aa;border-radius:6px;padding:7px 11px;font-size:13px}.desc{padding:10px 0;border-bottom:1px solid #e3e8e9}.tip{font-size:14px;color:#335552;line-height:1.65;margin:18px 0 0}.empty{padding:32px 8px;text-align:center}.car{width:90px;max-width:30%}.wide{display:block;margin:12px auto;width:150px}.auto{flex:1}.strip{margin:19px 0 0;font-size:13px;color:#66767c}.service{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}.service button{flex:auto;background:white}#msg{display:block;margin-top:10px;font-size:14px;font-weight:600;color:#006c60}
+@media(max-width:780px){nav,main{padding:0 17px}nav{gap:18px}nav b{display:none}h1{margin-top:30px}h2{font-size:22px}h1+p+p{font-size:16px}.demo{padding:14px;margin:26px -6px}.screens{grid-template-columns:1fr;gap:12px}.screen{min-height:0;padding:14px}.ctrl button{font-size:13px;padding:6px 10px}thead{display:none}td,tr,tbody,table{display:block;width:100%!important}tr{border-bottom:1px solid var(--line);padding:12px 0}td{border:0;padding:3px 0}td:before{content:attr(data-label);color:#607781;font-size:12px;margin-right:10px}td:first-child{font-size:16px;color:#095a4d}pre{font-size:12px;padding:16px}}
+@media print{header,.ctrl{display:none}h2,h3{break-after:avoid}tr,.demo{break-inside:avoid}body{font-size:12px}table{font-size:11px}pre{white-space:pre-wrap;color:#111}}
+</style></head><body><header><nav><b>车辆服务　/　方案评审</b><a href="#show">页面演示</a><a href="#s1">页面规则</a><a href="#s2">功能权益</a><a href="#s3">联友接口</a><a href="#s4">异常处理</a><a href="#s5">上线验收</a></nav></header><main><h1>小程序副账号车辆与权益实现方案</h1>
+<p><strong>评审稿 V1.0 · 适用范围为「我的」「我的车辆」及所有依赖车辆身份的非车控业务</strong></p>
+<p>建议由联友在现有两个车辆查询接口背后，统一读取与 APP 同源的车辆关系和授权。小程序用这份结果展示当前车辆、切换车辆并查询权限。售后、权益等业务服务在用户实际操作时，按同一份授权校验到具体动作。</p>
+<p><strong>验收标准</strong>　同一账号、同一辆车、同一时点和业务条件下，APP 副账号能办理的非车控业务，小程序也应能办理。APP 拒绝的操作，小程序同样拒绝。副账号无需重新绑车或完成车主认证。</p>
+<section class="demo" id="show"><div class="row"><h3>两页联动演示</h3><small>模拟数据 · 可切换场景</small></div><div class="ctrl" id="cases"></div><div class="screens"><div class="screen"><div class="screenhead"><b>我的</b><small>•••　◎</small></div><div class="row"><span class="avatar">我</span><div><b>示例用户</b><br><small>成为会员享专属权益</small></div><span>签到</span></div><div class="assets"><span>订单</span><span>积分</span><span>会员</span><span>卡券</span></div><div id="summary"></div><div id="actions"></div></div><div class="screen"><div class="screenhead"><b>我的车辆</b><button class="muted" onclick="inform('进入原添加车辆流程。')">＋ 添加车辆</button></div><div class="tabs" id="tabs"></div><div id="list"></div></div></div><div class="tip" id="note"></div><output id="msg" aria-live="polite"></output></section><h2 id="s1">01　两个页面怎么改</h2>
+<p>四张截图显示，小程序「我的」提示“未绑定车辆”，「我的车辆」展示快捷绑车引导。APP「我的」已有车型、车牌和“认证车辆”标签，列表中该车位于「被授权车辆」，且标为“当前车辆”。这说明<strong>车辆认证状态与登录人身份要分开处理</strong>。现有响应报文尚未提供，需联友用同一测试账号对照两端，定位差异出在账号映射、接口过滤还是前端判断。</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>展示和操作</th>
+<th>触发条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="位置">我的 · 车辆卡</td>
+<td data-label="展示和操作">保留原位置，显示车图、车型、车牌、身份标签和箭头。建议授权车标“被授权车辆”，如保留“认证车辆”，另列身份</td>
+<td data-label="触发条件">存在有效车辆即展示。点击进入当前车所在分组，保留其他个人入口</td>
+</tr>
+<tr>
+<td data-label="位置">我的车辆 · 我的车辆</td>
+<td data-label="展示和操作">保留本人认证车、快捷绑定车及原有管理操作。保留“添加车辆”</td>
+<td data-label="触发条件">仅本组为空时可引导添加，不能遮挡其他分组</td>
+</tr>
+<tr>
+<td data-label="位置">我的车辆 · 被授权车辆</td>
+<td data-label="展示和操作">展示车型、车牌、车图、当前标记、脱敏车主、权限摘要。可“查看权限”或“设为当前车辆”</td>
+<td data-label="触发条件">仅有授权车时默认打开此组。无授权时提示“暂无被授权车辆”，支持刷新</td>
+</tr>
+<tr>
+<td data-label="位置">查看权限</td>
+<td data-label="展示和操作">按车辆列出已开放、未授权和仅 APP 可用的项目。有期限时显示到期时间</td>
+<td data-label="触发条件">可用项进入对应服务，未授权项提示联系车主。没有车主解绑、转授权入口</td>
+</tr>
+<tr>
+<td data-label="位置">全部无车</td>
+<td data-label="展示和操作">保留原快捷绑定说明、“绑定爱车”和认证同步帮助，增加“已获授权？刷新车辆”</td>
+<td data-label="触发条件">仅在账号已识别、两组查询均成功且都为空时展示</td>
+</tr>
+</tbody></table>
+<p><strong>选车规则建议</strong></p>
+<ol>
+<li>优先读取 APP 与小程序共用的当前车。若 APP 的选车仅保存在本机，先确认能否提供共享读写接口。无法共享时，小程序按账号记住最近选择，明确两端选择独立。</li>
+<li>当前车失效时先采用服务端有效默认车，无默认值时按本人认证、被授权、快捷绑定的顺序选取，组内按服务端稳定顺序。选中车在全列表只标记一次。切换成功后同时更新「我的」、服务选车器、权益和活动资格，切换失败保留原车。</li>
+<li>同车有多条关系时按统一车辆 ID 去重，优先使用 APP 的展示及鉴权规则。建议展示优先级为本人认证、被授权、快捷绑定。保留各关系记录，禁止拼接出额外权限。授权撤销后仍有快捷绑定的，恢复原快捷绑定能力。</li>
+<li>建议授权车不占用“每个手机号最多快捷绑定 3 辆”的额度。添加车辆仍走原流程，授权关系由 APP 侧维护。以上默认顺序、额度及同车策略需双方确认。</li>
+</ol>
+<h2 id="s2">02　哪些功能和权益可以用</h2>
+<p>截图中的授权示例含维修保养、查看车辆权益、寻车和车辆远控。<strong>将车控页排除在本期之外</strong>。寻车和远控若依赖该页，仅在权限说明中标注“仅 APP 可用”，不提供执行入口。若 APP 有独立于车控页的寻车服务，应按非车控功能纳入核对，不能直接删去。</p>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>副账号使用规则</th>
+<th>业务侧改造及验收</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="功能">维修保养</td>
+<td data-label="副账号使用规则">有对应权限即可选择授权车。如 APP 支持预约，则允许进入预约、选择门店并提交</td>
+<td data-label="业务侧改造及验收">选车列表纳入授权车。查询、提交、改约、取消、历史记录分别按 APP 的操作范围校验。不得被“须本人认证”统一拦截</td>
+</tr>
+<tr>
+<td data-label="功能">查看车辆权益</td>
+<td data-label="副账号使用规则">按当前车查看 APP 允许展示的权益项目、剩余次数、有效期和使用状态</td>
+<td data-label="业务侧改造及验收">以同一权益台账查询。无查看权时不返回明细，区分“未授权”和“暂无权益”</td>
+</tr>
+<tr>
+<td data-label="功能">领取、使用与核销</td>
+<td data-label="副账号使用规则">查看权限本身不授予使用权。APP 允许的领取、抵扣或使用动作应逐项落地</td>
+<td data-label="业务侧改造及验收">按权益实例、适用车辆、操作人、额度及有效期复核。复用同一扣减和回退规则，双端并发不可重复扣减</td>
+</tr>
+<tr>
+<td data-label="功能">商城、福利、推荐、活动等</td>
+<td data-label="副账号使用规则">涉及车型、用车人或车主资格时，以 APP 同活动、同商品规则为准</td>
+<td data-label="业务侧改造及验收">逐项检查列表、详情、领券、报名、结算和结果页。APP 明确限定本人车主的活动仍限定本人</td>
+</tr>
+<tr>
+<td data-label="功能">订单、积分、会员、个人卡券</td>
+<td data-label="副账号使用规则">默认查询登录人自己的资产。车辆共享权益按 APP 的共享范围展示</td>
+<td data-label="业务侧改造及验收">切车不切换账号。不得用车主身份查询其个人订单、手机号、积分或全部卡券</td>
+</tr>
+<tr>
+<td data-label="功能">车辆管理</td>
+<td data-label="副账号使用规则">可查看授权内容、切换当前车。若 APP 支持副账号主动退出授权，应同步支持</td>
+<td data-label="业务侧改造及验收">退出仅解除本人授权。车主绑定、授权他人、车主解绑仍按车主规则校验</td>
+</tr>
+</tbody></table>
+<p><strong>业务示例</strong>　车主允许副账号维修保养和查看车辆权益。副账号可用该车预约，也能看到一项剩余 1 次的保养权益。如果 APP 仅允许查看，预约页不能抵扣。如果 APP 允许使用，则可抵扣，成功后两端余量都为 0。退订是否返还同样遵循 APP 的规则。</p>
+<p><strong>补齐覆盖范围</strong>　上表是根据截图和业务流程整理的核对起点。上线前由 APP 产品导出副账号完整菜单、权限码及操作清单，逐项登记“APP 路径 / 前置条件 / 可读字段 / 可执行动作 / 小程序路径 / 服务负责人 / 对照结果”。小程序缺少的非车控入口要补齐，可复用合规的现有 H5。仅引导下载 APP 不算完成。车控页外仍有差异的项目须记录并解决后再验收。</p>
+<h2 id="s3">03　联友接口如何配合</h2>
+<p><strong>推荐沿用现有两条查询链路。</strong> 联友在服务端关联本人认证、快捷绑定和 APP 有效授权关系，封装统一的可见车辆查询，供摘要和列表共用。若原接口无法兼容，新增版本或由小程序后端聚合联友原接口与 APP 授权服务。禁止客户端分别拉取再自行推算权限。</p>
+<table>
+<thead>
+<tr>
+<th>能力</th>
+<th>建议提供方</th>
+<th>请求与返回约定</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="能力">账号识别</td>
+<td data-label="建议提供方">小程序登录服务、联友、APP 账号中心</td>
+<td data-label="请求与返回约定">以已验证的会话映射统一用户 ID。不能仅凭前端手机号、OpenID 或车牌匹配。未映射时单独提示登录或关联账号</td>
+</tr>
+<tr>
+<td data-label="能力">A · 我的车辆摘要</td>
+<td data-label="建议提供方">联友扩展现有接口</td>
+<td data-label="请求与返回约定">返回当前车、两组去重后数量、关系版本和数据是否完整。旧的车主认证字段含义保持不变，新增可见车辆判断</td>
+</tr>
+<tr>
+<td data-label="能力">B · 我的车辆列表</td>
+<td data-label="建议提供方">联友扩展现有接口</td>
+<td data-label="请求与返回约定">按分组返回车辆、关系、认证状态、车主脱敏信息、权限摘要和当前车 ID。若分页，返回各组总数及当前车定位信息</td>
+</tr>
+<tr>
+<td data-label="能力">C · 切换当前车</td>
+<td data-label="建议提供方">优先复用 APP 选车服务，由联友封装</td>
+<td data-label="请求与返回约定">传目标车辆 ID 与已读版本。服务端验证关系后按登录人保存，回传新版本及当前车。重复选择幂等，冲突时重读</td>
+</tr>
+<tr>
+<td data-label="能力">D · 查看权限</td>
+<td data-label="建议提供方">联友对接 APP 授权服务</td>
+<td data-label="请求与返回约定">列表已带完整权限时可复用，否则按车辆查询。返回授权状态、有效期、操作码、可用渠道及限制原因</td>
+</tr>
+<tr>
+<td data-label="能力">E · 业务鉴权</td>
+<td data-label="建议提供方">售后、权益、商城、活动等服务</td>
+<td data-label="请求与返回约定">各业务从会话取操作人，结合目标车、动作、业务对象到权威服务复核。返回允许、未授权、关系失效或业务条件不符</td>
+</tr>
+</tbody></table>
+<h3>建议报文</h3>
+<p>下方为 B 接口的精简示例。示例字段、权限码、版本及状态均为拟议约定，需联友映射到真实接口。A 接口中的当前车直接取自同版本列表，禁止从另一套“本人绑车”数据中单独选取。</p>
+<pre><code class="language-json">{
+  &quot;complete&quot;: true,
+  &quot;revision&quot;: &quot;r17&quot;,
+  &quot;currentVehicleId&quot;: &quot;demo-01&quot;,
+  &quot;counts&quot;: { &quot;mine&quot;: 0, &quot;authorized&quot;: 1 },
+  &quot;mine&quot;: [],
+  &quot;authorized&quot;: [
+    {
+      &quot;vehicleId&quot;: &quot;demo-01&quot;,
+      &quot;model&quot;: &quot;奇骏&quot;,
+      &quot;plateMasked&quot;: &quot;粤A·***68&quot;,
+      &quot;imageKey&quot;: &quot;demo-suv&quot;,
+      &quot;relation&quot;: &quot;AUTHORIZED&quot;,
+      &quot;vehicleCertified&quot;: true,
+      &quot;ownerMasked&quot;: &quot;138****0000&quot;,
+      &quot;grantStatus&quot;: &quot;ACTIVE&quot;,
+      &quot;expiresAt&quot;: null,
+      &quot;actions&quot;: [
+        { &quot;code&quot;: &quot;MAINTENANCE_BOOK&quot;, &quot;granted&quot;: true, &quot;channel&quot;: &quot;MINI&quot; },
+        { &quot;code&quot;: &quot;BENEFIT_VIEW&quot;, &quot;granted&quot;: true, &quot;channel&quot;: &quot;MINI&quot; },
+        { &quot;code&quot;: &quot;BENEFIT_USE&quot;, &quot;granted&quot;: false, &quot;channel&quot;: &quot;MINI&quot; },
+        { &quot;code&quot;: &quot;REMOTE_CONTROL&quot;, &quot;granted&quot;: true, &quot;channel&quot;: &quot;APP_ONLY&quot; }
+      ]
+    }
+  ]
+}
+</code></pre>
+<ul>
+<li>仅生效中的授权进入可选列表。期限由服务端判断，示例中空到期时间表示授权源明确返回长期有效。缺字段、未知权限或鉴权超时均不能按放行处理。</li>
+<li>部分数据源失败时标记不完整。可显示已核实的车辆，失败分组提供重试，不重置当前车、不显示全局绑车空态。摘要与列表版本冲突时刷新，丢弃旧请求的迟到响应。</li>
+<li>新版调用建议显式传能力版本。旧版只读原有车辆集合，避免旧客户端把授权车当作本人车。页面仅使用展示所需的脱敏字段，完整 VIN 的映射留在服务端。</li>
+</ul>
+<h2 id="s4">04　授权变化与业务提交</h2>
+<h3>从打开小程序到完成预约</h3>
+<ol>
+<li><strong>登录和查车</strong>　进入「我的」时请求 A。点车辆卡请求 B，按当前车定位。若从服务首页、活动分享链接或 H5 直接进入，也要先识别账号并校验目标车，不能依赖用户先访问「我的」。</li>
+<li><strong>选车和查权限</strong>　切车调用 C，成功后清理前一辆车的权限与权益摘要。打开权限明细时使用 D。服务页根据当前车展示适用项目，门店与预约单明确显示本次办理的车辆。</li>
+<li><strong>提交和记账</strong>　提交显式携带目标车 ID、预约内容、可选权益实例和请求唯一号。服务端校验当前操作人对该车的预约权，再校验该权益能否用于本次订单。对同一请求去重，对最后一份权益做原子占用。预约失败释放占用，结果不明先查原单再重试。</li>
+<li><strong>结果回显</strong>　预约成功后按 APP 的可见范围展示订单，刷新该车权益。用户中途切车时，原表单不得静默改成新车，提示重新确认后再提交。</li>
+</ol>
+<h3>异常处理</h3>
+<table>
+<thead>
+<tr>
+<th>条件</th>
+<th>页面反馈</th>
+<th>服务端处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="条件">新增授权、权限变更</td>
+<td data-label="页面反馈">回到前台、进入车辆页或手动刷新时更新</td>
+<td data-label="服务端处理">优先订阅授权变更通知使缓存失效。无法订阅时重查权威源，业务操作始终实时复核</td>
+</tr>
+<tr>
+<td data-label="条件">仅收回一项权限</td>
+<td data-label="页面反馈">保留车辆和其他权限，提示“该权限已变更，请重新查看”</td>
+<td data-label="服务端处理">拒绝相应动作，清理对应数据，不影响其他已获授权的操作</td>
+</tr>
+<tr>
+<td data-label="条件">整车授权撤销、到期或车主解绑</td>
+<td data-label="页面反馈">移除该授权关系，提示“车辆授权已失效”，重新选车或回到确认无车状态</td>
+<td data-label="服务端处理">阻断旧链接及在途表单的新提交，禁止自动换车代办。已生成订单按 APP 的历史订单规则处理</td>
+</tr>
+<tr>
+<td data-label="条件">接口超时或登录失效</td>
+<td data-label="页面反馈">分别提示“车辆信息加载失败，点击重试”或“请重新登录”</td>
+<td data-label="服务端处理">超时不等于无车。登出或换号清除前一账号缓存，拒绝复用旧会话</td>
+</tr>
+<tr>
+<td data-label="条件">无权限或活动不适用</td>
+<td data-label="页面反馈">分别提示“请联系车主开通权限”或展示具体业务限制</td>
+<td data-label="服务端处理">区分授权不足、资格不符和库存耗尽，避免统一跳转车主认证</td>
+</tr>
+</tbody></table>
+<h2 id="s5">05　分工与上线验收</h2>
+<table>
+<thead>
+<tr>
+<th>顺序</th>
+<th>牵头方</th>
+<th>交付结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="顺序">1 · 现状核对</td>
+<td data-label="牵头方">APP 产品、联友、各业务产品</td>
+<td data-label="交付结果">准备仅授权、混合车辆和无车测试账号。核对统一账号映射、两接口原始返回、APP 选车存储方式、授权码、权益使用范围和车控页边界</td>
+</tr>
+<tr>
+<td data-label="顺序">2 · 接口与页面开发</td>
+<td data-label="牵头方">联友、小程序前后端</td>
+<td data-label="交付结果">确定 A 至 E 的复用与新增项，提供成功、空、部分失败及撤权样例。完成双分组、权限详情、选车同步和旧版兼容</td>
+</tr>
+<tr>
+<td data-label="顺序">3 · 业务联调</td>
+<td data-label="牵头方">售后、权益、商城、活动等服务负责人</td>
+<td data-label="交付结果">逐项排查只认车主、只查绑定表、默认取第一辆车的逻辑。验证每个入口到最终提交及回退的完整流程</td>
+</tr>
+<tr>
+<td data-label="顺序">4 · 灰度与验收</td>
+<td data-label="牵头方">测试、产品、运维</td>
+<td data-label="交付结果">同账号同车两端对照，先白名单再逐步放量。上线前所有非车控差异有明确结论且用例通过</td>
+</tr>
+</tbody></table>
+<h3>必测用例</h3>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>前置与操作</th>
+<th>通过标准</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="编号">01</td>
+<td data-label="前置与操作">仅一辆有效授权车，首次登录</td>
+<td data-label="通过标准">「我的」显示该车，点入默认在被授权组，标为当前车，无重复绑车提示</td>
+</tr>
+<tr>
+<td data-label="编号">02</td>
+<td data-label="前置与操作">本人车与多辆授权车并存，连续切换</td>
+<td data-label="通过标准">两页及业务使用同一当前车。A 车的权限和余额不出现在 B 车，切换失败保持原车</td>
+</tr>
+<tr>
+<td data-label="编号">03</td>
+<td data-label="前置与操作">仅授权维修保养</td>
+<td data-label="通过标准">可选授权车完成 APP 允许的预约。权益详情与直达链接均按权限限制</td>
+</tr>
+<tr>
+<td data-label="编号">04</td>
+<td data-label="前置与操作">可查权益、不可使用</td>
+<td data-label="通过标准">与 APP 的明细和余额一致，不能抵扣。直接提交也不能扣减</td>
+</tr>
+<tr>
+<td data-label="编号">05</td>
+<td data-label="前置与操作">允许使用，双端竞争最后一次权益</td>
+<td data-label="通过标准">最多成功一次，失败不多扣，取消和退还结果与 APP 一致</td>
+</tr>
+<tr>
+<td data-label="编号">06</td>
+<td data-label="前置与操作">打开预约表单后撤销授权或授权到期</td>
+<td data-label="通过标准">原提交失败且无新订单，退回后卡片更新，不自动为其他车下单</td>
+</tr>
+<tr>
+<td data-label="编号">07</td>
+<td data-label="前置与操作">APP 只收回维修权限，保留查看权益</td>
+<td data-label="通过标准">该车仍可见，维修被拒，权益仍可查</td>
+</tr>
+<tr>
+<td data-label="编号">08</td>
+<td data-label="前置与操作">同车既快捷绑定又被授权，另测已满三辆快捷车</td>
+<td data-label="通过标准">同车只展示一次，撤权后不残留授权能力。授权车按双方确认的额度规则展示</td>
+</tr>
+<tr>
+<td data-label="编号">09</td>
+<td data-label="前置与操作">登录人无车、仅有本人车或仅有快捷车</td>
+<td data-label="通过标准">原空态、绑定、认证引导、管理和基础服务均正常</td>
+</tr>
+<tr>
+<td data-label="编号">10</td>
+<td data-label="前置与操作">账号未映射、授权接口超时、旧请求迟到</td>
+<td data-label="通过标准">不误报无车，不误放权限，不用旧响应覆盖新车</td>
+</tr>
+<tr>
+<td data-label="编号">11</td>
+<td data-label="前置与操作">切换登录人、从分享链接进入、提交其他车辆 ID</td>
+<td data-label="通过标准">不串车、不泄露车主资产，未获授权的操作被业务端拒绝</td>
+</tr>
+<tr>
+<td data-label="编号">12</td>
+<td data-label="前置与操作">获得 APP 车控授权，核对全部非车控菜单</td>
+<td data-label="通过标准">小程序无车控页或远控执行入口。其余功能按清单逐一核对可见性、数据和操作结果</td>
+</tr>
+</tbody></table>
+<p><strong>上线监测</strong>　记录授权车辆命中数、摘要与列表不一致数、误进绑车页次数、选车失败率、鉴权拒绝原因、预约成功率与权益扣减差异。日志只保留脱敏标识和请求追踪号。发现越权、串车或重复扣减立即关闭受影响业务的副账号操作入口，保留服务端校验，核对在途订单和台账。展示链路异常时单独降级为重试提示，保留本人车辆原流程。</p>
+<p><strong>评审需拍板</strong>　联友与 APP 侧确认统一身份、授权数据源及刷新机制。产品确认跨端选车、同车去重、快捷额度、寻车入口归属。各业务确认完整权限清单，尤其是“可查看”和“可使用”的边界。接口名称、权限码及示例数据仅供联调设计，尚未与线上服务对接。</p>
+<footer>小程序副账号车辆与权益实现方案　·　V1.0　<a href="#">返回顶部 ↑</a></footer></main>
+<script>
+const $=id=>document.getElementById(id);
+const vehicleSvg='<svg viewBox="0 0 164 76" aria-hidden="true"><ellipse cx="82" cy="65" rx="74" ry="5" fill="#d5dcdf"/><path d="M7 53L10 39 39 32 63 13Q86 8 124 13L149 33 156 36 157 54 142 59H17Z" fill="#dbe2e5" stroke="#596972" stroke-width="2"/><path d="M49 32L67 16H86V32ZM90 16H120L138 32H90Z" fill="#425762"/><path d="M56 41h80M13 44h16" stroke="white" stroke-width="4"/><path d="M148 37h8" stroke="#ba4035" stroke-width="4"/><path d="M15 57h131" stroke="#455864" stroke-width="4"/><g fill="#fff" stroke="#263940" stroke-width="7"><circle cx="38" cy="56" r="11"/><circle cx="129" cy="56" r="11"/></g></svg>';
+const models=['仅授权车','混合车辆','仅可查权益','授权撤销','查询失败','确实无车'];
+const notes=['无需重新绑定。点击车辆卡或“查看权限”，查看副账号可用的服务。','切换分组后，点击“设为当前车辆”。「我的」卡片和可用服务随选择一起更新。','车辆仍可见。此例只开放查看权益，不能预约、抵扣或核销。','模拟唯一授权车被撤销，刷新后确认两组均为空。原业务表单不可继续提交。','授权数据尚未查全，避免出现错误的绑车提示。点击重试可模拟恢复。','两个分组均已成功查询且为空，保留原快捷绑定和认证同步帮助。'];
+let mode=0,current=1,tab=1,detail=false;
+const carName=i=>i?'奇骏':'轩逸',plate=i=>i?'粤A·***68':'粤B·***26',label=i=>i?'被授权车辆':'本人认证';
+function change(i){mode=i;current=tab=i===1?0:1;detail=false;draw()}
+function selectTab(i){tab=i;detail=false;draw()}
+function inform(t){$('msg').textContent=t}
+function draw(){
+const has=mode<3,failed=mode===4,showCar=has&&(tab||mode===1),readOnly=mode===2;
+$('cases').innerHTML=models.map((m,i)=>'<button aria-pressed="'+(i===mode)+'" class="'+(i===mode?'on':'')+'" onclick="change('+i+')">'+m+'</button>').join('');
+$('summary').innerHTML=has?'<button class="card row" onclick="selectTab(current);inform(\'已定位到当前车辆所在分组。\')"><span class="car">'+vehicleSvg+'</span><span class="auto"><b>'+carName(current)+'</b><br>'+plate(current)+'　<span class="tag">'+label(current)+'</span></span>〉</button>':'<div class="row card">'+(failed?'车辆信息加载失败':'未绑定车辆')+'<button class="action dark" onclick="'+(failed?'change(0)':'inform(\'进入原快捷绑定流程。\')')+'">'+(failed?'重试':'立即绑定')+'</button></div>';
+$('tabs').innerHTML=['我的车辆','被授权车辆'].map((name,i)=>'<button onclick="selectTab('+i+')" class="'+(tab===i?'sel':'')+'">'+name+'</button>').join('');
+let content='';
+if(failed)content='<div class="empty">车辆信息加载失败<br><button class="action" onclick="change(0)">重新加载</button></div>';
+else if(!has)content='<div class="empty">'+(mode===3?'车辆授权已失效':'暂无可用车辆')+'<p class="muted">已获授权？请刷新车辆信息</p><button class="action dark" onclick="inform(\'进入原快捷绑定流程。\')">绑定爱车</button>　<button class="action" onclick="inform(\'已刷新，暂无可用车辆。\')">刷新车辆</button></div>';
+else if(!showCar)content='<div class="empty">暂无本人车辆<br><button class="action" onclick="selectTab(1)">查看被授权车辆</button></div>';
+else if(detail)content='<div class="row"><b>查看权限 · 奇骏</b><button onclick="selectTab(1)">关闭 ×</button></div>'+[['维修保养',readOnly?'未授权':'可预约'],['查看车辆权益','已授权'],['权益抵扣','未授权'],['寻车及远控',readOnly?'未授权':'仅 APP 可用']].map(x=>'<div class="desc">'+x[0]+'<span class="muted">'+x[1]+'</span></div>').join('')+'<small>仅为该示例车辆的授权结果</small>';
+else content='<div class="card"><div class="row"><b>'+carName(tab)+' ｜ '+plate(tab)+'</b>'+(current===tab?'<span class="tag">当前车辆</span>':'')+'</div><span class="wide">'+vehicleSvg+'</span>'+(tab?'<div class="row">车主 <span>138****0000</span></div><div class="row">权限 <span class="muted">'+(readOnly?'查看车辆权益':'维修保养 / 查看车辆权益')+'</span></div>':'<div class="row">车辆身份 <span>本人认证</span></div>')+'<div class="service">'+(tab?'<button class="action" onclick="detail=true;draw()">查看权限</button>':'')+(current!==tab?'<button class="action dark" onclick="current=tab;draw();inform(\'已切换当前车，相关服务同步更新。\')">设为当前车辆</button>':'')+'</div></div>';
+$('list').innerHTML=content;
+$('actions').innerHTML=has?'<div class="strip">当前车可用服务 · '+carName(current)+'</div><div class="service">'+(readOnly?'':'<button class="action" onclick="inform(\'可为当前车辆预约保养，提交前再次校验权限。\')">预约保养</button>')+'<button class="action" onclick="inform(current?\'保养权益剩余 1 次。当前账号仅可查看，不可抵扣。\':\'本人车辆的权益按车主规则展示。\')">车辆权益</button></div>':'';
+$('note').textContent=notes[mode];inform('');
+}
+change(0);
+window.addEventListener('hashchange',()=>document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash===location.hash)));
+</script></body></html>
