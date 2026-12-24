@@ -72,7 +72,6 @@
     .hero-seal::before { content: ""; position: absolute; inset: 7px; border: 2px solid rgba(142,17,28,.35); border-radius: inherit; }
     .content { padding: 0 16px; }
     .view:not(.home-view) > .content { width: min(100%, 760px); margin-inline: auto; }
-    .pull-up { margin-top: -12px; position: relative; z-index: 3; }
     .panel { background: var(--paper); border: 1px solid rgba(214,174,111,.42); border-radius: 18px; padding: 16px; box-shadow: var(--shadow); }
     .panel + .panel { margin-top: 12px; }
     .panel-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
@@ -109,6 +108,30 @@
     .schedule-item strong { display: block; font-size: 13px; }
     .schedule-item small { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
     .schedule-date { color: var(--red-deep); font-size: 10px; }
+    .preheat-view { padding-bottom: calc(10px + env(safe-area-inset-bottom)); background: #fbefd9; }
+    .preheat-view .topbar { min-height: 44px; padding-block: calc(6px + env(safe-area-inset-top)) 5px; background: #861322; }
+    .preheat-view .hero { display: flex; align-items: center; justify-content: space-between; gap: 9px; padding: 10px clamp(10px,4cqw,18px) 14px; text-align: left; background: linear-gradient(125deg, #931525, #c73830); }
+    .preheat-view .hero > * { position: relative; z-index: 1; }
+    .preheat-view .hero-kicker { padding: 2px 8px; }
+    .preheat-view .hero h1 { margin: 5px 0 2px; font-size: clamp(19px,6cqw,26px); line-height: 1.18; letter-spacing: 0; }
+    .preheat-view .hero p { font-size: 11px; line-height: 1.4; }
+    .preheat-view .hero-date { margin-top: 4px; }
+    .preheat-view .hero-seal { flex: none; width: clamp(49px,17cqw,70px); height: auto; aspect-ratio: 1; margin: 0 3px 4px 0; font-size: clamp(32px,10.5cqw,45px); }
+    .preheat-view .preheat-content { display: grid; gap: 8px; padding: 9px clamp(10px,4cqw,18px) 0; }
+    .preheat-view .panel { padding: 9px 10px; border-radius: 13px; box-shadow: none; }
+    .preheat-view .panel + .panel { margin-top: 0; }
+    .preheat-view .panel-title { margin-bottom: 6px; }
+    .preheat-view .panel-title h2 { font-size: 15px; }
+    .preheat-view .panel-title span, .preheat-view .hint { color: #705044; }
+    .preheat-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; gap: 6px; }
+    .preheat-actions .primary-btn, .preheat-entry { min-height: 43px; padding: 6px; font-size: 14px; }
+    .preheat-actions .text-btn { padding: 5px 8px; border: 1px solid var(--line); border-radius: 10px; background: #fff7e8; color: var(--red-deep); font-weight: 700; white-space: nowrap; }
+    .preheat-view .reminder-note { margin-top: 4px; text-align: left; line-height: 1.4; }
+    .preheat-view .schedule { gap: 4px; }
+    .preheat-view .schedule-item { min-height: 43px; grid-template-columns: 28px minmax(0,1fr) auto; gap: 7px; padding: 4px 7px; border-radius: 8px; }
+    .preheat-view .schedule-dot { width: 28px; height: 28px; border-radius: 7px; font-size: 17px; }
+    .preheat-view .schedule-item small { margin-top: 1px; }
+    .preheat-view .preheat-closing { margin: 0; line-height: 1.4; }
     .progress-wrap { margin: 13px 16px 0; padding: 12px 14px; border-radius: 15px; background: rgba(255,250,236,.96); box-shadow: var(--shadow); }
     .progress-copy { display: flex; align-items: center; justify-content: space-between; font-size: 12px; }
     .progress-copy strong { color: var(--red-deep); font-size: 15px; }
@@ -352,13 +375,25 @@
       .home-view .hero-seal { width: clamp(62px,18cqw,81px); font-size: clamp(38px,12cqw,55px); }
       .home-content { gap: 7px; padding-block: 8px calc(8px + env(safe-area-inset-bottom)); }
       .fu-card { min-height: 92px; gap: 4px; }
-      .preheat-view .hero { padding-block: 10px 18px; }
-      .preheat-view .hero-seal { width: 54px; height: 54px; font-size: 34px; margin-top: 8px; }
+    }
+    @media (max-height: 760px) {
+      .preheat-view .schedule { grid-template-columns: repeat(5,minmax(0,1fr)); }
+      .preheat-view .schedule-item { grid-template-columns: minmax(0,1fr); justify-items: center; align-content: start; min-height: 80px; padding: 6px 1px; gap: 3px; text-align: center; }
+      .preheat-view .schedule-item small { display: none; }
+      .preheat-view .schedule-date { display: grid; justify-items: center; line-height: 1.1; }
+      .preheat-view .preheat-closing { display: none; }
     }
     @media (max-width: 360px) and (max-height: 680px) {
       .home-view .hero { min-height: 94px; padding-block: 5px; }
       .home-view .progress-dots { margin-top: 6px; }
       .home-content { gap: 5px; padding-block: 7px calc(7px + env(safe-area-inset-bottom)); }
+      .preheat-view { padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
+      .preheat-view .hero { padding-block: 7px; }
+      .preheat-view .hero-kicker { padding: 0; border: 0; font-size: 10px; }
+      .preheat-view .panel { padding-block: 7px; }
+      .preheat-view .preheat-content { gap: 6px; }
+      .preheat-view .schedule-item { min-height: 72px; padding-block: 4px; gap: 2px; }
+      .preheat-view .schedule-dot { width: 25px; height: 25px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
@@ -513,28 +548,36 @@
       return `<section class="view view-red preheat-view">
         ${topbar(inMini ? '活动预热 · 小程序' : '活动预热')}
         <div class="hero">
-          <span class="hero-kicker">2027 新春车主关怀</span>
-          <h1>安心回家·开心纳五福</h1>
-          <p>一路有礼，福气满满，安心到家</p>
-          <div class="hero-seal">福</div>
-          <div class="hero-date">集福时间 1月15日—2月20日</div>
+          <div>
+            <span class="hero-kicker">2027 新春车主关怀</span>
+            <h1>安心回家·开心纳五福</h1>
+            <p>一路有礼，福气满满，安心到家</p>
+            <div class="hero-date">集福时间 1月15日—2月20日</div>
+          </div>
+          <div class="hero-seal" aria-hidden="true">福</div>
         </div>
-        <div class="content pull-up">
+        <div class="content preheat-content">
           <div class="panel">
             <div class="panel-title"><h2>到点接福，不错过</h2><span>一次预约即可</span></div>
-            <button type="button" class="primary-btn subscription-button" data-action="subscribe" aria-describedby="subscribe-flow" ${state.subscribed ? 'disabled' : ''}>${state.subscribed ? '已预约 · 福气到点提醒你' : '预约开五福提醒'}</button>
-            <p class="hint" id="subscribe-flow" style="text-align:left">${inMini ? '在小程序预热页点击后，打开订阅通知授权。' : '在 APP 内点击后跳转至「东风日产 人车生活」小程序的活动预热页，到达后唤起小程序订阅通知。'}</p>
-            <p class="hint" style="text-align:left">预约后可在福卡开启时收到提醒，未预约也可参与。</p>
-            <button type="button" class="text-btn" data-action="show-guide" style="width:100%;margin-top:4px">查看集福攻略</button>
+            <div class="preheat-actions">
+              <button type="button" class="primary-btn subscription-button" data-action="subscribe" aria-describedby="subscribe-flow" ${state.subscribed ? 'disabled' : ''}>${state.subscribed ? '已预约 · 福气到点提醒你' : '预约开五福提醒'}</button>
+              <button type="button" class="text-btn" data-action="show-guide">查看集福攻略</button>
+            </div>
+            <p class="hint reminder-note" id="subscribe-flow">${inMini ? '点击后打开小程序订阅通知。' : 'APP 内点击后跳转至「东风日产 人车生活」小程序，唤起订阅通知。'}</p>
+            <p class="hint reminder-note">预约后可在福卡开启时收到提醒，未预约也可参与。</p>
           </div>
           <div class="panel">
             <div class="panel-title"><h2>五福分批到</h2><span>点击查看预告</span></div>
-            <div class="schedule">${cardDefs.map(c => `<button type="button" class="schedule-item" data-nav="${c.id}" style="--card:${c.color}">
-              <span class="schedule-dot">${c.char}</span><span><strong>${c.name}</strong><small>${c.blessing}</small></span><span class="schedule-date">${c.date}</span>
-            </button>`).join('')}</div>
+            <div class="schedule">${cardDefs.map(c => {
+              const [day, hour] = c.date.split(' ');
+              return `<button type="button" class="schedule-item" data-nav="${c.id}" style="--card:${c.color}" title="${c.blessing}">
+                <span class="schedule-dot" aria-hidden="true">${c.char}</span><span><strong>${c.name}</strong><small>${c.blessing}</small></span>
+                <span class="schedule-date"><span>${day}</span> <span>${hour}</span></span>
+              </button>`;
+            }).join('')}</div>
           </div>
-          <button type="button" class="secondary-btn" data-nav="home" style="margin-top:12px">进入集福主页（演示）</button>
-          <p class="hint">新的一年，愿每一次出发都有好兆头，<br>每一段归途都有安心相伴。</p>
+          <button type="button" class="secondary-btn preheat-entry" data-nav="home">进入集福主页（演示）</button>
+          <p class="hint preheat-closing">新的一年，愿每一次出发都有好兆头，每一段归途都有安心相伴。</p>
         </div>
       </section>`;
     }
