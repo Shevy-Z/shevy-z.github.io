@@ -133,7 +133,7 @@
     .fu-card-mark { width: clamp(30px,11cqw,47px); aspect-ratio: 1; border: 1px solid rgba(255,255,255,.55); border-radius: 23%; display: grid; place-items: center; background: rgba(255,255,255,.38); font: 900 clamp(21px,7.5cqw,33px)/1 "STKaiti", "KaiTi", serif; }
     .fu-card-name { font-size: clamp(13px,3.8cqw,16px); font-weight: 800; white-space: nowrap; }
     .fu-card-date { color: #653b2e; font-size: 11px; white-space: nowrap; }
-    .fu-card .status-pill { padding: 3px 4px; font-size: 10px; color: #644136; background: rgba(255,255,255,.55); }
+    .fu-card .status-pill { padding: 3px; font-size: 10px; color: #644136; background: rgba(255,255,255,.55); }
     .fu-card .status-pill.on { color: #21533f; background: #e9f6ed; }
     .card-status-arrow { margin-inline-start: 2px; font-size: 13px; font-weight: 800; line-height: .8; }
     .home-footer { display: grid; gap: 7px; }
@@ -505,7 +505,7 @@
               <span class="fu-card-mark" aria-hidden="true">${c.char}</span>
               <span class="fu-card-name">${c.name}</span>
               <span class="fu-card-date" title="${c.date}">${c.date.split(' ')[0]}</span>
-              <span class="status-pill ${s.lit ? 'on' : ''}">${status}${status === '已点亮' ? '<span class="card-status-arrow" aria-hidden="true">›</span>' : ''}</span>
+              <span class="status-pill ${s.lit ? 'on' : ''}">${status}<span class="card-status-arrow" aria-hidden="true">›</span></span>
             </button>`;
           }).join('')}</div>
           <div class="home-footer">
