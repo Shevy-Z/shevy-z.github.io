@@ -383,16 +383,7 @@ a { color: inherit; }
 .doc-goals { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .doc-goals article { padding: 20px; border: 1px solid #e5e7ea; border-radius: 13px; }
 .doc-goals strong { font-size: 17px; }
-.doc-goals p, .strategy-grid p, .rule-table p, .system-flow p { margin: 9px 0 0; color: #6f7885; line-height: 1.75; font-size: 14px; }
-.section-title-row { display: flex; align-items: end; justify-content: space-between; }
-.recommended-tag { margin-bottom: 24px; padding: 7px 11px; color: #fff; border-radius: 999px; background: var(--red); font-size: 12px; font-weight: 800; }
-.strategy-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.strategy-grid article { position: relative; padding: 20px; border: 1px solid #e2e5e9; border-radius: 14px; }
-.strategy-grid article.selected { border-color: var(--red); background: #fff8f7; box-shadow: 0 12px 34px rgba(230,75,60,.09); }
-.strategy-grid article > span { width: 34px; height: 34px; display: grid; place-items: center; color: #fff; border-radius: 9px; background: #727c89; font-weight: 800; }
-.strategy-grid article.selected > span { background: var(--red); }
-.strategy-grid h3 { margin: 18px 0 0; font-size: 18px; }
-.strategy-grid small { display: block; margin-top: 15px; color: #9a6260; line-height: 1.5; font-size: 11px; }
+.doc-goals p, .rule-table p, .system-flow p { margin: 9px 0 0; color: #6f7885; line-height: 1.75; font-size: 14px; }
 .journey-list { display: grid; gap: 10px; }
 .journey-list article { min-height: 100px; padding: 18px; display: grid; grid-template-columns: 86px 1fr auto; align-items: center; gap: 18px; border: 1px solid #e4e6e9; border-radius: 13px; }
 .journey-list article > span { color: var(--red); font-size: 14px; font-weight: 850; }
@@ -552,7 +543,7 @@ button:disabled { cursor: default; opacity: .58; }
   .document-toc { display: none; }
   .document-content { margin: 0 auto; padding: 52px 28px 80px; }
   .document-topbar nav, .workspace-header nav { display: none; }
-  .strategy-grid, .system-flow { grid-template-columns: 1fr; }
+  .system-flow { grid-template-columns: 1fr; }
   .workspace-main { padding: 38px 20px 70px; }
   .confirmation-card { grid-template-columns: 70px 1fr; }
   .confirmation-editor { grid-column: 1 / -1; }
