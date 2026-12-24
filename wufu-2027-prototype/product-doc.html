@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>产品说明文档｜开心纳五福</title>
+<style>
+:root{color:#302421;background:#fbf7ee;font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{margin:0}a{color:#8e1725;text-underline-offset:.22em}
+header{background:#821524;color:#fff3d9;padding:clamp(24px,5vw,58px) 18px}
+.shell{max-width:1100px;margin:auto}header h1{font-size:clamp(27px,4.7vw,46px);line-height:1.2;margin:10px 0;letter-spacing:.02em}
+header p{margin:0;color:#ffdfa9}nav{background:#fff;border-bottom:1px solid #e6d7c9;padding:11px 18px}
+nav .shell{display:flex;flex-wrap:wrap;gap:10px 22px}main{padding:22px 18px 60px}
+section{margin:0 0 26px;padding:clamp(14px,3vw,32px);background:#fffdf9;border:1px solid #e8dacf;border-radius:15px}
+h2{font-size:23px;line-height:1.3;margin:0 0 12px;color:#7c1926}h3{font-size:17px;margin:18px 0 6px}
+p,ul,ol{margin:0 0 10px}li+li{margin-top:6px}p:last-child,ul:last-child,ol:last-child{margin-bottom:0}
+.table-wrap{overflow-x:auto;border-radius:9px;border:1px solid #e8dacf}
+table{border-collapse:collapse;width:100%;min-width:580px;font-size:14px;text-align:left}
+th{background:#f2e5d6;color:#59322f}th,td{padding:10px 13px;border-bottom:1px solid #eee3d8;vertical-align:top}
+tbody tr:nth-child(even){background:#fbf6ed}tbody tr:last-child td{border-bottom:0}th:first-child,td:first-child{white-space:nowrap}
+a:focus-visible,.table-wrap:focus-visible{outline:3px solid #367875;outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div class="shell"><p>安心回家 · 开心纳五福</p><h1>产品说明文档</h1><p>2027 新春车主关怀 · H5 评审版</p></div></header>
+<nav aria-label="交付物导航"><div class="shell"><a href="./index.html">返回交互原型</a><a href="./features.html">功能清单</a></div></nav>
+<main class="shell">
+
+<section>
+<h2>活动范围</h2>
+<p>活动围绕返乡、春节出行与返程用车提供五份关怀。车主可预约提醒、按福卡任务点亮五福、开启福气红包、邀请好友，并在「我的奖品」查看结果。</p>
+<p>正式参与对象为已登录、已绑车的东风日产车主。原型可从左侧导航直接进入各场景，当前演示日期口径为 1 月 15 日至 2 月 20 日，各福卡在评审版内均可体验。</p>
+</section>
+<section>
+<h2>预热预约与订阅通知</h2>
+<ol>
+<li>APP 用户点击「预约开五福提醒」，进入「东风日产 人车生活」小程序的活动预热页，承接页接续发起小程序订阅通知授权。</li>
+<li>已在小程序的用户留在预热页，从该按钮发起订阅。用户明确同意且授权成功后，页面显示「已预约」。取消、拒绝或授权失败时保留可预约状态，用户仍可进入集福。</li>
+<li>原型模拟 APP 到小程序的页面切换。点击预约先打开底部授权面板，点「允许」后才显示预约成功，点「取消」后可重新预约。上线前需确认小程序 AppID、承接页路径、订阅模板 ID 和授权触发条件。</li>
+</ol>
+<p>左侧「活动规则」下方设有「服务通知」。通知示例包含发送方、活动名称、开启时间和活动描述。点击「进入小程序查看」回到小程序预热页，便于评审通知回流路径。</p>
+</section>
+<section>
+<h2>集福与红包</h2>
+<p>主页展示五张福卡的开放节点与进度。待点亮、红包待开、已点亮三种状态均可点击进入详情。详情底部固定展示主要操作，按福卡状态显示点亮、开红包或查看奖品。</p>
+<ul>
+<li><strong>平安福 · 1 月 15 日 10:00</strong>　按油车、电车展示返乡自检项目，勾完四项后点亮。</li>
+<li><strong>省钱福 · 1 月 20 日 10:00</strong>　揭晓权益后点亮。展示取送车 4 折券和定向免费券演示，透明门店与预约取送车入口固定在底部。</li>
+<li><strong>年味福 · 1 月 25 日 10:00</strong>　展示三款限量年货，进入页面即可点亮。抢购入口当前连接到对应商品预览，正式商城详情页待提供。</li>
+<li><strong>守护福 · 1 月 30 日 10:00</strong>　完成三题出行安全答题后点亮，答错不影响完成。可查看 95027 与代步券说明。</li>
+<li><strong>焕新福 · 2 月 2 日 10:00</strong>　选择「出游久停」或「过年高频用车」，查看对应检查清单后点亮。</li>
+</ul>
+<p>五张福卡集齐后，可合成并开启一次五福红包，同时获得限定勋章。已开奖用户返回页面可查看新春祝福和奖品，重复操作不重复发奖。</p>
+</section>
+<section>
+<h2>邀请、分享与奖品</h2>
+<p>正式规则中，好友通过邀请入口进入活动并首次有效点亮任一福卡，计为一次有效邀请。每位有效好友增加一次额外红包机会，最多计五位。原型使用「模拟 1 位好友点亮」验证进度和上限。</p>
+<p>邀请页「戳我分享」打开分享预览。APP 卡片展示标题、描述和品牌来源，小程序卡片展示活动封面、五福以及当前邀请进度。两种卡片可在弹层内切换。</p>
+<p>「我的奖品」汇总积分、卡券和勋章。原型的单福红包及邀请红包各演示 2 积分，五福红包演示 88 积分。正式奖励以活动配置为准。</p>
+</section>
+<section>
+<h2>上线对接</h2>
+<p>需对接登录绑车与资格校验、小程序跳转与订阅、真实分享回传、库存与奖品发放、商品和服务跳转。当前 GitHub 页面适用于交互评审，授权结果、奖励记录、有效邀请和服务反馈均为演示。</p>
+</section>
+</main>
+</body>
+</html>
