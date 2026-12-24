@@ -27,15 +27,12 @@
     button { border: 0; cursor: pointer; }
     button:disabled { cursor: not-allowed; }
     button:focus-visible { outline: 3px solid #2e77d0; outline-offset: 2px; }
-    .prototype-shell { min-height: 100dvh; }
-    .prototype-sidebar { position: fixed; inset: 0 auto 0 0; width: min(264px, 85vw); padding: 24px 18px; background: #201b1a; color: #fff; z-index: 60; display: flex; flex-direction: column; visibility: hidden; transform: translateX(-105%); transition: transform .22s ease, visibility .22s ease; }
-    .prototype-sidebar.open { visibility: visible; transform: translateX(0); box-shadow: 12px 0 40px rgba(0,0,0,.25); }
-    .nav-scrim { position: fixed; inset: 0; z-index: 59; background: rgba(31,15,13,.55); cursor: default; }
-    .nav-scrim[hidden] { display: none; }
+    .prototype-shell { display: grid; grid-template-columns: clamp(196px,26vw,264px) minmax(0,1fr); height: 100vh; height: 100dvh; }
+    .prototype-sidebar { min-width: 0; min-height: 0; padding: 24px 18px; border-right: 1px solid #3e3634; background: #201b1a; color: #fff; display: flex; flex-direction: column; }
     .prototype-brand { padding: 0 8px 20px; border-bottom: 1px solid #3e3634; }
     .prototype-brand strong { display: block; font-size: 19px; letter-spacing: .04em; }
     .prototype-brand span { display: block; margin-top: 6px; color: #bdb4b0; font-size: 12px; }
-    .prototype-nav { display: grid; gap: 5px; margin-top: 18px; overflow-y: auto; }
+    .prototype-nav { display: grid; gap: 5px; margin: 18px 0 12px; overflow-y: auto; min-height: 0; }
     .prototype-nav button { width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; color: #d7ceca; background: transparent; text-align: left; font-size: 13px; }
     .prototype-nav button:hover { background: #302927; color: #fff; }
     .prototype-nav button.active { background: var(--red); color: #fff; font-weight: 700; }
@@ -44,8 +41,8 @@
     .prototype-tools button { padding: 10px; border-radius: 9px; font-size: 12px; background: #f7e3ae; color: #5a3212; font-weight: 700; }
     .prototype-tools button.secondary { background: #3c3432; color: #eee; }
     .prototype-note { color: #9f9591; font-size: 11px; line-height: 1.65; padding: 6px 3px 0; }
-    .prototype-stage { min-width: 0; }
-    .phone { width: 100%; height: 100vh; height: 100dvh; background: var(--cream); overflow: hidden; position: relative; container-type: inline-size; }
+    .prototype-stage { min-width: 0; min-height: 0; position: relative; }
+    .phone { width: 100%; height: 100%; background: var(--cream); overflow: hidden; position: relative; container-type: inline-size; }
     .h5-app { height: 100%; overflow-y: auto; overflow-x: hidden; background: var(--cream); scrollbar-width: none; position: relative; }
     .h5-app::-webkit-scrollbar { display: none; }
     .view { min-height: 100%; padding-bottom: calc(26px + env(safe-area-inset-bottom)); background: var(--cream); }
@@ -56,7 +53,6 @@
     .topbar-side { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .topbar-side.right { justify-content: flex-end; gap: 5px; }
     .icon-btn { width: 31px; height: 31px; border-radius: 50%; background: rgba(255,255,255,.15); color: inherit; display: grid; place-items: center; font-size: 12px; }
-    .mobile-nav-toggle { width: 31px; padding-inline: 6px; }
     .topbar.light .icon-btn, .view:not(.view-red) .topbar .icon-btn { background: #f3e8d7; }
     .back-btn { font-size: 25px; line-height: 1; padding-bottom: 3px; }
     .brand { font-size: 12px; letter-spacing: .13em; font-weight: 800; }
@@ -94,8 +90,11 @@
     .action-dock { position: absolute; inset: auto 0 0; z-index: 20; padding: 9px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,248,233,.98); border-top: 1px solid var(--line); box-shadow: 0 -6px 24px rgba(94,32,22,.12); }
     .action-dock[hidden] { display: none; }
     .action-dock > button { display: block; width: min(100%, 728px); margin-inline: auto; }
-    .h5-app.has-dock .view { padding-bottom: calc(83px + env(safe-area-inset-bottom)); }
-    .h5-app.has-dock { scroll-padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
+    .h5-app.has-dock .view { padding-bottom: calc(83px + var(--dock-extra, 0px) + env(safe-area-inset-bottom)); }
+    .h5-app.has-dock { scroll-padding-bottom: calc(78px + var(--dock-extra, 0px) + env(safe-area-inset-bottom)); }
+    .h5-app.has-service-dock { --dock-extra: 51px; }
+    .dock-services { margin-bottom: 7px; }
+    .dock-services button { min-height: 44px; padding-block: 6px; }
     .action-dock .gold-btn:disabled { opacity: .7; }
     .hint { margin: 9px 0 0; color: var(--muted); font-size: 11px; line-height: 1.65; text-align: center; }
     .status-pill { display: inline-flex; align-items: center; border-radius: 99px; padding: 4px 8px; font-size: 10px; background: #f5e9d5; color: #886d60; white-space: nowrap; }
@@ -136,6 +135,7 @@
     .fu-card-date { color: #653b2e; font-size: 11px; white-space: nowrap; }
     .fu-card .status-pill { padding: 3px 4px; font-size: 10px; color: #644136; background: rgba(255,255,255,.55); }
     .fu-card .status-pill.on { color: #21533f; background: #e9f6ed; }
+    .card-status-arrow { margin-inline-start: 2px; font-size: 13px; font-weight: 800; line-height: .8; }
     .home-footer { display: grid; gap: 7px; }
     .final-banner { width: 100%; min-height: 60px; padding: 8px 12px; gap: 8px; border-radius: 14px; background: var(--red-deep); color: #fff4d4; text-align: left; display: flex; justify-content: space-between; align-items: center; }
     .final-banner strong { display: block; font-size: 17px; }
@@ -262,10 +262,10 @@
     .rules-body h2 { margin: 18px 0 6px; color: var(--ink); font-size: 15px; }
     .rules-body p { margin: 6px 0; }
     .rules-body ol { margin: 6px 0; padding-left: 19px; }
-    .toast { position: fixed; left: 50%; top: calc(14px + env(safe-area-inset-top)); transform: translate(-50%, -8px); max-width: min(340px, calc(100vw - 36px)); padding: 11px 16px; border-radius: 12px; background: rgba(36,29,27,.94); color: #fff; font-size: 12px; line-height: 1.55; opacity: 0; pointer-events: none; transition: .2s ease; z-index: 200; text-align: center; }
+    .toast { position: absolute; left: 50%; top: calc(14px + env(safe-area-inset-top)); transform: translate(-50%, -8px); max-width: min(340px, calc(100% - 36px)); padding: 11px 16px; border-radius: 12px; background: rgba(36,29,27,.94); color: #fff; font-size: 12px; line-height: 1.55; opacity: 0; pointer-events: none; transition: .2s ease; z-index: 200; text-align: center; }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(31,15,13,.58); display: grid; place-items: center; padding: 20px; z-index: 150; backdrop-filter: blur(3px); }
-    .modal { width: min(340px, 100%); max-height: 88vh; overflow-y: auto; border-radius: 22px; background: var(--paper); padding: 23px; box-shadow: 0 25px 70px rgba(30,0,0,.28); text-align: center; position: relative; }
+    .modal-backdrop { position: absolute; inset: 0; background: rgba(31,15,13,.58); display: grid; place-items: center; padding: 20px; z-index: 150; backdrop-filter: blur(3px); }
+    .modal { width: min(340px, 100%); max-height: min(100%, 780px); overflow-y: auto; border-radius: 22px; background: var(--paper); padding: 23px; box-shadow: 0 25px 70px rgba(30,0,0,.28); text-align: center; position: relative; }
     .modal-close { position: absolute; right: 12px; top: 12px; width: 29px; height: 29px; border-radius: 50%; background: #f2e7d7; color: #7b6258; }
     .modal-fu { width: 84px; height: 84px; margin: 5px auto 16px; border-radius: 24px; background: var(--red); color: var(--gold-light); display: grid; place-items: center; font-family: "KaiTi", serif; font-size: 50px; font-weight: 900; transform: rotate(-4deg); box-shadow: 0 8px 0 #8f1720; }
     .modal h2 { margin: 0 0 8px; font-family: "KaiTi", serif; color: var(--red-deep); font-size: 24px; }
@@ -278,12 +278,22 @@
     .guide-step span { width: 30px; height: 30px; border-radius: 50%; background: #f5dfb7; color: var(--red-deep); display: grid; place-items: center; font-weight: 800; }
     .guide-step strong { display: block; font-size: 13px; }
     .guide-step small { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; line-height: 1.55; }
-    #effects { position: fixed; inset: 0; pointer-events: none; z-index: 180; overflow: hidden; }
+    #effects { position: absolute; inset: 0; pointer-events: none; z-index: 180; overflow: hidden; }
     .spark { position: absolute; left: 50%; top: 46%; width: 9px; height: 15px; border-radius: 3px; background: var(--spark); animation: sparkFly .85s ease-out forwards; }
     @keyframes sparkFly { to { transform: translate(var(--dx), var(--dy)) rotate(250deg); opacity: 0; } }
     @media (min-width: 641px) {
-      .prototype-stage { min-height: 100dvh; display: grid; place-items: center; padding: 12px; background: radial-gradient(ellipse at center,#f3e5d7 0,#e4d4c6 100%); }
-      .phone { width: 410px; height: min(844px, calc(100dvh - 24px)); border: 6px solid #2c2422; border-radius: 32px; box-shadow: 0 18px 54px rgba(54,31,24,.23); }
+      .prototype-stage { display: grid; place-items: center; padding: 12px; background: radial-gradient(ellipse at center,#f3e5d7 0,#e4d4c6 100%); }
+      .phone { width: min(410px,100%); height: min(844px, calc(100dvh - 24px)); border: 6px solid #2c2422; border-radius: 32px; box-shadow: 0 18px 54px rgba(54,31,24,.23); }
+    }
+    @media (max-width: 640px) {
+      .prototype-shell { grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr); }
+      .prototype-sidebar { padding: 6px 8px 7px; border: 0; }
+      .prototype-brand, .prototype-note { display: none; }
+      .prototype-nav { display: flex; gap: 4px; margin: 0 0 5px; overflow: auto hidden; scrollbar-width: thin; scrollbar-color: #92827b #201b1a; }
+      .prototype-nav button { flex: 0 0 auto; width: auto; gap: 4px; padding: 6px 8px; white-space: nowrap; }
+      .prototype-nav .nav-index { width: 20px; height: 20px; }
+      .prototype-tools { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 5px; padding-top: 0; border-top: 0; }
+      .prototype-tools button { padding: 5px 6px; }
     }
     @media (max-width: 360px) {
       .hero h1 { font-size: 27px; }
@@ -298,6 +308,13 @@
       .home-view .hero-seal { width: clamp(62px,18cqw,81px); font-size: clamp(38px,12cqw,55px); }
       .home-content { gap: 7px; padding-block: 8px calc(8px + env(safe-area-inset-bottom)); }
       .fu-card { min-height: 92px; gap: 4px; }
+      .preheat-view .hero { padding-block: 10px 18px; }
+      .preheat-view .hero-seal { width: 54px; height: 54px; font-size: 34px; margin-top: 8px; }
+    }
+    @media (max-width: 360px) and (max-height: 680px) {
+      .home-view .hero { min-height: 102px; padding-block: 8px; }
+      .home-view .progress-dots { margin-top: 6px; }
+      .home-content { gap: 6px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
@@ -318,17 +335,16 @@
         <div class="prototype-note">原型演示。奖励、库存和邀请记录为示例。</div>
       </div>
     </aside>
-    <button type="button" class="nav-scrim" id="navScrim" data-action="toggle-nav" aria-label="关闭原型导航" hidden></button>
     <main class="prototype-stage">
       <div class="phone">
         <div class="h5-app" id="app"></div>
         <div class="action-dock" id="actionDock" role="group" aria-label="当前页面主要操作" hidden></div>
       </div>
+      <div id="modalRoot"></div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div id="effects"></div>
     </main>
   </div>
-  <div id="modalRoot"></div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <div id="effects"></div>
 
   <script>
     const pages = [
@@ -417,7 +433,6 @@
         <div class="topbar-side right">
           <button class="icon-btn" type="button" data-action="toggle-music" aria-label="切换背景音乐">${state.music ? '乐' : '静'}</button>
           <button class="icon-btn" type="button" data-nav="rules" aria-label="活动规则">规</button>
-          <button class="icon-btn mobile-nav-toggle" type="button" data-action="toggle-nav" aria-label="原型导航" aria-controls="prototypeSidebar" aria-expanded="false">☰</button>
         </div>
       </div>`;
     }
@@ -440,7 +455,7 @@
     }
 
     function renderPreheat() {
-      return `<section class="view view-red">
+      return `<section class="view view-red preheat-view">
         ${topbar('活动预热')}
         <div class="hero">
           <span class="hero-kicker">2027 新春车主关怀</span>
@@ -451,16 +466,16 @@
         </div>
         <div class="content pull-up">
           <div class="panel">
+            <div class="panel-title"><h2>到点接福，不错过</h2><span>一次预约即可</span></div>
+            <button type="button" class="primary-btn" data-action="subscribe">${state.subscribed ? '已预约 · 福气到点提醒你' : '预约开五福提醒'}</button>
+            <p class="hint" style="text-align:left">预约后可在福卡开启时收到提醒，未预约也可参与。</p>
+            <button type="button" class="text-btn" data-action="show-guide" style="width:100%;margin-top:4px">查看集福攻略</button>
+          </div>
+          <div class="panel">
             <div class="panel-title"><h2>五福分批到</h2><span>点击查看预告</span></div>
             <div class="schedule">${cardDefs.map(c => `<button type="button" class="schedule-item" data-nav="${c.id}" style="--card:${c.color}">
               <span class="schedule-dot">${c.char}</span><span><strong>${c.name}</strong><small>${c.blessing}</small></span><span class="schedule-date">${c.date}</span>
             </button>`).join('')}</div>
-          </div>
-          <div class="panel">
-            <div class="panel-title"><h2>到点接福，不错过</h2><span>一次预约即可</span></div>
-            <p class="hint" style="text-align:left;margin:0 0 12px">预约成功后，在每个福卡开启节点接收活动提醒。未开启通知也不影响直接参与。</p>
-            <button type="button" class="primary-btn" data-action="subscribe">${state.subscribed ? '已预约 · 福气到点提醒你' : '预约开五福提醒'}</button>
-            <button type="button" class="text-btn" data-action="show-guide" style="width:100%;margin-top:7px">查看集福攻略</button>
           </div>
           <button type="button" class="secondary-btn" data-nav="home" style="margin-top:12px">进入集福主页（演示）</button>
           <p class="hint">新的一年，愿每一次出发都有好兆头，<br>每一段归途都有安心相伴。</p>
@@ -490,7 +505,7 @@
               <span class="fu-card-mark" aria-hidden="true">${c.char}</span>
               <span class="fu-card-name">${c.name}</span>
               <span class="fu-card-date" title="${c.date}">${c.date.split(' ')[0]}</span>
-              <span class="status-pill ${s.lit ? 'on' : ''}">${status}</span>
+              <span class="status-pill ${s.lit ? 'on' : ''}">${status}${status === '已点亮' ? '<span class="card-status-arrow" aria-hidden="true">›</span>' : ''}</span>
             </button>`;
           }).join('')}</div>
           <div class="home-footer">
@@ -531,8 +546,7 @@
         <div class="mini-card"><div class="mini-card-head"><h3>上门取送车4折券</h3><span class="status-pill ${state.coupon4 ? 'on' : 'red'}">${state.coupon4 ? '已领取' : '可领取'}</span></div><p>适用门店、里程、有效期及积分抵扣规则以券详情为准。</p><button type="button" class="text-btn" data-action="claim-coupon">${state.coupon4 ? '已领取 · 去使用' : '领取4折券'}</button></div>
         ${state.eligible ? `<div class="mini-card"><div class="mini-card-head"><h3>20km免费上门取送车券</h3><span class="status-pill red">定向权益</span></div><p>已通过原型资格校验。抽券机会、库存及适用条件以正式配置为准。</p><button type="button" class="text-btn" data-action="targeted-draw">${state.targetedCoupon ? '已获得演示卡券' : '抽取定向免费券'}</button></div>` : '<div class="mini-card"><h3>更多省心服务</h3><p>当前账号不展示定向免费券抽取入口，仍可使用上方通用权益。</p></div>'}
         <div class="demo-panel">原型资格状态：<button type="button" data-action="set-eligible" data-value="yes">符合</button><button type="button" data-action="set-eligible" data-value="no">不符合</button></div>
-      </div>
-      <div class="panel"><div class="service-grid"><button type="button" data-action="service" data-name="服务透明门店列表">服务透明门店</button><button type="button" data-action="service" data-name="预约上门取送车">预约上门取送车</button></div></div>`;
+      </div>`;
       return cardPage('shengqian', body);
     }
 
@@ -661,6 +675,15 @@
     }
 
     function renderDock(page) {
+      const primary = renderPrimaryAction(page);
+      if (page !== 'shengqian') return primary;
+      return `<div class="service-grid dock-services">
+        <button type="button" data-action="service" data-name="服务透明门店列表">服务透明门店</button>
+        <button type="button" data-action="service" data-name="预约上门取送车">预约上门取送车</button>
+      </div>${primary}`;
+    }
+
+    function renderPrimaryAction(page) {
       const card = state.cards[page];
       if (card) {
         if (card.redUsed) return '<button type="button" class="gold-btn" data-nav="prizes">红包已开启 · 查看奖品</button>';
@@ -688,29 +711,27 @@
       actionDock.innerHTML = dock;
       actionDock.hidden = !dock;
       app.classList.toggle('has-dock', Boolean(dock));
-      document.querySelectorAll('#prototypeNav [data-nav]').forEach(el => el.classList.toggle('active', el.dataset.nav === state.page));
-      if (resetScroll) app.scrollTop = 0;
+      app.classList.toggle('has-service-dock', state.page === 'shengqian');
+      document.querySelectorAll('#prototypeNav [data-nav]').forEach(el => {
+        const active = el.dataset.nav === state.page;
+        el.classList.toggle('active', active);
+        if (active) el.setAttribute('aria-current', 'page');
+        else el.removeAttribute('aria-current');
+      });
+      if (resetScroll) {
+        app.scrollTop = 0;
+        document.querySelector('#prototypeNav .active')?.scrollIntoView({block: 'nearest', inline: 'nearest'});
+      }
     }
 
     function buildNav() {
       document.getElementById('prototypeNav').innerHTML = pages.map(p => `<button type="button" data-nav="${p.id}"><span class="nav-index">${p.index}</span>${p.name}</button>`).join('');
     }
 
-    function setNavigation(open, restoreFocus = false) {
-      const sidebar = document.getElementById('prototypeSidebar');
-      const toggle = app.querySelector('.mobile-nav-toggle');
-      sidebar.classList.toggle('open', open);
-      document.getElementById('navScrim').hidden = !open;
-      toggle?.setAttribute('aria-expanded', String(open));
-      if (open) sidebar.querySelector('.prototype-nav .active')?.focus();
-      else if (restoreFocus) toggle?.focus();
-    }
-
     function navigate(page) {
       if (!pages.some(p => p.id === page)) return;
       state.page = page;
       closeModal();
-      setNavigation(false);
       render(true);
     }
 
@@ -774,11 +795,6 @@
       if (action === 'close-modal') {
         if (target.classList.contains('modal-backdrop') && event.target !== target) return;
         closeModal(); return;
-      }
-      if (action === 'toggle-nav') {
-        const open = !document.getElementById('prototypeSidebar').classList.contains('open');
-        setNavigation(open, !open);
-        return;
       }
       if (action === 'toggle-music') { state.music = !state.music; render(); toast(state.music ? '背景音乐已开启（原型不播放音频）' : '背景音乐及音效已关闭'); return; }
       if (action === 'subscribe') { state.subscribed = true; render(); toast('预约成功，福气到点提醒你'); return; }
@@ -847,9 +863,6 @@
       if (action === 'reset') { state = freshState(); closeModal(); navigate('home'); toast('全部演示进度已重置'); return; }
     });
 
-    document.addEventListener('keydown', event => {
-      if(event.key === 'Escape' && !document.getElementById('navScrim').hidden) setNavigation(false, true);
-    });
     buildNav();
     if (previewProduct) state.page = 'product';
     render(true);
