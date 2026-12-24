@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>功能清单｜开心纳五福</title>
+<style>
+:root{color:#302421;background:#fbf7ee;font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{margin:0}a{color:#8e1725;text-underline-offset:.22em}
+header{background:#821524;color:#fff3d9;padding:clamp(24px,5vw,58px) 18px}
+.shell{max-width:1100px;margin:auto}header h1{font-size:clamp(27px,4.7vw,46px);line-height:1.2;margin:10px 0;letter-spacing:.02em}
+header p{margin:0;color:#ffdfa9}nav{background:#fff;border-bottom:1px solid #e6d7c9;padding:11px 18px}
+nav .shell{display:flex;flex-wrap:wrap;gap:10px 22px}main{padding:22px 18px 60px}
+section{margin:0 0 26px;padding:clamp(14px,3vw,32px);background:#fffdf9;border:1px solid #e8dacf;border-radius:15px}
+h2{font-size:23px;line-height:1.3;margin:0 0 12px;color:#7c1926}h3{font-size:17px;margin:18px 0 6px}
+p,ul,ol{margin:0 0 10px}li+li{margin-top:6px}p:last-child,ul:last-child,ol:last-child{margin-bottom:0}
+.table-wrap{overflow-x:auto;border-radius:9px;border:1px solid #e8dacf}
+table{border-collapse:collapse;width:100%;min-width:580px;font-size:14px;text-align:left}
+th{background:#f2e5d6;color:#59322f}th,td{padding:10px 13px;border-bottom:1px solid #eee3d8;vertical-align:top}
+tbody tr:nth-child(even){background:#fbf6ed}tbody tr:last-child td{border-bottom:0}th:first-child,td:first-child{white-space:nowrap}
+a:focus-visible,.table-wrap:focus-visible{outline:3px solid #367875;outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div class="shell"><p>安心回家 · 开心纳五福</p><h1>功能清单</h1><p>2027 新春车主关怀 · 按当前原型交互列项</p></div></header>
+<nav aria-label="交付物导航"><div class="shell"><a href="./index.html">返回交互原型</a><a href="./product-doc.html">产品说明文档</a></div></nav>
+<main class="shell">
+
+<section>
+<h2>页面与验收要点</h2>
+<p>本表覆盖 H5 评审版已呈现的交互。涉及授权、渠道分享、奖品发放和外部服务的条目均标明演示或连接范围。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="功能清单"><table>
+<thead><tr><th scope="col">编号</th><th scope="col">模块</th><th scope="col">功能</th><th scope="col">验收要点</th></tr></thead>
+<tbody>
+<tr><td>F01</td><td>预热</td><td>查看活动日历与集福攻略</td><td>展示五福开放时间，支持进入福卡预告与集福主页</td></tr>
+<tr><td>F02</td><td>预约提醒</td><td>APP 跳转与小程序承接</td><td>APP 点击预约后进入小程序预热页，并展示订阅授权；小程序可直接发起</td></tr>
+<tr><td>F03</td><td>预约提醒</td><td>处理订阅结果</td><td>点击预约先显示底部授权面板，点允许后才显示已预约，取消后仍可再次预约或参与集福</td></tr>
+<tr><td>F04</td><td>集福首页</td><td>五福进度与福卡详情</td><td>显示 0/5 至 5/5；三种福卡状态均可点击查看详情</td></tr>
+<tr><td>F05</td><td>平安福</td><td>分车型自检</td><td>切换油车或电车，完成四项自检，开启点亮入口</td></tr>
+<tr><td>F06</td><td>平安福</td><td>服务入口</td><td>保养建议、预约维保；原型显示跳转提示</td></tr>
+<tr><td>F07</td><td>省钱福</td><td>揭晓权益并点亮</td><td>揭晓省心权益后可点亮，未揭晓时提示前置条件</td></tr>
+<tr><td>F08</td><td>省钱福</td><td>领取通用券和定向券</td><td>演示 4 折券领取、定向用户资格切换及免费取送车券</td></tr>
+<tr><td>F09</td><td>省钱福</td><td>固定服务入口</td><td>「服务透明门店」「预约上门取送车」随底栏固定</td></tr>
+<tr><td>F10</td><td>年味福</td><td>浏览商品并点亮</td><td>打开年味福即可点亮，无需选祝福或完成兑换</td></tr>
+<tr><td>F11</td><td>年味福</td><td>抢购跳转</td><td>三款商品显示库存示例和积分价格，分别打开对应商品预览；商城 URL 待提供</td></tr>
+<tr><td>F12</td><td>守护福</td><td>三题出行安全问答</td><td>选项反馈和结果展示，完成三题即可点亮</td></tr>
+<tr><td>F13</td><td>守护福</td><td>救援与代步券</td><td>展示 95027 服务及滴滴代步券使用说明</td></tr>
+<tr><td>F14</td><td>焕新福</td><td>按用车场景点亮</td><td>切换久停、高频用车检查项目，选择其一可点亮</td></tr>
+<tr><td>F15</td><td>通用福卡</td><td>底部操作与单福红包</td><td>点亮后原位切换为开福气红包；同一张福卡红包仅开启一次</td></tr>
+<tr><td>F16</td><td>五福临门</td><td>集齐、合成、开奖</td><td>未齐时显示缺少福卡；集齐后合成，再开一次五福红包</td></tr>
+<tr><td>F17</td><td>五福临门</td><td>勋章与新春祝福</td><td>开奖后保留结果和勋章，提供新春祝福预览与奖品入口</td></tr>
+<tr><td>F18</td><td>邀请好友</td><td>邀请进度与红包</td><td>可模拟有效邀请；最多 5 位，使用后即时扣减剩余红包次数</td></tr>
+<tr><td>F19</td><td>邀请好友</td><td>APP 分享卡片</td><td>点击「戳我分享」可预览 APP 标题、描述和品牌来源</td></tr>
+<tr><td>F20</td><td>邀请好友</td><td>小程序分享卡片</td><td>可切换查看活动封面、五福卡和当前邀请进度</td></tr>
+<tr><td>F21</td><td>我的奖品</td><td>记录与积分总额</td><td>展示积分、优惠券和勋章的演示记录及对应入口</td></tr>
+<tr><td>F22</td><td>活动规则</td><td>条件与奖励说明</td><td>查看参与资格、集福条件、邀请上限与示例奖励</td></tr>
+<tr><td>F23</td><td>评审导航</td><td>一键集齐与重置</td><td>常驻导航可切到所有页面，支持合成流程快捷演示和重置</td></tr>
+<tr><td>F24</td><td>评审导航</td><td>产品与功能文档</td><td>在评审操作下方打开 GitHub Pages 上的产品说明文档和功能清单</td></tr>
+<tr><td>F25</td><td>服务通知</td><td>通知卡片和活动回流</td><td>在活动规则下方点击服务通知，查看开福提醒示例并返回小程序预热页</td></tr>
+</tbody>
+</table></div>
+</section>
+</main>
+</body>
+</html>
