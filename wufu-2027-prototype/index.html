@@ -169,6 +169,7 @@
     .coupon-reveal::after { right: -11px; }
     .coupon-reveal .big { display: block; font-family: Georgia, serif; font-size: 48px; font-weight: 900; color: var(--gold); line-height: 1.1; }
     .coupon-reveal strong { display: block; font-size: 18px; margin-top: 5px; }
+    .coupon-reveal .card-status-arrow { margin-inline-start: 5px; font-size: 1.15em; }
     .coupon-reveal small { display: block; margin-top: 9px; font-size: 11px; opacity: .8; }
     .coupon-reveal .cover-fu { display: block; font-family: "KaiTi", serif; font-size: 45px; color: var(--gold); }
     .mini-card { padding: 13px; border-radius: 13px; background: #fff7e9; border: 1px solid var(--line); }
@@ -539,7 +540,7 @@
       const body = `<div class="panel">
         <div class="panel-title"><h2>新春省心权益</h2><span>点卡揭晓</span></div>
         <button type="button" class="coupon-reveal" data-action="reveal-saving">
-          ${state.savingRevealed ? '<span class="big">4折</span><strong>上门取送车新春权益</strong><small>单程低至24元起 · 具体以券详情为准</small>' : '<span class="cover-fu">省</span><strong>点我揭晓省心福礼</strong><small>把麻烦留给我们，把团圆留给你</small>'}
+          ${state.savingRevealed ? '<span class="big">4折</span><strong>上门取送车新春权益</strong><small>单程低至24元起 · 具体以券详情为准</small>' : '<span class="cover-fu">省</span><strong>点我揭晓省心福礼<span class="card-status-arrow" aria-hidden="true">›</span></strong><small>把麻烦留给我们，把团圆留给你</small>'}
         </button>
       </div>
       <div class="panel">
