@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>我的 · NX7 车主端</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./owner.css">
+  <link rel="stylesheet" href="./owner.css?v=2">
   <script src="./owner.js" defer></script>
   <script src="./app.js?v=35" defer></script>
 </head>
@@ -98,24 +98,54 @@
       <li aria-current="page"><svg class="icon" viewBox="0 0 60 60"><circle cx="30" cy="30" r="25"/><path d="M22 31q8 8 16 0"/></svg>我的</li>
     </ul>
     <div class="drag-area">
-      <a class="activity" href="./h5.html" draggable="false" aria-label="进入 NX7 90 天成长计划活动" title="点击进入成长计划，拖动可移动">
-        <svg viewBox="0 0 200 162" aria-hidden="true">
+      <a class="activity" href="./h5.html" draggable="false" aria-label="进入 NX7 90 天成长计划活动" title="点击进入 NX7 90 天成长计划，拖动可移动">
+        <svg viewBox="0 0 200 181" aria-hidden="true">
           <defs>
-            <linearGradient id="box" x2="0" y2="1"><stop stop-color="#f23820"/><stop offset=".32" stop-color="#ff7541"/><stop offset="1" stop-color="#eb2722"/></linearGradient>
-            <linearGradient id="gold" x2=".3" y2="1"><stop stop-color="#ffea8a"/><stop offset=".5" stop-color="#ffbb3d"/><stop offset="1" stop-color="#f2930b"/></linearGradient>
-            <linearGradient id="lid" x2="1" y2=".2"><stop stop-color="#ff933e"/><stop offset=".5" stop-color="#ff5530"/><stop offset="1" stop-color="#fa3122"/></linearGradient>
+            <linearGradient id="nx7-paint" x1=".42" y1="0" x2=".56" y2="1">
+              <stop stop-color="#efff94"/><stop offset=".32" stop-color="#aedd49"/><stop offset=".54" stop-color="#549521"/><stop offset=".8" stop-color="#215731"/><stop offset="1" stop-color="#0b3827"/>
+            </linearGradient>
+            <linearGradient id="nx7-glass" x2=".62" y2="1">
+              <stop stop-color="#a8c5cf"/><stop offset=".4" stop-color="#415665"/><stop offset="1" stop-color="#101e2a"/>
+            </linearGradient>
+            <linearGradient id="nx7-ribbon" x2="0" y2="1">
+              <stop stop-color="#ffaf46"/><stop offset=".44" stop-color="#ff5428"/><stop offset="1" stop-color="#dc2512"/>
+            </linearGradient>
+            <linearGradient id="nx7-plate" x2="0" y2="1">
+              <stop stop-color="#fffef2"/><stop offset="1" stop-color="#ffe089"/>
+            </linearGradient>
+            <g id="nx7-wheel">
+              <ellipse rx="16" ry="20" fill="#131c25"/><ellipse rx="10.5" ry="14" fill="#263543" stroke="#cbd3df" stroke-width="2.5"/>
+              <path d="M0 0v-13M0 0l9-4M0 0l6 10M0 0l-6 10M0 0l-9-4" stroke="#edf1f6" stroke-width="3.5"/>
+            </g>
           </defs>
-          <circle cx="100" cy="92" r="72" fill="#fff1d6" stroke="white" stroke-width="6"/>
-          <path fill="#ffb022" d="m30 34 4 12 12 4-12 4-4 12-4-12-12-4 12-4zm141-6 3 8 8 3-8 3-3 8-3-8-8-3 8-3zM19 99l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
-          <g transform="rotate(-7 100 90)">
-            <rect x="45" y="70" width="110" height="85" rx="12" fill="url(#box)"/>
-            <path d="M87 76h26v79H87z" fill="url(#gold)"/>
-            <path d="M98 55C67 10 38 50 98 55Zm4 0c31-45 60-5 0 0Z" transform="translate(0 -14) scale(1 1.23)" fill="none" stroke="url(#gold)" stroke-width="12" stroke-linejoin="round"/>
-            <rect x="37" y="50" width="126" height="31" rx="9" fill="url(#lid)"/>
-            <path d="M86 50h28v31H86z" fill="#ffdb60"/>
-            <rect x="57" y="88" width="86" height="46" rx="23" fill="#fff4c6" stroke="#ffc342" stroke-width="3"/>
-            <text x="100" y="123" text-anchor="middle" font-size="34" font-weight="800" fill="#db3519">90<tspan font-size="25">天</tspan></text>
+          <circle cx="100" cy="84" r="75" fill="#fff0d0" stroke="white" stroke-width="6"/>
+          <path fill="#ffaf19" d="M27 20l4 13 13 4-13 4-4 13-4-13-13-4 13-4zm151-7 3 9 10 3-10 3-3 10-3-10-10-3 10-3zM61 10l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>
+          <!-- NX7 车身与车顶礼结 -->
+          <ellipse cx="100" cy="105" rx="88" ry="10" fill="#874408" opacity=".22"/>
+          <path fill="#14212b" d="M14 96l3-31 166-6 5 19-7 18-78 18-76-4z"/>
+          <path fill="url(#nx7-paint)" stroke="#224c2a" stroke-width="2.4" d="M13 95l4-27q1-7 14-11l32-7Q89 30 111 30q42-2 59 10l12 14q8 4 6 27-3-17-14-15-10 2-13 24l-35 10q-1-26-18-26-18 1-22 31l-55-5z"/>
+          <path d="M66 51Q89 31 111 31q39-2 57 9l9 13-63 1z" fill="url(#nx7-glass)" stroke="#152531" stroke-width="2"/>
+          <path d="M76 49q20-14 31-14l-15 15zm55-13 8 1-6 13h-10z" fill="#c2e0ee" opacity=".5"/>
+          <path d="M114 54l16-21q29 1 40 9" stroke="#d3f478" stroke-width="3.5" fill="none"/>
+          <path d="M142 35v18m15-15 4 15" stroke="#172732" stroke-width="4"/>
+          <path d="M18 65q15-13 54-14l43 4-28 7-32 6z" fill="#99cf46"/>
+          <path d="M22 63q17-8 40-10l37 2-46 8z" fill="#d4f572"/>
+          <path d="M17 69l36 2 41-8 86-7" fill="none" stroke="#d3f574" stroke-width="2"/>
+          <path d="M56 69l41-7-8 7-33 4zm8 17 9-11 15-3-8 11zM14 90l6-4 40 4 14 10-53-4z" fill="#10232b"/>
+          <path d="M61 70l31-6M69 83l11-3 4-5M17 68l9 2" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="33" cy="77" r="4.6" stroke="#fff" fill="#233c2a" stroke-width="1.5"/><path d="M27 77h12" stroke="white" stroke-width="2"/>
+          <path d="M123 65l8-1m19-1 7-1" stroke="#243c24" stroke-width="3" stroke-linecap="round"/>
+          <path d="M116 57q1-9 13-6l-1 5-10 3z" fill="#9ec746" stroke="#1b3d2a" stroke-width="2"/>
+          <use href="#nx7-wheel" transform="translate(106 97) rotate(7)"/>
+          <use href="#nx7-wheel" transform="translate(176 84) rotate(5) scale(.67 .8)"/>
+          <g transform="rotate(-7 113 31)">
+            <path d="M113 30C57 30 83-18 113 30c30-48 56 0 0 0Z" stroke="url(#nx7-ribbon)" stroke-width="10" stroke-linejoin="round" fill="none"/>
+            <rect x="104" y="20" width="18" height="15" rx="6" fill="#ffbb36"/>
           </g>
+          <!-- 车型和活动周期 -->
+          <rect x="12" y="112" width="176" height="52" rx="22" fill="url(#nx7-plate)" stroke="#ffae24" stroke-width="4"/>
+          <text x="55" y="148" text-anchor="middle" font-family="Arial, sans-serif" font-size="35" font-weight="900" stroke="#17372e" stroke-width="1" fill="#17372e" transform="translate(22) skewX(-10)">NX7</text>
+          <text x="139" y="148" text-anchor="middle" font-size="35" font-weight="850" fill="#d73916">90<tspan font-size="28">天</tspan></text>
         </svg>
         <span>成长计划</span>
       </a>

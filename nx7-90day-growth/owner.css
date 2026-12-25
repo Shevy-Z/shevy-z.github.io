@@ -47,7 +47,7 @@ svg { display: block; }
   min-height: 46em;
   height: 100%;
   display: grid;
-  grid-template-rows: 144fr 92fr 138fr 312fr 262fr 308fr 500fr 150fr 80fr 97fr;
+  grid-template-rows: 144fr 92fr 138fr 312fr 262fr 308fr 500fr minmax(var(--entry-space, 0px), 150fr) 80fr 97fr;
   align-items: center;
 }
 .status, .tools, .account, .level, .check-in, .vehicle, .plate, .details, .messages, .messages span {
@@ -178,7 +178,7 @@ li .icon { color: #151515; width: 1.8em; height: 1.8em; margin-bottom: .64em; }
   position: absolute;
   right: 0;
   bottom: 5.5%;
-  width: 5.75em;
+  width: max(70px, 6em);
   pointer-events: auto;
   touch-action: none;
   user-select: none;
@@ -218,10 +218,14 @@ li .icon { color: #151515; width: 1.8em; height: 1.8em; margin-bottom: .64em; }
   transform: rotate(45deg);
 }
 @container (min-aspect-ratio: 1/2) {
+  .profile { --entry-space: 53px; }
   .services { padding-top: 1em; }
-  .activity { font-size: .93em; bottom: 4.3%; }
+  .activity { font-size: .93em; width: clamp(64px, 10.4cqh, 6em); bottom: 4.3%; }
 }
 @container (min-aspect-ratio: 11/20) {
   .profile { font-size: clamp(.85em, 1.84cqh, 1em); }
   .activity { font-size: clamp(.85em, 1.7cqh, .93em); }
+}
+@container (min-aspect-ratio: 3/5) {
+  .profile { --entry-space: 63px; min-height: 42em; }
 }
