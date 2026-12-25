@@ -18,6 +18,7 @@
       <p>产品说明</p>
       <a href="#overview" class="active">项目概述</a>
       <a href="#journey">90 天用户旅程</a>
+      <a href="#binding">参与资格与绑车解锁</a>
       <a href="#rules">业务规则</a>
       <a href="#system">系统与数据</a>
       <a href="#acceptance">交付验收</a>
@@ -29,7 +30,7 @@
         <p class="eyebrow">PRODUCT REQUIREMENTS DOCUMENT</p>
         <h1>NX7 车主 90 天成长计划</h1>
         <p>在车主提车后 90 天内，以阶段化任务引导车主完成绑车、功能学习、用车挑战、社区共创与转化行为，通过积分、成长值与勋章构成持续陪伴。</p>
-        <div class="doc-meta"><span>版本 V1.1</span><span>状态 原型验收</span></div>
+        <div class="doc-meta"><span>版本 V1.2</span><span>状态 原型验收</span></div>
       </section>
 
       <section class="doc-section">
@@ -45,7 +46,7 @@
       <section class="doc-section" id="journey">
         <p class="eyebrow">OWNER JOURNEY</p><h2>90 天用户旅程</h2>
         <div class="journey-list">
-          <article><span>第一周</span><div><h3>认证与新手启程</h3><p>合并 D0 和 D1–D7，完成绑车、资料完善、课程学习和车辆功能体验。</p></div><strong>12 项任务</strong></article>
+          <article><span>第一周</span><div><h3>认证与新手启程</h3><p>合并 D0 和 D1–D7。先完成「绑定 APP · 首见礼」，再完善资料、学习课程和体验车辆功能。</p></div><strong>12 项任务</strong></article>
           <article><span>第二周</span><div><h3>能耗挑战周</h3><p>上传能耗得分截图，查看平均电耗是否达标。</p></div><strong>1 项任务</strong></article>
           <article><span>第三周</span><div><h3>功能探索周</h3><p>学习会员体系、发布用车攻略并争取社区精选。</p></div><strong>3 项任务</strong></article>
           <article><span>第四周</span><div><h3>安全驾驶周</h3><p>驾驶行为得分≥95分、驾驶辅助学习、组合驾驶辅助体验。</p></div><strong>3 项任务</strong></article>
@@ -53,16 +54,30 @@
         </div>
       </section>
 
+      <section class="doc-section" id="binding">
+        <p class="eyebrow">OWNER ELIGIBILITY</p><h2>参与资格与绑车解锁</h2>
+        <div class="rule-table">
+          <div><strong>非 NX7 车主</strong><p>已识别为非 NX7 车主时，显示「温馨提示」弹窗，正文为「本次活动仅限NX7车主」。点击「知道了」关闭弹窗、退出活动并返回项目首页。可从 H5 右上角的<a href="./h5.html?vehicleModel=other">「非NX7车主交互」</a>入口体验。</p></div>
+          <div><strong>尚未绑车</strong><p>尚未确认车型的用户可进入活动页。第一周仅「绑定 APP · 首见礼」可操作，其余 11 项可查看，按钮置灰并显示「绑车后解锁」。后续周次暂不开启，直接打开其他任务链接也无法办理、提交凭证或领奖。</p></div>
+          <div><strong>绑车达标</strong><p>在东风日产 APP 完成车主认证，首个任务进入「待领取」时，立即解锁已开放周次内仍在有效期的任务，无需先领奖。点击「立即领取」后，首个任务显示「已完成」，计入 300 积分。后续任务仍按周开放。</p></div>
+          <div><strong>认证状态展示</strong><p>活动页顶部保留版本切换按钮，不显示绑车认证状态。用户可在「我的」页查看认证状态。版本一与版本二共用绑车进度。</p></div>
+          <div><strong>新手任务时限</strong><p>「绑定 APP · 首见礼」和「新手报到」从首次进入活动页起同时倒计时 7 天，完成绑车不会重新计时。到期后未完成的任务关闭，「去完成」按钮置灰。超时完成不发放奖励，已按时达标的奖励仍可领取。</p></div>
+        </div>
+        <div class="callout">
+          <strong>如何演示绑车解锁</strong>
+          <p>在<a href="./h5.html#weeklyTasksHeading">「每周任务」</a>右侧打开「演示设置」，将「周状态」设为「仅开启第一周第一个任务」。若任务已过期，先将「倒计时状态」切换至「倒计时开始」。</p>
+          <p>点击首个任务的「去完成」，在任务说明中选择 APP，再点「去完成」。在绑定车辆示例页点击「模拟完成绑车认证」，返回列表即可看到其他任务解锁。此操作仅在当前浏览器中模拟认证。</p>
+          <p>选择「仅第一周开启」或「全部开启」可直接预览绑车达标后的任务列表。重新选择「仅开启第一周第一个任务」可回到未绑车状态。</p>
+        </div>
+      </section>
+
       <section class="doc-section" id="rules">
         <p class="eyebrow">BUSINESS RULES</p><h2>业务规则</h2>
         <div class="rule-table">
-          <div><strong>车主认证</strong><p>首次进入时默认未认证，所有用户均可直接查看任务。用户通过「绑定 APP · 首见礼」完成绑车认证。该任务进入待领取或已完成状态后，「我的」页和活动页同步显示已完成绑车认证。</p></div>
-          <div><strong>任务开启</strong><p>以车主提车日为 D0，按相对日期解锁任务；未开启任务可预览但不可提交。</p></div>
-          <div><strong>新手任务时限</strong><p>「绑定 APP · 首见礼」和「新手报到」从首次进入活动页起倒计时 7 天。两个版本共用截止时间。到期后未完成的任务将关闭，「去完成」按钮置灰。超时完成不发放奖励，已按时达标的奖励仍可领取。</p></div>
           <div><strong>系统判定</strong><p>绑车、视频完播、问卷通过等由已有系统自动判定。</p></div>
           <div><strong>凭证审核</strong><p>能耗挑战和第四周的三项任务直接上传对应截图并提交审核，无需发帖。座舱基础设置及版本二的补能打卡、遥控泊车、远程开空调、远程解锁、开启哨兵模式按任务指引上传照片或截图。</p></div>
           <div><strong>社区任务</strong><p>「攻略投稿」点击「去发帖」，投稿内容通过社区审核后达标。「功能探索 UGC内容精选」点击「去参赛」，帖子被标记为精选后达标。「达人认证」点击「去发帖」，60 天内发帖至少 5 篇后达标。以上任务均无需在活动页上传图片或提交审核。</p></div>
-          <div><strong>奖励发放</strong><p>审核或系统判定通过后发放；购物与套餐类需在可退期或退款规则明确后定稿。</p></div>
+          <div><strong>奖励发放</strong><p>任务经审核或系统判定达标后进入「待领取」，点击「立即领取」后计入累计奖励。购物与套餐类任务的发放时间待退货和退款规则明确后确定。</p></div>
           <div><strong>展示限制</strong><p>能耗或安全得分排名不直接向用户展示具体名次，避免数据误差引发客诉。</p></div>
         </div>
       </section>
@@ -82,6 +97,8 @@
         <p class="eyebrow">DELIVERY ACCEPTANCE</p><h2>交付验收</h2>
         <ul class="acceptance-list">
           <li><span>✓</span>H5 可在移动端自适应，可切换阶段、查看任务详情并演示完成状态。</li>
+          <li><span>✓</span>右上角「非NX7车主交互」可触发限制弹窗，点击「知道了」返回项目首页。活动页顶部无绑车认证文案。</li>
+          <li><span>✓</span>两个版本均可演示仅首项可操作、绑车达标后解锁、领取首见礼及切回未绑车状态。刷新或切换版本后保留绑车进度。</li>
           <li><span>✓</span>后台可切换数据概览、人工审核与待确认事项。数据概览可筛选参与车主、查看任务状态、导出筛选明细及指定日期的参与名单。</li>
           <li><span>✓</span>人工任务提交后进入待审核。驳回时车主可查看原因并重新提交，审核通过后计入完成进度和已确定的奖励。</li>
           <li><span>✓</span>H5 与后台均提供产品说明文档和待确认事项入口。</li>
@@ -91,6 +108,6 @@
       </section>
     </main>
   </div>
-  <script src="./app.js"></script>
+  <script src="./app.js?v=35"></script>
 </body>
 </html>
