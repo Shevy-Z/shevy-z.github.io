@@ -714,7 +714,7 @@
     function renderShengqian() {
       const reveal = state.savingRevealed
         ? '<div class="coupon-reveal"><span class="cover-fu" aria-hidden="true">省</span><strong>上门取送车新春权益</strong><small>预约上门取送，足不出户安排保养维修</small></div>'
-        : '<button type="button" class="coupon-reveal" data-action="reveal-saving"><span class="cover-fu" aria-hidden="true">省</span><strong>点我揭晓省心福礼<span class="card-status-arrow" aria-hidden="true">›</span></strong><small>把麻烦留给我们，把团圆留给你</small></button>';
+        : '<button type="button" class="coupon-reveal" data-action="reveal-saving"><span class="cover-fu" aria-hidden="true">省</span><strong>点我揭晓省心福礼<span class="card-status-arrow" aria-hidden="true">››</span></strong><small>把麻烦留给我们，把团圆留给你</small></button>';
       const body = `<div class="panel">
         <div class="panel-title"><h2>新春省心权益</h2><span>${state.savingRevealed ? '已揭晓' : '点卡揭晓'}</span></div>
         ${reveal}
