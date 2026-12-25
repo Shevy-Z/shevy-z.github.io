@@ -25,6 +25,72 @@ const allowed=(s,f)=>geo(s,f)&&(!f.stores?.length||f.stores.includes(s.id));
 const isMatch=(a,f)=> (!f.title||a.name.includes(f.title))&&(!f.type||f.type===a.type)&&(!f.a1||a.end>=f.a1)&&(!f.a2||a.start<=f.a2);
 const locked=(r,f=q)=> !(f.l1||f.l2)||inside(r.lock,'l',f);
 function shopPool(){return shops.filter(s=>page!=='detail'||(active.ids.includes(s.id)&&allowed(s,parentQ)))}
+function matchesStore(s,term){
+ const target=(s.name+' '+s.code).toLowerCase();
+ return (term||'').trim().toLowerCase().split(/\s+/).every(part=>target.includes(part))
+}
+function storeSearch(){
+ const options=shops.map(s=>`<label data-id="${s.id}"><input type="checkbox" name="stores" value="${s.id}" ${q.stores?.includes(s.id)?'checked':''}>${s.name}<small>${s.code}</small></label>`).join('');
+ return `<div class="stores searchStores"><label for="storeTerm">专营店</label>
+ <div class="storeBox"><input type="search" id="storeTerm" name="storeTerm" value="${esc(q.storeTerm)}" autocomplete="off" aria-expanded="false" aria-controls="storeChoices" placeholder="全部专营店">
+ <button type="button" class="plain" id="storeToggle" aria-label="展开或收起专营店列表">${I('ChevronDown',15)}</button></div>
+ <div class="checks" id="storeChoices" hidden>
+ <button type="button" id="allStores">全部<span></span></button>
+ <div class="storeList">${options}<p id="noStores" hidden>未找到匹配的专营店</p></div>
+ <div class="storeHint"><small id="storeCount" aria-live="polite"></small><button type="button" class="link" id="storeDone">完成</button></div>
+ </div></div>`
+}
+function updateStoreList(){
+ const input=$('#storeTerm'),term=input.value.trim(),chosen=[];
+ let matches=0;
+ for(const label of document.querySelectorAll('#storeChoices label')){
+  const shop=shops[label.dataset.id];
+  label.hidden=!matchesStore(shop,term);
+  if(!label.hidden)matches++;
+  if(label.querySelector('input').checked)chosen.push(shop.name)
+ }
+ input.placeholder=chosen.length>1?'已选 '+chosen.length+' 家专营店':chosen[0]||'全部专营店';
+ input.title=chosen.join('、')||'支持搜索专营店名称或编码';
+ $('#allStores').setAttribute('aria-pressed',!chosen.length&&!term);
+ $('#allStores span').innerHTML=!chosen.length&&!term?I('Check',16):'';
+ $('#noStores').hidden=matches!==0;
+ $('#storeCount').textContent=(term?'匹配 '+matches+' 家':'共 '+shops.length+' 家')+(chosen.length?' · 已选 '+chosen.length+' 家':' · 可多选')
+}
+function openStoreList(open){
+ const box=$('#storeChoices'),input=$('#storeTerm');
+ box.hidden=!open;input.setAttribute('aria-expanded',open);
+ if(open){
+  updateStoreList();$('.storeList').scrollTop=0;
+  if(!input.value)input.placeholder='输入专营店名称或编码'
+ }else updateStoreList()
+}
+function bindStoreSearch(){
+ const wrap=$('.searchStores'),input=$('#storeTerm'),box=$('#storeChoices');
+ if(!wrap)return;
+ updateStoreList();
+ input.onfocus=input.onclick=()=>openStoreList(true);
+ input.oninput=()=>openStoreList(true);
+ box.addEventListener('mousedown',e=>{if(e.target.closest('label')&&!e.target.matches('input'))e.preventDefault()});
+ $('#storeToggle').onclick=()=>{if(box.hidden){input.focus();openStoreList(true)}else openStoreList(false)};
+ $('#allStores').onclick=()=>{
+  input.value='';
+  box.querySelectorAll('input').forEach(c=>c.checked=false);
+  openStoreList(false)
+ };
+ $('#storeDone').onclick=()=>openStoreList(false);
+ box.onchange=()=>{input.value='';updateStoreList()};
+ wrap.onkeydown=e=>{
+  if(e.isComposing)return;
+  if(e.key==='Escape'){e.preventDefault();input.focus();openStoreList(false)}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+   e.preventDefault();if(box.hidden)openStoreList(true);
+   const items=[input,$('#allStores'),...box.querySelectorAll('label:not([hidden]) input')];
+   const next=items.indexOf(e.target)+(e.key==='ArrowDown'?1:-1);
+   items[(next+items.length)%items.length].focus()
+  }
+ };
+ wrap.onfocusout=e=>{if(e.relatedTarget&&!wrap.contains(e.relatedTarget))openStoreList(false)}
+}
 function shopInput(){
  return `<div class="stores"><span>专营店</span><details id="shops"><summary><span id="shopLabel"></span>${I('ChevronDown',15)}</summary><div class="checks"><div class="between"><b>可多选</b>${link('clearShops','清空')}</div>${shopPool().map(s=>`<label data-id="${s.id}"><input type="checkbox" name="stores" value="${s.id}" ${q.stores?.includes(s.id)?'checked':''}>${s.name}<small>${s.code}</small></label>`).join('')}</div></details></div>`
 }
@@ -42,13 +108,13 @@ function syncShops(change=''){
 }
 function filters(){
  let fields='';
- const area=select('region','区域范围',uniq(shopPool().map(s=>s.region)),'全部区域')+select('city','省份城市',uniq(shopPool().filter(s=>!q.region||s.region===q.region).map(s=>s.city)),'全部城市')+shopInput();
+ const area=()=>select('region','区域范围',uniq(shopPool().map(s=>s.region)),'全部区域')+select('city','省份城市',uniq(shopPool().filter(s=>!q.region||s.region===q.region).map(s=>s.city)),'全部城市')+shopInput();
  const title=input('title','活动名称','请输入活动名称'),type=select('type','活动类型',types),dates=range('a','活动时间'),lockTime=range('l','锁单时间');
- if(page==='board')fields=title+type+area+dates+lockTime;
- if(page==='locks')fields=area+lockTime;
+ if(page==='board')fields=title+type+dates+lockTime;
+ if(page==='locks')fields=area()+lockTime;
  if(page==='list')fields=title+dates+(dealer?'':type);
  if(page==='reg'||(page==='detail'&&mode==='leads')){
-  fields=(page==='reg'?title+dates:'')+(dealer?'':shopInput())+input('phone','用户手机','请输入手机尾号')+input('customer','客户名称','请输入客户姓氏')+select('kind','线索类型',['首触','保客','意向'])+select('car','意向车系',cars)+range('r','留资时间')+lockTime
+  fields=(page==='reg'?title+dates:'')+(dealer?input('code','线索编码','请输入完整或部分线索编码'):page==='reg'?storeSearch():shopInput())+input('phone','用户手机','请输入手机尾号')+input('customer','客户名称','请输入客户姓氏')+select('kind','线索类型',['首触','保客','意向'])+select('car','意向车系',cars)+range('r','留资时间')+lockTime
  }
  if(page==='detail'&&mode==='summary')fields=shopInput()+lockTime;
  return `<form id="filter" class="panel filters ${page}">${fields}<div class="actions">${btn('reset','重置','RotateCcw')}<button class="primary">${I('Search',16)}查询</button></div></form>`
@@ -60,7 +126,7 @@ function shell(content){
  <div id="scrim" data-do="menu"></div><div class="work"><header class="bar"><div>${btn('menu','','PanelLeft','plain','','aria-label="切换菜单"')}<span class="crumb">${parent} <i>/</i> 区域配置活动 <i>/</i> <b>${pages[page]}</b></span></div>
  <div><a href="features.html" class="doc">${I('BookOpen',16)}功能清单</a><div class="roles">${btn('role','区域专员','UserRound',dealer?'':'chosen','region')}${btn('role','专营店','Store',dealer?'chosen':'','dealer')}</div></div></header>
  <main>${content}</main></div>`;
- syncShops()
+ syncShops();bindStoreSearch()
 }
 const pill=s=>`<span class="badge ${s==='进行中'?'green':s==='未开始'?'blue':''}">${s}</span>`;
 function heading(title,extra='',back=false){
@@ -79,10 +145,6 @@ function results(title,headers,rows,format,opts={}){
  ${uniq([1,pn-1,pn,pn+1,last]).filter(x=>x>=1&&x<=last).map((x,i,a)=>(x-a[i-1]>1?'…':'')+btn('pn',x,'',pn===x?'chosen':'',x)).join('')}
  ${btn('pn','','ChevronRight','',pn+1,'aria-label="下一页" '+(pn>=last?'disabled':''))}<select aria-label="每页条数" id="per">${[10,20,50].map(n=>`<option value="${n}" ${per===n?'selected':''}>${n} 条/页</option>`).join('')}</select></div></section>`
 }
-function spark(points,color,id){
- const hi=Math.max(1,...points),path=points.map((v,i)=>(i?'L':'M')+(i*8)+' '+(40-35*v/hi)).join(' ');
- return `<svg class="spark" viewBox="0 0 104 48" aria-hidden="true"><defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${color}" stop-opacity=".23"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><path d="${path} L104 48H0Z" fill="url(#g${id})"/><path d="${path}" stroke="${color}" fill="none" stroke-width="2" stroke-linejoin="round"/></svg>`
-}
 function allLocks(){
  const lockedLeads=leads.filter(r=>r.lock&&allowed(shops[r.s],q)&&inside(r.lock,'l'));
  const other=shops.filter(s=>allowed(s,q)).flatMap(s=>Array.from({length:42},(_,j)=>({s:s.id,lock:dateOf(-17+j)})).filter(r=>inside(r.lock,'l')).flatMap((r,j)=>Array.from({length:1+((Number(r.lock.slice(-2))+s.id*7)%5)},()=>r)));
@@ -92,11 +154,9 @@ function cards(list){
  const [attributed,other]=allLocks(),totals=count(list);
  return '<div class="cards">'+['留资量','有效线索量','活动锁单量','门店全渠道锁单量'].map((label,i)=>{
   const c=['#2166eb','#0ba98b','#7956e8','#ed8b29'][i];
-  const source=[list,list.filter(x=>x.effective),list.filter(x=>x.lock),[...attributed,...other]][i];
-  const dates=source.map(r=>(i<2?r.time:r.lock).slice(0,10)).sort();
-  const end=dates.at(-1)||snapshot,points=Array.from({length:14},(_,k)=>dates.filter(d=>d===new Date(Date.parse(end)-(13-k)*864e5).toISOString().slice(0,10)).length);
+  const value=[totals[0],totals[2],totals[6],attributed.length+other.length][i];
   const note=i===0?'覆盖 '+uniq(list.map(r=>r.s)).length+' 家专营店':i===1?'有效率 '+(totals[1]?(100*totals[2]/totals[1]).toFixed(1)+'%':'—'):i===2?'锁单率 '+(totals[2]?(100*totals[6]/totals[2]).toFixed(1)+'%':'—'):'按门店查看 '+I('ArrowRight',14);
-  return `<div class="panel metric" style="--accent:${c}" ${i===3?'data-do="locks" tabindex="0" role="button"':''}><div class="metricLabel"><span>${I(['UsersRound','UserRoundCheck','LockKeyhole','Store'][i],18)}</span>${label}</div><strong>${num(source.length)}</strong><small>${note}</small><div title="截至 ${end} 的近 14 天每日数据 · ${points.join(' / ')}">${spark(points,c,i)}</div></div>`
+  return `<div class="panel metric" style="--accent:${c}" ${i===3?'data-do="locks" tabindex="0" role="button"':''}><div class="metricLabel"><span>${I(['UsersRound','UserRoundCheck','LockKeyhole','Store'][i],18)}</span>${label}</div><strong>${num(value)}</strong><small>${note}</small></div>`
  }).join('')+'</div>'
 }
 const mCells=arr=>arr.map((v,i)=>i===6?'<b class="accent">'+num(v)+'</b>':num(v));
@@ -134,10 +194,10 @@ function detail(){
  return intro+results('门店数据',h,rows.map(r=>r.slice(0,-1)),r=>[r[0]+'<small>'+r[1]+'</small>',r[2]+' · '+r[4]+'<small>'+r[3]+'</small>',...mCells(r.slice(5,13)),link('drill','留资明细',shops.find(s=>s.code===r[1]).id)],{labels:['专营店 / 编码','区域',...metricNames,'操作'],sticky:true,klass:'boardTable',foot:['合计','',...mCells(values),'']})
 }
 function matchLead(r){
- return (!q.kind||r.kind===q.kind)&&(!q.car||r.car===q.car)&&(!q.customer||r.customer.includes(q.customer))&&(!q.phone||r.phone.includes(q.phone))&&inside(r.time,'r')
+ return (!q.code||r.code.toUpperCase().includes(q.code.toUpperCase()))&&(!q.kind||r.kind===q.kind)&&(!q.car||r.car===q.car)&&(!q.customer||r.customer.includes(q.customer))&&(!q.phone||r.phone.includes(q.phone))&&inside(r.time,'r')
 }
 function registration(){
- const list=leads.filter(r=>(dealer?r.s===own:allowed(shops[r.s],q))&&isMatch(campaigns.find(a=>a.id===r.aid),q)&&matchLead(r)&&locked(r));
+ const list=leads.filter(r=>(dealer?r.s===own:allowed(shops[r.s],q)&&matchesStore(shops[r.s],q.storeTerm))&&isMatch(campaigns.find(a=>a.id===r.aid),q)&&matchLead(r)&&locked(r));
  return heading('报名信息')+filters()+leadTable(list,true)
 }
 function fields(reg){
@@ -155,11 +215,12 @@ function record(code){
 }
 function list(){
  const acts=campaigns.filter(a=>(!dealer||a.ids.includes(own))&&isMatch(a,q));
- const labels=['活动名称 / ID','活动时间','活动状态',dealer?'本店角色':'主担专营店','活动链接','二维码下载','传播链接文档','创建时间 / 创建者','操作'];
- return heading('活动列表',dealer?btn('template','下载传播链接模板','FileDown'):btn('create','新增活动','Plus','primary'))+filters()+results('区域活动',labels,acts.map(a=>[a.id]),([id])=>{
-  const a=campaigns.find(x=>x.id===id),doc=read('media'+id,null),owner=a.owner===own;
-  return ['<strong>'+esc(a.name)+'</strong><small>'+id+'</small>',a.start+'<small>至 '+a.end+'</small>',pill(status(a)),dealer?(owner?'<span class="badge blue">主担店</span>':'参与店'):shops[a.owner].name,link('copy','复制链接',id),btn('qr','二维码','QrCode','link',id),doc?link('file','查看 / 下载',id):'<span class="muted">未上传</span>',a.created+'<small>区域专员</small>',dealer?(owner?link('upload',doc?'重新上传':'传播链接上传',id):'<span class="muted">仅主担店</span>'):link('edit','编辑',id)]
- },{sticky:true,actions:'<span class="pending">传播链接上传 · 待评估</span>',note:dealer?'仅展示本店参与的活动。主担店可按活动提交 Excel，文件仅保存在当前浏览器，请使用模拟资料。':'在「传播链接文档」列查看并下载主担专营店提交的文件。'})
+ const labels=['活动名称 / ID','活动时间','活动状态',dealer?'本店角色':'主担专营店','活动链接','二维码下载','传播资料','创建时间 / 创建者','操作'];
+ return heading('活动列表',dealer?btn('template','下载传播资料模板','FileDown'):btn('create','新增活动','Plus','primary'))+filters()+results('区域活动',labels,acts.map(a=>[a.id]),([id])=>{
+  const a=campaigns.find(x=>x.id===id),doc=mediaFile(a),owner=a.owner===own;
+  const regionActions='<div class="mediaActions">'+link('edit','编辑',id)+btn('fileDownload','传播资料下载','','link',id,doc?'':'disabled title="主担专营店暂未上传传播资料"')+'</div>';
+  return ['<strong>'+esc(a.name)+'</strong><small>'+id+'</small>',a.start+'<small>至 '+a.end+'</small>',pill(status(a)),dealer?(owner?'<span class="badge blue">主担店</span>':'参与店'):shops[a.owner].name,link('copy','复制链接',id),btn('qr','二维码','QrCode','link',id),doc?link('file',doc.sample?'查看示例资料':'查看资料',id):'<span class="muted">未上传</span>',a.created+'<small>区域专员</small>',dealer?(owner?link('upload',doc?'重新上传传播资料':'传播资料上传',id):'<span class="muted">仅主担店</span>'):regionActions]
+ },{sticky:true,actions:'<span class="pending">传播资料上传 · 待评估</span>',note:dealer?'仅展示本店参与的活动。主担店可按活动上传 Excel 传播资料，文件仅保存在当前浏览器，请使用模拟资料。':'点击「查看资料」预览主担专营店提交的文件，或在操作列下载传播资料。'})
 }
 function exportData(){
  const {title,headers,rows}=current;if(!rows.length)return;
@@ -177,14 +238,22 @@ function historyList(){
  const log=read('history'+dealer,[]);
  modal('导出历史','<p>当前角色最近 10 次导出。较大的文件请重新查询导出。</p>'+table(['文件名','查询范围','条数','导出时间','状态'],log.map((e,i)=>[esc(e.name),esc(e.filters),e.count,e.time,e.rows?link('again','再次下载',i):'已导出'])),'','wide')
 }
-const templateHeaders=['活动 ID','活动名称','主担专营店编码','媒体平台','发布账号','传播标题','传播链接','发布时间'];
+const templateHeaders=['活动 ID','活动名称','主担专营店编码','媒体平台','发布账号','传播标题','资料链接','发布时间'];
+function mediaFile(a){
+ const file=read('media'+a.id,null);
+ if(file||a.seed!==2)return file;
+ return {sample:true,name:a.name+'-传播资料示例.xlsx',owner:a.owner,time:'2026-12-18 10:00'}
+}
+function sampleWorkbook(a){
+ return workbook(templateHeaders,[[a.id,a.name,shops[a.owner].code,'视频号','示例账号',a.name+' · 示例','https://example.com/campaign/'+a.id,'2026-12-18 10:00']],'传播资料')
+}
 function template(a){
  a=a||campaigns.find(x=>x.owner===own);
- download(workbook(templateHeaders,[[a.id,a.name,shops[a.owner].code,'示例平台','示例账号','示例内容（请替换）','https://example.com/demo','2026-12-18 10:00']],'媒体传播链接'),'媒体传播链接表模板.xlsx')
+ download(workbook(templateHeaders,[[a.id,a.name,shops[a.owner].code,'示例平台','示例账号','示例内容（请替换）','https://example.com/demo','2026-12-18 10:00']],'传播资料'),'传播资料模板.xlsx')
 }
 function upload(a){
  if(!dealer||a.owner!==own)return;
- modal('上传传播链接文档',`<p><b>${esc(a.name)}</b> · ${shops[own].name}</p><p>请使用模板填写媒体传播链接。仅支持 .xlsx，最大 2 MB。文件保存在当前浏览器，请勿使用真实资料。</p>${link('template','下载 Excel 模板',a.id)}<label class="upload">${I('FileUp',28)}选择 Excel 文件<input id="file" type="file" accept=".xlsx"></label><p id="error" role="alert">${read('media'+a.id,null)?'确认后将替换已上传的文档。':''}</p>`,btn('close','取消')+btn('submit','确认上传','Upload','primary',a.id))
+ modal('传播资料上传',`<p><b>${esc(a.name)}</b> · ${shops[own].name}</p><p>请使用模板填写传播资料。仅支持 .xlsx，最大 2 MB。文件保存在当前浏览器，请勿使用真实资料。</p>${link('template','下载传播资料模板',a.id)}<label class="upload">${I('FileUp',28)}选择 Excel 文件<input id="file" type="file" accept=".xlsx"></label><p id="error" role="alert">${mediaFile(a)?'确认后将替换已上传的传播资料。':''}</p>`,btn('close','取消')+btn('submit','确认上传','Upload','primary',a.id))
 }
 async function submit(a){
  if(!dealer||a.owner!==own)return;
@@ -201,11 +270,11 @@ async function submit(a){
  reader.readAsDataURL(f)
 }
 async function showFile(a){
- const file=read('media'+a.id,null);if(!file)return;
- modal('传播链接文档',`<p><b>${esc(a.name)}</b></p><p>${shops[file.owner].name} · ${file.time}</p><p class="fileName">${I('FileSpreadsheet')} ${esc(file.name)}</p><div id="preview">正在读取表格…</div>`,btn('close','关闭')+btn('fileDownload','下载 Excel','Download','primary',a.id),'wide')
+ const file=mediaFile(a);if(!file)return;
+ modal('传播资料',`<p><b>${esc(a.name)}</b></p><p>${shops[file.owner].name} · ${file.time}</p><p class="fileName">${I('FileSpreadsheet')} ${esc(file.name)}</p><div id="preview">正在读取表格…</div>`,btn('close','关闭')+btn('fileDownload','传播资料下载','Download','primary',a.id),'wide')
  const preview=$('#preview');
  try{
-  const buffer=Uint8Array.from(atob(file.body.split(',')[1]),c=>c.charCodeAt(0)).buffer;
+  const buffer=file.sample?await sampleWorkbook(a).arrayBuffer():Uint8Array.from(atob(file.body.split(',')[1]),c=>c.charCodeAt(0)).buffer;
   const [headers,...rows]=await previewWorkbook(buffer);
   preview.innerHTML='<p>首张表预览 · 最多显示前 10 行数据，完整内容请下载查看。</p>'+table(headers,rows.map(r=>r.map(esc)))
  }catch{preview.textContent='此文件无法在线预览，请下载 Excel 查看。'}
@@ -221,7 +290,7 @@ function saveEvent(a){
  if(!changes.name||changes.start>changes.end)err='请填写活动名称，并检查活动起止日期。';
  else if(ids.some(i=>shops[i].region!==shops[owner].region))err='请在主担店所在大区内选择专营店。';
  else if(a?.seed&&(a.start!==changes.start||a.end!==changes.end||a.ids.some(i=>!ids.includes(i))))err='已有留资记录的演示活动需保留原活动时间和原有门店。';
- else if(a&&a.owner!==owner&&read('media'+a.id,null))err='该活动已提交传播文档，请保留原主担店。';
+ else if(a&&a.owner!==owner&&read('media'+a.id,null))err='该活动已提交传播资料，请保留原主担店。';
  if(err)return $('#error').textContent=err;
  const next=a?campaigns.map(x=>x.id===a.id?{...x,...changes}:x):[{...changes,id:campaigns[0].id+1,created:snapshot},...campaigns];
  if(save('events',next)){campaigns=next;regen();close();q={};pn=1;render();toast('活动已保存')}
@@ -278,19 +347,25 @@ function action(k,v){
  case 'upload':return upload(a);
  case 'submit':return submit(a);
  case 'file':return showFile(a);
- case 'fileDownload':{const f=read('media'+a.id,null),el=document.createElement('a');el.href=f.body;el.download=f.name;el.click();return}
+ case 'fileDownload':{
+  const f=mediaFile(a);
+  if(!f)return toast('该活动暂未上传传播资料');
+  if(f.sample)return download(sampleWorkbook(a),f.name);
+  const el=document.createElement('a');el.href=f.body;el.download=f.name;el.click();return
+ }
  case 'create':return editor();
  case 'edit':return editor(a);
  case 'save':return saveEvent(a);
  case 'copy':return navigator.clipboard?.writeText(url(a)).then(()=>toast('已复制活动演示链接')).catch(()=>prompt('复制活动链接',url(a)))??prompt('复制活动链接',url(a));
  case 'qr':return qr(a);
  case 'png':{const el=document.createElement('a');el.href=$('#modal img').src;el.download=a.name+'.png';el.click();return}
- case 'rules':return modal('统计口径',`<h3>活动数据</h3><p>活动时间按日期区间相交筛选。专营店多选时仅统计所选门店的留资。指定锁单时间后，仅保留在该区间内锁单的记录及所属活动，起止日均包含在内。</p><p>活动锁单量取当前筛选结果中已锁单的记录数。有效率 = 有效线索量 ÷ 线索量，锁单率 = 活动锁单量 ÷ 有效线索量。</p><h3>门店全渠道锁单量</h3><p>仅按区域、城市、专营店、锁单时间统计。包括所有区域活动及其他渠道，不能与活动锁单量相加。未选锁单时间时汇总全部演示日期。</p><h3>数据范围</h3><p>截至 2026-12-24 的模拟数据。折线展示各指标最后一条记录所在日及此前 13 天的每日数量。导出覆盖当前查询的全部分页。</p>`)
+ case 'rules':return modal('统计口径',`<h3>活动数据</h3><p>活动时间按日期区间相交筛选。可在活动明细中按专营店筛选。指定锁单时间后，仅保留在该区间内锁单的记录及所属活动，起止日均包含在内。</p><p>活动锁单量取当前筛选结果中已锁单的记录数。有效率 = 有效线索量 ÷ 线索量，锁单率 = 活动锁单量 ÷ 有效线索量。</p><h3>门店全渠道锁单量</h3><p>看板显示所选锁单时间内全部门店的锁单量。点击「按门店查看」可按区域、城市和专营店筛选。包括所有区域活动及其他渠道，不能与活动锁单量相加。未选锁单时间时汇总全部演示日期。</p><h3>数据范围</h3><p>截至 2026-12-24 的模拟数据。导出覆盖当前查询的全部分页。</p>`)
  }
  render()
 }
 document.addEventListener('click',e=>{
  const el=e.target.closest('[data-do]');if(el)action(el.dataset.do,el.dataset.value);
+ if($('#storeChoices')&&!$('#storeChoices').hidden&&!e.target.closest('.searchStores'))openStoreList(false);
  if($('#shops')&&!e.target.closest('#shops'))$('#shops').open=false;
  if(e.target===$('#modal')&&!e.target.closest('section,header,footer'))close()
 });
@@ -302,7 +377,7 @@ document.addEventListener('change',e=>{
 document.addEventListener('submit',e=>{
  e.preventDefault();if(e.target.id!=='filter')return;
  const f=new FormData(e.target),next=Object.fromEntries([...f].map(([k,v])=>[k,v.trim()]));
- next.stores=f.getAll('stores').map(Number);
+ next.stores=next.storeTerm?[]:f.getAll('stores').map(Number);
  for(const k of ['a','r','l'])if(next[k+1]&&next[k+2]&&next[k+1]>next[k+2])return toast('开始日期不能晚于结束日期');
  q=next;pn=1;render()
 });
