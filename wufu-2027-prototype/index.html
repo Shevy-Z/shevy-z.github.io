@@ -92,6 +92,7 @@
     .action-dock { position: absolute; inset: auto 0 0; z-index: 20; padding: 9px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,248,233,.98); border-top: 1px solid var(--line); box-shadow: 0 -6px 24px rgba(94,32,22,.12); }
     .action-dock[hidden] { display: none; }
     .action-dock > button { display: block; width: min(100%, 728px); margin-inline: auto; }
+    .action-dock [data-action="light-card"]:disabled { background: #f4e5d4; border: 1px solid #e4c6a9; color: #744934; }
     .h5-app.has-dock .view { padding-bottom: calc(83px + var(--dock-extra, 0px) + env(safe-area-inset-bottom)); }
     .h5-app.has-dock { scroll-padding-bottom: calc(78px + var(--dock-extra, 0px) + env(safe-area-inset-bottom)); }
     .h5-app.has-service-dock { --dock-extra: 51px; }
@@ -102,17 +103,10 @@
     .status-pill { display: inline-flex; align-items: center; border-radius: 99px; padding: 4px 8px; font-size: 10px; background: #f5e9d5; color: #886d60; white-space: nowrap; }
     .status-pill.on { background: #e6f2e8; color: var(--green); }
     .status-pill.red { background: #ffe5dd; color: var(--red-deep); }
-    .card-muted { --card-fill: #e6e3df; }
-    .card-muted.fu-card, .card-muted .schedule-dot, .card-muted.ring-fu { color: #514d49; }
-    .card-muted.fu-card { border-color: #ccc6bf; box-shadow: none; }
-    .card-muted.fu-card:hover { border-color: #80756b; }
-    .card-muted .fu-card-date, .card-muted .status-pill, .card-muted .mini-date, .card-muted p { color: #615952; }
-    .card-muted .status-pill { background: #f6f3ef; }
-    .card-muted.card-hero h1 { color: #514d49; }
-    .card-muted.ring-fu { border-color: #f5efe9; }
+    .card-pending { --card-overlay: linear-gradient(155deg, rgba(255,249,236,.52), rgba(255,249,236,.36)); }
     .schedule { display: grid; gap: 8px; }
     .schedule-item { display: grid; grid-template-columns: 43px 1fr auto; align-items: center; gap: 10px; padding: 10px; border-radius: 12px; background: #fff8ec; text-align: left; color: var(--ink); }
-    .schedule-dot { width: 39px; height: 39px; border-radius: 12px; display: grid; place-items: center; background: var(--card-fill, var(--card)); color: #7e221c; font-family: "KaiTi", serif; font-weight: 900; font-size: 21px; }
+    .schedule-dot { width: 39px; height: 39px; border-radius: 12px; display: grid; place-items: center; background: var(--card-overlay, none), var(--card); color: #7e221c; font-family: "KaiTi", serif; font-weight: 900; font-size: 21px; }
     .schedule-item strong { display: block; font-size: 13px; }
     .schedule-item small { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
     .schedule-date { color: var(--red-deep); font-size: 10px; }
@@ -161,7 +155,7 @@
     .home-view .section-title h2 { font-size: 17px; }
     .home-view .section-title span { font-size: 11px; color: #705044; }
     .fu-grid { flex: 1 0 auto; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: clamp(4px,1.3cqw,6px); }
-    .fu-card { display: grid; justify-items: center; align-content: center; gap: clamp(4px,1dvh,8px); min-height: clamp(92px,18dvh,150px); min-width: 0; border-radius: 11px; padding: 6px 1px; background: linear-gradient(150deg,rgba(255,255,255,.28),transparent 80%),var(--card-fill, var(--card)); color: #64231d; border: 1px solid rgba(139,70,40,.2); box-shadow: 0 6px 18px rgba(100,40,20,.08); line-height: 1.1; }
+    .fu-card { display: grid; justify-items: center; align-content: center; gap: clamp(4px,1dvh,8px); min-height: clamp(92px,18dvh,150px); min-width: 0; border-radius: 11px; padding: 6px 1px; background: var(--card-overlay, none), linear-gradient(150deg,rgba(255,255,255,.28),transparent 80%), var(--card); color: #64231d; border: 1px solid rgba(139,70,40,.2); box-shadow: 0 6px 18px rgba(100,40,20,.08); line-height: 1.1; }
     .fu-card:hover { border-color: #a65825; }
     .fu-card.lit { border-color: #a65825; box-shadow: inset 0 0 0 1px #a65825; }
     .fu-card-mark { width: clamp(30px,11cqw,47px); aspect-ratio: 1; border: 1px solid rgba(255,255,255,.55); border-radius: 23%; display: grid; place-items: center; background: rgba(255,255,255,.38); font: 900 clamp(21px,7.5cqw,33px)/1 "STKaiti", "KaiTi", serif; }
@@ -177,12 +171,13 @@
     .final-banner .final-go { flex: none; padding: 7px 9px; border-radius: 9px; background: var(--gold); color: var(--red-deep); font-weight: 800; font-size: 12px; }
     .home-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
     .home-actions button { min-height: 44px; padding: 8px 5px; border-radius: 12px; background: #fffdf7; color: var(--red-deep); border: 1px solid var(--line); font-weight: 700; font-size: 14px; }
-    .card-hero { margin: 5px 16px 13px; min-height: 158px; padding: 20px; border-radius: 22px; background: var(--card-fill, var(--card)); position: relative; overflow: hidden; box-shadow: var(--shadow); }
+    .card-hero { margin: 5px 16px 13px; min-height: 158px; padding: 20px; border-radius: 22px; background: var(--card-overlay, none), var(--card); position: relative; overflow: hidden; box-shadow: var(--shadow); }
     .card-hero::after { content: "福"; position: absolute; right: 8px; top: -25px; font-family: "STKaiti", "KaiTi", serif; font-size: 160px; color: rgba(255,255,255,.33); transform: rotate(8deg); }
     .card-hero-content { position: relative; z-index: 2; max-width: 230px; }
     .card-hero h1 { margin: 10px 0 6px; font-family: "STKaiti", "KaiTi", serif; font-size: 34px; color: #681f19; }
     .card-hero p { margin: 0; color: #7f493b; font-size: 12px; line-height: 1.65; }
-    .card-hero .mini-date { font-size: 10px; color: #8f5f4d; }
+    .card-hero .mini-date { font-size: 10px; color: #714637; }
+    .card-pending .status-pill { background: #fffaf1; color: #6b4434; box-shadow: inset 0 0 0 1px rgba(141,78,49,.24); }
     .segmented { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 12px; background: #f1e6d6; margin-bottom: 12px; }
     .segmented button { padding: 8px; border-radius: 9px; background: transparent; color: var(--muted); font-size: 12px; }
     .segmented button.active { background: #fff; color: var(--red-deep); font-weight: 700; box-shadow: 0 2px 8px rgba(90,40,20,.08); }
@@ -252,7 +247,7 @@
     .final-stage h1 { margin: 13px 0 5px; font-family: "KaiTi", serif; font-size: 31px; }
     .final-stage > p { margin: 0; font-size: 11px; opacity: .8; }
     .five-ring { height: 214px; position: relative; margin: 6px auto 0; max-width: 290px; }
-    .ring-fu { position: absolute; width: 52px; height: 52px; border-radius: 15px; background: var(--card-fill, var(--card)); color: #7a231c; display: grid; place-items: center; font-family: "KaiTi", serif; font-size: 25px; font-weight: 900; border: 2px solid #ffe4a2; box-shadow: 0 6px 15px rgba(60,0,0,.18); transition: all .6s ease; z-index: 2; }
+    .ring-fu { position: absolute; width: 52px; height: 52px; border-radius: 15px; background: var(--card-overlay, none), var(--card); color: #7a231c; display: grid; place-items: center; font-family: "KaiTi", serif; font-size: 25px; font-weight: 900; border: 2px solid #ffe4a2; box-shadow: 0 6px 15px rgba(60,0,0,.18); transition: all .6s ease; z-index: 2; }
     .ring-fu:nth-child(1) { left: 10px; top: 75px; }
     .ring-fu:nth-child(2) { left: 62px; top: 15px; }
     .ring-fu:nth-child(3) { right: 62px; top: 15px; }
@@ -534,7 +529,7 @@
     function litCount() { return cardDefs.filter(c => state.cards[c.id].lit).length; }
     function allLit() { return litCount() === 5; }
     function esc(text) { return String(text).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s])); }
-    function cardAppearance(id) { return state.cards[id].lit ? 'lit' : 'card-muted'; }
+    function cardAppearance(id) { return state.cards[id].lit ? 'lit' : 'card-pending'; }
 
     function topbar(title, options = {}) {
       const light = options.light ? ' light' : '';
