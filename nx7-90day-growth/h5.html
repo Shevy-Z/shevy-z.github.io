@@ -120,10 +120,11 @@
             <li><strong>任务达标判定分以下方式：</strong>
               <ol>
                 <li><strong>系统自动判定</strong>（认证、资料完善、视频完播、问卷提交）：以后台记录为准，挂机、挂后台、拖进度条、静音刷时长、乱答刷答不计为有效完成；</li>
-                <li data-rule-version="1" hidden><strong>车联网数据回传</strong>（首次充电/加油、智驾体验、远程开空调、哨兵模式设置、7天无急加急转等）：以车联网平台或行车管家回传记录为准，数据回传可能受车辆状态、网络信号影响存在延迟，一般<em>【？】</em>个工作日内同步；记录未回传的，可检查车辆联网后重新操作，再联系客服核实补录；</li>
-                <li data-rule-version="1" hidden><strong>凭证审核</strong>（车机基础设置照片）：上传清晰可辨的车机设置界面照片，格式限 JPG / PNG / WebP、不超过 3MB，主办方<em>【7】</em>个工作日内审核；照片模糊、与任务无关、使用网图或重复凭证、篡改拼接的不予通过，可在活动期内按提示补交<em>【1】</em>次；</li>
+                <li data-rule-version="1" hidden><strong>车联网数据回传</strong>（首次充电/加油、智驾体验、远程开空调、哨兵模式设置等）：以车联网平台或行车管家回传记录为准，数据回传可能受车辆状态、网络信号影响存在延迟，一般<em>【？】</em>个工作日内同步；记录未回传的，可检查车辆联网后重新操作，再联系客服核实补录；</li>
+                <li data-rule-version="1" hidden><strong>凭证审核</strong>适用于座舱基础设置、能耗挑战周 · 平均电耗达标、驾驶行为得分≥95分、驾驶辅助学习、组合驾驶辅助体验 等要求上传图片的任务。请按任务指引上传清晰的照片或截图，格式限 JPG / PNG / WebP、不超过 3MB，主办方<em>【7】</em>个工作日内审核；照片模糊、与任务无关、使用网图或重复凭证、篡改拼接的不予通过，可在活动期内按提示补交<em>【1】</em>次；</li>
                 <li data-rule-version="2"><strong>车联网数据回传</strong>仅适用于任务说明中标明按回传记录判定的任务。数据回传可能受车辆状态、网络信号影响存在延迟，一般<em>【？】</em>个工作日内同步。记录未回传的，可检查车辆联网后重新操作，再联系客服核实补录。</li>
-                <li data-rule-version="2"><strong>凭证审核</strong>适用于座舱基础设置、补能打卡、遥控泊车、远程开空调、远程解锁、开启哨兵模式、安全得分前 20% 等要求上传图片的任务。请按任务指引上传清晰的照片或截图，格式限 JPG / PNG / WebP、不超过 3MB，主办方<em>【7】</em>个工作日内审核。照片模糊、与任务无关、使用网图或重复凭证、篡改拼接的不予通过，可在活动期内按提示补交<em>【1】</em>次。</li>
+                <li data-rule-version="2"><strong>凭证审核</strong>适用于座舱基础设置、补能打卡、遥控泊车、远程开空调、远程解锁、开启哨兵模式、能耗挑战周 · 平均电耗达标、驾驶行为得分≥95分、驾驶辅助学习、组合驾驶辅助体验 等要求上传图片的任务。请按任务指引上传清晰的照片或截图，格式限 JPG / PNG / WebP、不超过 3MB，主办方<em>【7】</em>个工作日内审核。照片模糊、与任务无关、使用网图或重复凭证、篡改拼接的不予通过，可在活动期内按提示补交<em>【1】</em>次。</li>
+                <li><strong>社区任务</strong>「攻略投稿」以投稿内容通过社区审核为准，「功能探索 UGC内容精选」以帖子被标记为精选为准。「达人认证」在 60 天内发帖至少 5 篇后达标。以上任务均无需在活动页上传图片。</li>
                 <li><strong>电话回访：</strong>官方号码在<em>【？:00—？:00】</em>外呼，接通后客服会先告知来电目的；是否接听、是否配合由用户自主决定，拒接则视为回访不成功，不影响其他权益，明确不愿再接的不再外呼；为保证通话质量，通话可能录音；</li>
               </ol>
             </li>
@@ -160,14 +161,8 @@
       <h3>达标条件</h3>
       <p id="h5GuideCondition"></p>
       <div id="h5GuideDeadline"></div>
-      <section id="h5GuideRaceStep" aria-labelledby="h5GuideRaceTitle" hidden>
-        <h3 id="h5GuideRaceTitle"></h3>
-        <div class="h5-guide-actions" id="h5GuideRaceActions"></div>
-        <p class="h5-guide-notice" id="h5GuideRaceNotice" role="status" hidden></p>
-      </section>
       <p class="h5-guide-notice" id="h5GuideNotice" role="status" hidden></p>
       <form class="review-form h5-guide-proof-form" id="h5GuideProofForm" hidden>
-        <h3 id="h5GuideProofStep" hidden>第二步 · 上传凭证</h3>
         <label>上传图片<input name="image" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="h5GuideProofHint"></label>
         <p id="h5GuideProofHint" class="h5-guide-proof-hint">支持 JPG、PNG 或 WebP，最大 3 MB。</p>
         <p class="form-error" role="alert" hidden></p>
@@ -192,6 +187,6 @@
     </div>
   </div>
   <div class="toast" id="toast" role="status"></div>
-  <script src="./app.js?v=33"></script>
+  <script src="./app.js?v=34"></script>
 </body>
 </html>
