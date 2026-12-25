@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#a91420">
   <title>新春集五福H5交互原型</title>
+  <link rel="stylesheet" href="./fu-card-patterns.css">
   <style>
     :root {
       --red: #c9272c;
@@ -167,10 +168,35 @@
     .card-opacity-control output { font-weight: 800; font-variant-numeric: tabular-nums; }
     .card-opacity-control input { grid-column: 1 / -1; width: 100%; height: 28px; margin: 0; accent-color: var(--red-deep); }
     .fu-grid { flex: 1 0 auto; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: clamp(4px,1.3cqw,6px); }
-    .fu-card { display: grid; justify-items: center; align-content: center; gap: clamp(4px,1dvh,8px); min-height: clamp(92px,18dvh,150px); min-width: 0; border-radius: 11px; padding: 6px 1px; background: var(--card-overlay, none), linear-gradient(150deg,rgba(255,255,255,.28),transparent 80%), var(--card); color: #64231d; border: 1px solid rgba(139,70,40,.2); box-shadow: 0 6px 18px rgba(100,40,20,.08); line-height: 1.1; }
+    .fu-card {
+      position: relative;
+      display: grid;
+      justify-items: center;
+      align-content: end;
+      gap: clamp(2px,.55dvh,5px);
+      min-height: clamp(104px,18dvh,150px);
+      min-width: 0;
+      padding: 6px 1px 8px;
+      border: 1px solid rgba(139,70,40,.2);
+      border-radius: 11px;
+      background-color: var(--card);
+      background-image: var(--card-overlay, none), linear-gradient(180deg, transparent 42%, color-mix(in srgb, var(--card) 87%, transparent) 70%, transparent 110%), var(--fu-card-art, none);
+      background-size: auto, auto, 500% 100%;
+      background-position: center, center, var(--pattern-x) center;
+      background-repeat: no-repeat;
+      color: #64231d;
+      box-shadow: 0 6px 18px rgba(100,40,20,.08);
+      line-height: 1.1;
+    }
     .fu-card:hover { border-color: #a65825; }
     .fu-card.lit { border-color: #a65825; box-shadow: inset 0 0 0 1px #a65825; }
-    .fu-card-mark { width: clamp(30px,11cqw,47px); aspect-ratio: 1; border: 1px solid rgba(255,255,255,.55); border-radius: 23%; display: grid; place-items: center; background: rgba(255,255,255,.38); font: 900 clamp(21px,7.5cqw,33px)/1 "STKaiti", "KaiTi", serif; }
+    .fu-card-mark {
+      position: absolute;
+      inset: 50% auto auto 50%;
+      transform: translate(-50%,-50%);
+      font: 900 clamp(25px,12cqw,48px)/1 "STKaiti", "KaiTi", serif;
+      text-shadow: 0 1px 1px #fff4da;
+    }
     .fu-card-name { font-size: clamp(13px,3.8cqw,16px); font-weight: 800; white-space: nowrap; }
     .fu-card-date { color: #653b2e; font-size: 11px; white-space: nowrap; }
     .fu-card .status-pill { padding: 3px; font-size: 10px; color: #644136; background: rgba(255,255,255,.55); }
@@ -265,7 +291,7 @@
     .card-pending .schedule-dot,
     .card-pending .card-hero-content :is(h1, p, .mini-date),
     .ring-fu.card-pending { color: var(--pending-ink); }
-    .card-pending .fu-card-mark { background: rgba(255,255,255,.13); border-color: rgba(255,255,255,.4); }
+    .card-pending .fu-card-mark { text-shadow: 0 1px 2px rgba(44,22,12,.46); }
     .card-hero.card-pending::after { color: rgba(255,255,255,.12); }
     .ring-fu:nth-child(1) { left: 10px; top: 75px; }
     .ring-fu:nth-child(2) { left: 62px; top: 15px; }
@@ -412,7 +438,8 @@
       .home-view .hero h1 { font-size: clamp(25px,8.5cqw,34px); }
       .home-view .hero-seal { width: clamp(62px,18cqw,81px); font-size: clamp(38px,12cqw,55px); }
       .home-content { gap: 7px; padding-block: 8px calc(8px + env(safe-area-inset-bottom)); }
-      .fu-card { min-height: 92px; gap: 4px; }
+      .fu-card { min-height: 104px; gap: 3px; padding-bottom: 6px; }
+      .fu-card-mark { top: 40%; font-size: clamp(23px,7.4cqw,32px); }
     }
     @media (max-height: 760px) {
       .preheat-view .schedule { grid-template-columns: repeat(5,minmax(0,1fr)); }
@@ -647,10 +674,10 @@
             </details>
             <span>演示均已开放</span>
           </div>
-          <div class="fu-grid">${cardDefs.map(c => {
+          <div class="fu-grid">${cardDefs.map((c, index) => {
             const s = state.cards[c.id];
             const status = !s.lit ? '待点亮' : s.redUsed ? '已点亮' : '红包待开';
-            return `<button type="button" class="fu-card ${cardAppearance(c.id)}" data-nav="${c.id}" style="--card:${c.color}">
+            return `<button type="button" class="fu-card ${cardAppearance(c.id)}" data-nav="${c.id}" style="--card:${c.color};--pattern-x:${index * 25}%">
               <span class="fu-card-mark" aria-hidden="true">${c.char}</span>
               <span class="fu-card-name">${c.name}</span>
               <span class="fu-card-date" title="${c.date}">${c.date.split(' ')[0]}</span>
