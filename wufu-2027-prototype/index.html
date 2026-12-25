@@ -102,9 +102,17 @@
     .status-pill { display: inline-flex; align-items: center; border-radius: 99px; padding: 4px 8px; font-size: 10px; background: #f5e9d5; color: #886d60; white-space: nowrap; }
     .status-pill.on { background: #e6f2e8; color: var(--green); }
     .status-pill.red { background: #ffe5dd; color: var(--red-deep); }
+    .card-muted { --card-fill: #e6e3df; }
+    .card-muted.fu-card, .card-muted .schedule-dot, .card-muted.ring-fu { color: #514d49; }
+    .card-muted.fu-card { border-color: #ccc6bf; box-shadow: none; }
+    .card-muted.fu-card:hover { border-color: #80756b; }
+    .card-muted .fu-card-date, .card-muted .status-pill, .card-muted .mini-date, .card-muted p { color: #615952; }
+    .card-muted .status-pill { background: #f6f3ef; }
+    .card-muted.card-hero h1 { color: #514d49; }
+    .card-muted.ring-fu { border-color: #f5efe9; }
     .schedule { display: grid; gap: 8px; }
     .schedule-item { display: grid; grid-template-columns: 43px 1fr auto; align-items: center; gap: 10px; padding: 10px; border-radius: 12px; background: #fff8ec; text-align: left; color: var(--ink); }
-    .schedule-dot { width: 39px; height: 39px; border-radius: 12px; display: grid; place-items: center; background: var(--card, #f5d1b1); color: #7e221c; font-family: "KaiTi", serif; font-weight: 900; font-size: 21px; }
+    .schedule-dot { width: 39px; height: 39px; border-radius: 12px; display: grid; place-items: center; background: var(--card-fill, var(--card)); color: #7e221c; font-family: "KaiTi", serif; font-weight: 900; font-size: 21px; }
     .schedule-item strong { display: block; font-size: 13px; }
     .schedule-item small { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
     .schedule-date { color: var(--red-deep); font-size: 10px; }
@@ -153,7 +161,7 @@
     .home-view .section-title h2 { font-size: 17px; }
     .home-view .section-title span { font-size: 11px; color: #705044; }
     .fu-grid { flex: 1 0 auto; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: clamp(4px,1.3cqw,6px); }
-    .fu-card { display: grid; justify-items: center; align-content: center; gap: clamp(4px,1dvh,8px); min-height: clamp(92px,18dvh,150px); min-width: 0; border-radius: 11px; padding: 6px 1px; background: linear-gradient(150deg,rgba(255,255,255,.28),transparent 80%),var(--card); color: #64231d; border: 1px solid rgba(139,70,40,.2); box-shadow: 0 6px 18px rgba(100,40,20,.08); line-height: 1.1; }
+    .fu-card { display: grid; justify-items: center; align-content: center; gap: clamp(4px,1dvh,8px); min-height: clamp(92px,18dvh,150px); min-width: 0; border-radius: 11px; padding: 6px 1px; background: linear-gradient(150deg,rgba(255,255,255,.28),transparent 80%),var(--card-fill, var(--card)); color: #64231d; border: 1px solid rgba(139,70,40,.2); box-shadow: 0 6px 18px rgba(100,40,20,.08); line-height: 1.1; }
     .fu-card:hover { border-color: #a65825; }
     .fu-card.lit { border-color: #a65825; box-shadow: inset 0 0 0 1px #a65825; }
     .fu-card-mark { width: clamp(30px,11cqw,47px); aspect-ratio: 1; border: 1px solid rgba(255,255,255,.55); border-radius: 23%; display: grid; place-items: center; background: rgba(255,255,255,.38); font: 900 clamp(21px,7.5cqw,33px)/1 "STKaiti", "KaiTi", serif; }
@@ -169,7 +177,7 @@
     .final-banner .final-go { flex: none; padding: 7px 9px; border-radius: 9px; background: var(--gold); color: var(--red-deep); font-weight: 800; font-size: 12px; }
     .home-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
     .home-actions button { min-height: 44px; padding: 8px 5px; border-radius: 12px; background: #fffdf7; color: var(--red-deep); border: 1px solid var(--line); font-weight: 700; font-size: 14px; }
-    .card-hero { margin: 5px 16px 13px; min-height: 158px; padding: 20px; border-radius: 22px; background: var(--card); position: relative; overflow: hidden; box-shadow: var(--shadow); }
+    .card-hero { margin: 5px 16px 13px; min-height: 158px; padding: 20px; border-radius: 22px; background: var(--card-fill, var(--card)); position: relative; overflow: hidden; box-shadow: var(--shadow); }
     .card-hero::after { content: "福"; position: absolute; right: 8px; top: -25px; font-family: "STKaiti", "KaiTi", serif; font-size: 160px; color: rgba(255,255,255,.33); transform: rotate(8deg); }
     .card-hero-content { position: relative; z-index: 2; max-width: 230px; }
     .card-hero h1 { margin: 10px 0 6px; font-family: "STKaiti", "KaiTi", serif; font-size: 34px; color: #681f19; }
@@ -193,11 +201,18 @@
     .coupon-reveal::before, .coupon-reveal::after { content: ""; position: absolute; width: 22px; height: 22px; background: var(--paper); border-radius: 50%; top: calc(50% - 11px); }
     .coupon-reveal::before { left: -11px; }
     .coupon-reveal::after { right: -11px; }
-    .coupon-reveal .big { display: block; font-family: Georgia, serif; font-size: 48px; font-weight: 900; color: var(--gold); line-height: 1.1; }
     .coupon-reveal strong { display: block; font-size: 18px; margin-top: 5px; }
     .coupon-reveal .card-status-arrow { margin-inline-start: 5px; font-size: 1.15em; }
     .coupon-reveal small { display: block; margin-top: 9px; font-size: 11px; opacity: .8; }
     .coupon-reveal .cover-fu { display: block; font-family: "KaiTi", serif; font-size: 45px; color: var(--gold); }
+    .pickup-panel .panel-title { margin-bottom: 5px; }
+    .pickup-intro { margin: 0; color: #6b4c42; font-size: 13px; line-height: 1.6; }
+    .pickup-steps { list-style: none; margin: 13px 0; padding: 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+    .pickup-steps li { padding: 8px 6px; border: 1px solid #c8dcd5; border-radius: 10px; background: #f3faf7; }
+    .pickup-steps span { display: block; font-size: 12px; font-weight: 800; color: #28634f; }
+    .pickup-steps strong { display: block; margin-block: 5px 3px; font-size: 12px; }
+    .pickup-steps small { display: block; color: #514f46; font-size: 11px; line-height: 1.5; }
+    .pickup-note { margin: 0; color: #28634f; font-size: 12px; font-weight: 700; text-align: center; }
     .mini-card { padding: 13px; border-radius: 13px; background: #fff7e9; border: 1px solid var(--line); }
     .mini-card + .mini-card { margin-top: 9px; }
     .mini-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
@@ -237,7 +252,7 @@
     .final-stage h1 { margin: 13px 0 5px; font-family: "KaiTi", serif; font-size: 31px; }
     .final-stage > p { margin: 0; font-size: 11px; opacity: .8; }
     .five-ring { height: 214px; position: relative; margin: 6px auto 0; max-width: 290px; }
-    .ring-fu { position: absolute; width: 52px; height: 52px; border-radius: 15px; background: var(--card); color: #7a231c; display: grid; place-items: center; font-family: "KaiTi", serif; font-size: 25px; font-weight: 900; border: 2px solid #ffe4a2; box-shadow: 0 6px 15px rgba(60,0,0,.18); transition: all .6s ease; z-index: 2; }
+    .ring-fu { position: absolute; width: 52px; height: 52px; border-radius: 15px; background: var(--card-fill, var(--card)); color: #7a231c; display: grid; place-items: center; font-family: "KaiTi", serif; font-size: 25px; font-weight: 900; border: 2px solid #ffe4a2; box-shadow: 0 6px 15px rgba(60,0,0,.18); transition: all .6s ease; z-index: 2; }
     .ring-fu:nth-child(1) { left: 10px; top: 75px; }
     .ring-fu:nth-child(2) { left: 62px; top: 15px; }
     .ring-fu:nth-child(3) { right: 62px; top: 15px; }
@@ -319,6 +334,15 @@
     .prize-item strong { display: block; font-size: 12px; }
     .prize-item small { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; }
     .prize-item button { background: #fff5e3; color: var(--red-deep); border: 1px solid #e5c58f; border-radius: 8px; padding: 6px 8px; font-size: 10px; }
+    .payout-card { display: grid; gap: 9px; margin-bottom: 9px; background: #fff8ea; }
+    .payout-card p { margin: 0; color: #685045; font-size: 12px; }
+    .payout-modal { text-align: left; }
+    .payout-modal h2 { padding-inline-end: 24px; }
+    .payout-form { display: grid; gap: 8px; margin-top: 12px; }
+    .payout-vin { display: flex; align-items: center; justify-content: space-between; gap: 7px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 9px; background: #fff2dc; font-size: 13px; }
+    .payout-form label { margin-top: 4px; font-size: 14px; font-weight: 700; }
+    .payout-form input { width: 100%; min-height: 42px; min-width: 0; padding: 8px 10px; border: 1px solid #b69371; border-radius: 8px; background: #fff; color: var(--ink); }
+    .payout-form input:focus-visible { outline: 2px solid #31745a; outline-offset: 2px; }
     .empty { padding: 45px 20px; text-align: center; color: var(--muted); }
     .empty .empty-fu { width: 72px; height: 72px; margin: 0 auto 14px; border-radius: 50%; background: #f3e4cc; color: #c59764; display: grid; place-items: center; font-family: "KaiTi", serif; font-size: 38px; }
     .empty strong { display: block; color: #785b4d; font-size: 14px; }
@@ -490,7 +514,7 @@
       return {
         page: 'home', reminderChannel: initialChannel, subscribed: false, music: false, vehicle: 'oil',
         cards, checks: [false, false, false, false], savingRevealed: false,
-        coupon4: false, eligible: true, targetedCoupon: false,
+        payoutCard: '',
         quiz: { index: 0, selected: null, correct: 0 },
         huanxinScene: '', composed: false, finalOpened: false,
         invited: 0, inviteUsed: 0, points: 0, prizes: []
@@ -510,6 +534,7 @@
     function litCount() { return cardDefs.filter(c => state.cards[c.id].lit).length; }
     function allLit() { return litCount() === 5; }
     function esc(text) { return String(text).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s])); }
+    function cardAppearance(id) { return state.cards[id].lit ? 'lit' : 'card-muted'; }
 
     function topbar(title, options = {}) {
       const light = options.light ? ' light' : '';
@@ -531,7 +556,7 @@
       const card = state.cards[id];
       return `<section class="view" style="--card:${def.color}">
         ${topbar(def.name, { back: true, light: true })}
-        <div class="card-hero">
+        <div class="card-hero ${cardAppearance(id)}">
           <div class="card-hero-content">
             <span class="mini-date">${def.date} 开放</span>
             <h1>${def.name}</h1>
@@ -570,7 +595,7 @@
             <div class="panel-title"><h2>五福分批到</h2><span>点击查看预告</span></div>
             <div class="schedule">${cardDefs.map(c => {
               const [day, hour] = c.date.split(' ');
-              return `<button type="button" class="schedule-item" data-nav="${c.id}" style="--card:${c.color}" title="${c.blessing}">
+              return `<button type="button" class="schedule-item ${cardAppearance(c.id)}" data-nav="${c.id}" style="--card:${c.color}" title="${c.blessing}">
                 <span class="schedule-dot" aria-hidden="true">${c.char}</span><span><strong>${c.name}</strong><small>${c.blessing}</small></span>
                 <span class="schedule-date"><span>${day}</span> <span>${hour}</span></span>
               </button>`;
@@ -600,7 +625,7 @@
           <div class="fu-grid">${cardDefs.map(c => {
             const s = state.cards[c.id];
             const status = !s.lit ? '待点亮' : s.redUsed ? '已点亮' : '红包待开';
-            return `<button type="button" class="fu-card ${s.lit ? 'lit' : ''}" data-nav="${c.id}" style="--card:${c.color}">
+            return `<button type="button" class="fu-card ${cardAppearance(c.id)}" data-nav="${c.id}" style="--card:${c.color}">
               <span class="fu-card-mark" aria-hidden="true">${c.char}</span>
               <span class="fu-card-name">${c.name}</span>
               <span class="fu-card-date" title="${c.date}">${c.date.split(' ')[0]}</span>
@@ -635,16 +660,22 @@
     }
 
     function renderShengqian() {
+      const reveal = state.savingRevealed
+        ? '<div class="coupon-reveal"><span class="cover-fu" aria-hidden="true">省</span><strong>上门取送车新春权益</strong><small>预约上门取送，足不出户安排保养维修</small></div>'
+        : '<button type="button" class="coupon-reveal" data-action="reveal-saving"><span class="cover-fu" aria-hidden="true">省</span><strong>点我揭晓省心福礼<span class="card-status-arrow" aria-hidden="true">›</span></strong><small>把麻烦留给我们，把团圆留给你</small></button>';
       const body = `<div class="panel">
-        <div class="panel-title"><h2>新春省心权益</h2><span>点卡揭晓</span></div>
-        <button type="button" class="coupon-reveal" data-action="reveal-saving">
-          ${state.savingRevealed ? '<span class="big">4折</span><strong>上门取送车新春权益</strong><small>单程低至24元起 · 具体以券详情为准</small>' : '<span class="cover-fu">省</span><strong>点我揭晓省心福礼<span class="card-status-arrow" aria-hidden="true">›</span></strong><small>把麻烦留给我们，把团圆留给你</small>'}
-        </button>
+        <div class="panel-title"><h2>新春省心权益</h2><span>${state.savingRevealed ? '已揭晓' : '点卡揭晓'}</span></div>
+        ${reveal}
       </div>
-      <div class="panel">
-        <div class="mini-card"><div class="mini-card-head"><h3>上门取送车4折券</h3><span class="status-pill ${state.coupon4 ? 'on' : 'red'}">${state.coupon4 ? '已领取' : '可领取'}</span></div><p>适用门店、里程、有效期及积分抵扣规则以券详情为准。</p><button type="button" class="text-btn" data-action="claim-coupon">${state.coupon4 ? '已领取 · 去使用' : '领取4折券'}</button></div>
-        ${state.eligible ? `<div class="mini-card"><div class="mini-card-head"><h3>20km免费上门取送车券</h3><span class="status-pill red">定向权益</span></div><p>已通过原型资格校验。抽券机会、库存及适用条件以正式配置为准。</p><button type="button" class="text-btn" data-action="targeted-draw">${state.targetedCoupon ? '已获得演示卡券' : '抽取定向免费券'}</button></div>` : '<div class="mini-card"><h3>更多省心服务</h3><p>当前账号不展示定向免费券抽取入口，仍可使用上方通用权益。</p></div>'}
-        <div class="demo-panel">原型资格状态：<button type="button" data-action="set-eligible" data-value="yes">符合</button><button type="button" data-action="set-eligible" data-value="no">不符合</button></div>
+      <div class="panel pickup-panel">
+        <div class="panel-title"><h2>上门取送车</h2></div>
+        <p class="pickup-intro">足不出户安排保养维修，省去往返门店和现场等候的时间。</p>
+        <ol class="pickup-steps" aria-label="服务流程">
+          <li><span aria-hidden="true">01</span><strong>线上预约</strong><small>选择服务时间与车辆交接地点</small></li>
+          <li><span aria-hidden="true">02</span><strong>上门取车</strong><small>工作人员上门交接，将车辆送到门店</small></li>
+          <li><span aria-hidden="true">03</span><strong>完工送回</strong><small>保养或维修完成后，按约定送回车辆</small></li>
+        </ol>
+        <p class="pickup-note">进度可追踪，车辆交接有记录</p>
       </div>`;
       return cardPage('shengqian', body);
     }
@@ -705,22 +736,23 @@
         <button type="button" class="scene-option ${state.huanxinScene === 'rest' ? 'selected' : ''}" data-action="select-scene" data-value="rest"><span class="scene-icon">歇</span><strong>出游久停</strong><small>车辆停放一段时间后</small></button>
         <button type="button" class="scene-option ${state.huanxinScene === 'busy' ? 'selected' : ''}" data-action="select-scene" data-value="busy"><span class="scene-icon">行</span><strong>过年高频用车</strong><small>长途、载货、走亲访友后</small></button>
       </div>${current ? `<div class="scene-detail"><strong>${current.title} · 返程关怀清单</strong><ul>${current.items.map(i => `<li>${i}</li>`).join('')}</ul></div>` : ''}</div>
-      <div class="panel"><div class="panel-title"><h3>返程焕新服务</h3><span>复用省钱福权益</span></div><p class="hint" style="text-align:left;margin:0 0 10px">上门取送车4折权益及定向券资格与省钱福一致，不重复发券。</p><div class="service-grid"><button type="button" data-action="service" data-name="保养建议">查看保养建议</button><button type="button" data-action="service" data-name="预约上门取送车">预约上门取送车</button></div></div>`;
+      <div class="panel"><div class="panel-title"><h3>返程焕新服务</h3></div><p class="hint" style="text-align:left;margin:0 0 10px">可预约上门取送车，服务流程见省钱福。</p><div class="service-grid"><button type="button" data-action="service" data-name="保养建议">查看保养建议</button><button type="button" data-action="service" data-name="预约上门取送车">预约上门取送车</button></div></div>`;
       return cardPage('huanxin', body);
     }
 
     function renderFinal() {
       const count = litCount();
+      const ring = `<div class="five-ring ${state.composed ? 'composed' : ''}">${cardDefs.map(c => `<span class="ring-fu ${cardAppearance(c.id)}" style="--card:${c.color}">${c.char}</span>`).join('')}<div class="final-core">福</div></div>`;
       let center = '';
       if (!allLit()) {
         const missing = cardDefs.filter(c => !state.cards[c.id].lit);
-        center = `<div class="five-ring">${cardDefs.map(c => `<span class="ring-fu" style="--card:${c.color}">${c.char}</span>`).join('')}<div class="final-core">福</div></div><p>还差 ${5 - count} 张福卡，集齐后即可合成</p><div class="missing-list">${missing.map(c => `<button type="button" data-nav="${c.id}">去点亮${c.name}</button>`).join('')}</div>`;
+        center = `${ring}<p>还差 ${5 - count} 张福卡，集齐后即可合成</p><div class="missing-list">${missing.map(c => `<button type="button" data-nav="${c.id}">去点亮${c.name}</button>`).join('')}</div>`;
       } else if (!state.composed) {
-        center = `<div class="five-ring">${cardDefs.map(c => `<span class="ring-fu" style="--card:${c.color}">${c.char}</span>`).join('')}<div class="final-core">福</div></div><p>五份祝福已集齐，点击让它们汇合</p>`;
+        center = `${ring}<p>五份祝福已集齐，点击让它们汇合</p>`;
       } else if (!state.finalOpened) {
-        center = `<div class="five-ring composed">${cardDefs.map(c => `<span class="ring-fu" style="--card:${c.color}">${c.char}</span>`).join('')}<div class="final-core">福</div></div><div class="red-packet">开</div><p>五福临门，新春好礼待开启</p>`;
+        center = `${ring}<div class="red-packet">开</div><p>五福临门，新春好礼待开启</p>`;
       } else {
-        center = `<div class="five-ring composed">${cardDefs.map(c => `<span class="ring-fu" style="--card:${c.color}">${c.char}</span>`).join('')}<div class="final-core">福</div></div><p>限定会员勋章已点亮 · 五福红包已领取</p>`;
+        center = `${ring}<p>限定会员勋章已点亮 · 五福红包已领取</p>`;
       }
       return `<section class="view" style="background:#fff3da">${topbar('五福临门')}
         <div class="final-stage"><span class="hero-kicker">五卡汇聚 · 好运到家</span><h1>${state.finalOpened ? '五福已至，新岁顺遂' : '五福临门'}</h1>${center}</div>
@@ -778,11 +810,18 @@
     }
 
     function renderPrizes() {
+      const cardStatus = state.payoutCard
+        ? `会员卡号已确认${state.payoutCard.length > 4 ? ` · 尾号 ${esc(state.payoutCard.slice(-4))}` : ''}`
+        : '请确认用于接收积分红包的会员卡号。';
       return `<section class="view">${topbar('我的奖品', { back: true, light: true })}<div class="content">
         <div class="points-card"><small>新春活动积分（演示）</small><strong>${state.points}</strong><small>积分明细以正式账户记录为准</small></div>
-        <div class="section-title"><h2>我的福气好礼</h2><span>${state.prizes.length} 项奖励记录</span></div>
+        <div class="section-title"><h2>中奖记录</h2><span>${state.prizes.length} 项奖励记录</span></div>
+        <div class="panel payout-card">
+          <p>${cardStatus}</p>
+          <button type="button" class="secondary-btn" data-action="payout-card">填写积分发放卡号</button>
+        </div>
         <div class="panel">${state.prizes.length === 0 ? '<div class="empty"><div class="empty-fu">福</div><strong>福气正在路上</strong><p>先去点亮一张福卡，<br>新春好礼会在这里等你。</p><button type="button" class="primary-btn" data-nav="home">去集福</button></div>' : state.prizes.map(p => `<div class="prize-item"><span class="prize-icon">${p.icon}</span><span><strong>${esc(p.name)}</strong><small>${esc(p.desc)}</small></span><button type="button" data-action="service" data-name="${esc(p.name)}">${p.type === 'badge' ? '查看' : '去使用'}</button></div>`).join('')}</div>
-        <p class="hint">卡券提供使用入口，实物查看订单与物流，<br>未到账奖励显示处理中，不展示虚假成功。</p>
+        <p class="hint">奖励记录与发放卡号确认均为原型演示。</p>
       </div></section>`;
     }
 
@@ -896,10 +935,32 @@
       toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
     }
 
-    function openModal(html) {
-      modalRoot.innerHTML = `<div class="modal-backdrop" data-action="close-modal"><div class="modal" role="dialog" aria-modal="true" data-modal-panel><button type="button" class="modal-close" data-action="close-modal" aria-label="关闭">×</button>${html}</div></div>`;
+    function openModal(html, titleId) {
+      modalRoot.innerHTML = `<div class="modal-backdrop" data-action="close-modal"><div class="modal" role="dialog" aria-modal="true"${titleId ? ` aria-labelledby="${titleId}"` : ''} data-modal-panel><button type="button" class="modal-close" data-action="close-modal" aria-label="关闭">×</button>${html}</div></div>`;
     }
-    function closeModal() { modalRoot.innerHTML = ''; }
+    function closeModal() {
+      const restorePayoutFocus = modalRoot.querySelector('#payout-form');
+      modalRoot.innerHTML = '';
+      if (restorePayoutFocus) app.querySelector('[data-action="payout-card"]')?.focus({preventScroll: true});
+    }
+
+    function openPayoutCard() {
+      openModal(`<div class="payout-modal">
+        <h2 id="payout-title">确认积分发放卡号</h2>
+        <p>请确认用于接收积分红包的会员卡号。</p>
+        <form id="payout-form" class="payout-form">
+          <div class="payout-vin"><strong>车辆 VIN</strong><span>•••••••••••••2027（示例）</span></div>
+          <label for="payout-number">会员卡号</label>
+          <input id="payout-number" type="text" value="${esc(state.payoutCard)}" maxlength="48" required pattern=".*\\S.*" autocomplete="off" spellcheck="false" aria-describedby="payout-help" placeholder="请输入测试会员卡号">
+          <p id="payout-help">演示期间请使用测试卡号。</p>
+          <div class="button-row">
+            <button type="button" class="secondary-btn" data-action="close-modal">取消</button>
+            <button type="submit" class="primary-btn">确认</button>
+          </div>
+        </form>
+      </div>`, 'payout-title');
+      modalRoot.querySelector('#payout-number').focus({preventScroll: true});
+    }
 
     function closeSubscription() {
       subscriptionRoot.innerHTML = '';
@@ -1003,15 +1064,7 @@
       if (action === 'set-vehicle') { state.vehicle = target.dataset.value; state.checks = [false, false, false, false]; render(); return; }
       if (action === 'toggle-check') { const i = Number(target.dataset.index); state.checks[i] = !state.checks[i]; render(); return; }
       if (action === 'reveal-saving') { state.savingRevealed = true; render(); toast('省心权益已揭晓，愿新一年省时又省心'); return; }
-      if (action === 'set-eligible') { state.eligible = target.dataset.value === 'yes'; render(); return; }
-      if (action === 'claim-coupon') {
-        if (!state.coupon4) { state.coupon4 = true; state.prizes.unshift({ name: '上门取送车4折券', desc: '原型演示卡券 · 以正式券详情为准', icon: '省', type: 'coupon' }); }
-        render(); toast('4折券已放入我的奖品（原型演示）'); return;
-      }
-      if (action === 'targeted-draw') {
-        if (!state.targetedCoupon) { state.targetedCoupon = true; state.prizes.unshift({ name: '20km免费上门取送车券', desc: '定向权益 · 原型演示卡券', icon: '行', type: 'coupon' }); }
-        render(); toast('定向免费券已获得（原型演示）'); return;
-      }
+      if (action === 'payout-card') { openPayoutCard(); return; }
       if (action === 'answer') {
         if (state.quiz.selected !== null) return;
         const i = Number(target.dataset.index);
@@ -1066,11 +1119,21 @@
       if (action === 'reset') { state = freshState(); closeModal(); navigate('home'); toast('全部演示进度已重置'); return; }
     });
 
+    modalRoot.addEventListener('submit', event => {
+      if (event.target.id !== 'payout-form') return;
+      event.preventDefault();
+      state.payoutCard = event.target.querySelector('#payout-number').value.trim();
+      render();
+      closeModal();
+      toast('积分发放卡号已确认');
+    });
+
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && subscriptionRoot.firstElementChild) {
         closeSubscription();
         app.querySelector('[data-action="subscribe"]')?.focus({preventScroll: true});
       }
+      if (event.key === 'Escape' && modalRoot.querySelector('#payout-form')) closeModal();
     });
     buildNav();
     if (previewProduct) state.page = 'product';
