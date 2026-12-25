@@ -105,11 +105,10 @@
     .status-pill.on { background: #e6f2e8; color: var(--green); }
     .status-pill.red { background: #ffe5dd; color: var(--red-deep); }
     .card-pending {
-      --card-shade: rgba(0, 0, 0, var(--card-opacity, .5));
+      --card-shade: rgba(0, 0, 0, .5);
       --card-overlay: linear-gradient(var(--card-shade), var(--card-shade));
       --pending-ink: #fff5e8;
     }
-    .light-card-overlay .card-pending { --pending-ink: #24160f; }
     .schedule { display: grid; gap: 8px; }
     .schedule-item { display: grid; grid-template-columns: 43px 1fr auto; align-items: center; gap: 10px; padding: 10px; border-radius: 12px; background: #fff8ec; text-align: left; color: var(--ink); }
     .schedule-dot { width: 39px; height: 39px; border-radius: 12px; display: grid; place-items: center; background: var(--card-overlay, none), var(--card); color: #7e221c; font-family: "KaiTi", serif; font-weight: 900; font-size: 21px; }
@@ -157,16 +156,9 @@
     .home-view .progress-wrap { margin: 0; padding: 8px 10px; border: 1px solid var(--line); box-shadow: none; }
     .home-view .progress-copy { font-weight: 650; font-size: 13px; }
     .home-view .progress-copy strong { font-size: 20px; }
-    .home-view .section-title { position: relative; justify-content: flex-start; align-items: center; gap: 8px; margin: 0; }
+    .home-view .section-title { align-items: center; margin: 0; }
     .home-view .section-title h2 { font-size: 17px; }
-    .home-view .section-title > span { margin-inline-start: auto; font-size: 11px; color: #705044; }
-    .card-opacity summary { display: flex; align-items: center; gap: 5px; min-height: 32px; padding: 4px 8px; border: 1px solid #dfc39e; border-radius: 8px; background: #fffaf1; color: #714637; font-size: 12px; list-style: none; white-space: nowrap; cursor: pointer; }
-    .card-opacity summary::-webkit-details-marker { display: none; }
-    .card-opacity summary:focus-visible { outline: 3px solid #2e77d0; outline-offset: 2px; }
-    .card-opacity[open] summary { background: #f6e4c7; border-color: #b88554; }
-    .card-opacity-control { position: absolute; z-index: 6; inset-inline: 0; bottom: calc(100% + 6px); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3px 12px; padding: 10px 12px 5px; border: 1px solid #d9b88c; border-radius: 10px; background: #fffaf1; color: #714637; box-shadow: var(--shadow); font-size: 13px; }
-    .card-opacity-control output { font-weight: 800; font-variant-numeric: tabular-nums; }
-    .card-opacity-control input { grid-column: 1 / -1; width: 100%; height: 28px; margin: 0; accent-color: var(--red-deep); }
+    .home-view .section-title > span { font-size: 11px; color: #705044; }
     .fu-grid { flex: 1 0 auto; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: clamp(4px,1.3cqw,6px); }
     .fu-card {
       position: relative;
@@ -209,9 +201,12 @@
     .final-banner .final-go { flex: none; padding: 7px 9px; border-radius: 9px; background: var(--gold); color: var(--red-deep); font-weight: 800; font-size: 12px; }
     .home-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
     .home-actions button { min-height: 44px; padding: 8px 5px; border-radius: 12px; background: #fffdf7; color: var(--red-deep); border: 1px solid var(--line); font-weight: 700; font-size: 14px; }
-    .card-hero { margin: 5px 16px 13px; min-height: 158px; padding: 20px; border-radius: 22px; background: var(--card-overlay, none), var(--card); position: relative; overflow: hidden; box-shadow: var(--shadow); }
-    .card-hero::after { content: "福"; position: absolute; right: 8px; top: -25px; font-family: "STKaiti", "KaiTi", serif; font-size: 160px; color: rgba(255,255,255,.33); transform: rotate(8deg); }
-    .card-hero-content { position: relative; z-index: 2; max-width: 230px; }
+    .card-hero { margin: 5px 16px 13px; min-height: 158px; padding: 20px; border-radius: 22px; background: var(--card); position: relative; isolation: isolate; overflow: hidden; box-shadow: var(--shadow); }
+    .card-hero::before { content: ""; position: absolute; inset: 0 0 0 43%; z-index: -2; background: var(--fu-card-art, none) var(--pattern-x) 9% / 500% 170% no-repeat; mask-image: linear-gradient(to right, transparent, #000 37%); }
+    .card-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--card-overlay, none); pointer-events: none; }
+    .card-hero-mark { position: absolute; inset: auto 8% 5% auto; color: #73271c; font: 900 clamp(54px,22cqw,88px)/1 "STKaiti", "KaiTi", serif; text-shadow: 0 1px 1px #fff1d2; pointer-events: none; }
+    .card-pending .card-hero-mark { color: #f5e0c4; text-shadow: 0 1px 2px #472e24; }
+    .card-hero-content { position: relative; max-width: 62%; }
     .card-hero h1 { margin: 10px 0 6px; font-family: "STKaiti", "KaiTi", serif; font-size: 34px; color: #681f19; }
     .card-hero p { margin: 0; color: #7f493b; font-size: 12px; line-height: 1.65; }
     .card-hero .mini-date { font-size: 10px; color: #714637; }
@@ -292,7 +287,6 @@
     .card-pending .card-hero-content :is(h1, p, .mini-date),
     .ring-fu.card-pending { color: var(--pending-ink); }
     .card-pending .fu-card-mark { text-shadow: 0 1px 2px rgba(44,22,12,.46); }
-    .card-hero.card-pending::after { color: rgba(255,255,255,.12); }
     .ring-fu:nth-child(1) { left: 10px; top: 75px; }
     .ring-fu:nth-child(2) { left: 62px; top: 15px; }
     .ring-fu:nth-child(3) { right: 62px; top: 15px; }
@@ -555,7 +549,7 @@
       return {
         page: 'home', reminderChannel: initialChannel, subscribed: false, music: false, vehicle: 'oil',
         cards, checks: [false, false, false, false], savingRevealed: false,
-        payoutCard: '', cardOpacity: 50,
+        payoutCard: '',
         quiz: { index: 0, selected: null, correct: 0 },
         huanxinScene: '', composed: false, finalOpened: false,
         invited: 0, inviteUsed: 0, points: 0, prizes: []
@@ -597,7 +591,8 @@
       const card = state.cards[id];
       return `<section class="view" style="--card:${def.color}">
         ${topbar(def.name, { back: true, light: true })}
-        <div class="card-hero ${cardAppearance(id)}">
+        <div class="card-hero ${cardAppearance(id)}" style="--pattern-x:${cardDefs.indexOf(def) * 25}%">
+          <span class="card-hero-mark" aria-hidden="true">${def.char}</span>
           <div class="card-hero-content">
             <span class="mini-date">${def.date} 开放</span>
             <h1>${def.name}</h1>
@@ -662,18 +657,7 @@
             <div class="progress-copy"><span>集福进度</span><strong>${count}/5</strong></div>
             <div class="progress-dots" aria-hidden="true">${cardDefs.map(c => `<span class="${state.cards[c.id].lit ? 'lit' : ''}"></span>`).join('')}</div>
           </div>
-          <div class="section-title">
-            <h2>我的福卡</h2>
-            <details class="card-opacity">
-              <summary>蒙层透明度 <strong data-opacity-display>${state.cardOpacity}%</strong></summary>
-              <div class="card-opacity-control">
-                <label for="card-opacity-input">黑色蒙层透明度</label>
-                <output for="card-opacity-input" aria-hidden="true" data-opacity-display>${state.cardOpacity}%</output>
-                <input id="card-opacity-input" type="range" min="0" max="100" step="1" value="${state.cardOpacity}" aria-valuetext="${state.cardOpacity}%">
-              </div>
-            </details>
-            <span>演示均已开放</span>
-          </div>
+          <div class="section-title"><h2>我的福卡</h2><span>演示均已开放</span></div>
           <div class="fu-grid">${cardDefs.map((c, index) => {
             const s = state.cards[c.id];
             const status = !s.lit ? '待点亮' : s.redUsed ? '已点亮' : '红包待开';
@@ -947,15 +931,9 @@
       return '';
     }
 
-    function applyCardOpacity() {
-      app.style.setProperty('--card-opacity', String(state.cardOpacity / 100));
-      app.classList.toggle('light-card-overlay', state.cardOpacity < 40);
-    }
-
     function render(resetScroll = false) {
       const renderers = { preheat: renderPreheat, home: renderHome, pingan: renderPingan, shengqian: renderShengqian, nianwei: renderNianwei, shouhu: renderShouhu, huanxin: renderHuanxin, final: renderFinal, invite: renderInvite, prizes: renderPrizes, rules: renderRules, notices: renderNotices, product: renderProductPreview };
       app.innerHTML = (renderers[state.page] || renderHome)();
-      applyCardOpacity();
       const dock = renderDock(state.page);
       actionDock.innerHTML = dock;
       actionDock.hidden = !dock;
@@ -1177,18 +1155,6 @@
       if (action === 'reset') { state = freshState(); closeModal(); navigate('home'); toast('全部演示进度已重置'); return; }
     });
 
-    app.addEventListener('input', event => {
-      const slider = event.target;
-      if (slider.id !== 'card-opacity-input') return;
-      state.cardOpacity = slider.valueAsNumber;
-      applyCardOpacity();
-      const percentage = `${state.cardOpacity}%`;
-      slider.setAttribute('aria-valuetext', percentage);
-      slider.closest('details').querySelectorAll('[data-opacity-display]').forEach(el => {
-        el.textContent = percentage;
-      });
-    });
-
     modalRoot.addEventListener('submit', event => {
       if (event.target.id !== 'payout-form') return;
       event.preventDefault();
@@ -1200,11 +1166,6 @@
 
     document.addEventListener('keydown', event => {
       if (event.key !== 'Escape') return;
-      const opacityControl = event.target.closest('.card-opacity[open]');
-      if (opacityControl) {
-        opacityControl.open = false;
-        opacityControl.querySelector('summary').focus();
-      }
       if (subscriptionRoot.firstElementChild) {
         closeSubscription();
         app.querySelector('[data-action="subscribe"]')?.focus({preventScroll: true});
