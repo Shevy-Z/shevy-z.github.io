@@ -103,7 +103,11 @@
     .status-pill { display: inline-flex; align-items: center; border-radius: 99px; padding: 4px 8px; font-size: 10px; background: #f5e9d5; color: #886d60; white-space: nowrap; }
     .status-pill.on { background: #e6f2e8; color: var(--green); }
     .status-pill.red { background: #ffe5dd; color: var(--red-deep); }
-    .card-pending { --card-overlay: linear-gradient(155deg, rgba(255,249,236,.52), rgba(255,249,236,.36)); }
+    .card-pending {
+      --card-shade: rgba(0, 0, 0, .65);
+      --card-overlay: linear-gradient(var(--card-shade), var(--card-shade));
+      --pending-ink: #fff5e8;
+    }
     .schedule { display: grid; gap: 8px; }
     .schedule-item { display: grid; grid-template-columns: 43px 1fr auto; align-items: center; gap: 10px; padding: 10px; border-radius: 12px; background: #fff8ec; text-align: left; color: var(--ink); }
     .schedule-dot { width: 39px; height: 39px; border-radius: 12px; display: grid; place-items: center; background: var(--card-overlay, none), var(--card); color: #7e221c; font-family: "KaiTi", serif; font-weight: 900; font-size: 21px; }
@@ -248,6 +252,13 @@
     .final-stage > p { margin: 0; font-size: 11px; opacity: .8; }
     .five-ring { height: 214px; position: relative; margin: 6px auto 0; max-width: 290px; }
     .ring-fu { position: absolute; width: 52px; height: 52px; border-radius: 15px; background: var(--card-overlay, none), var(--card); color: #7a231c; display: grid; place-items: center; font-family: "KaiTi", serif; font-size: 25px; font-weight: 900; border: 2px solid #ffe4a2; box-shadow: 0 6px 15px rgba(60,0,0,.18); transition: all .6s ease; z-index: 2; }
+    .fu-card.card-pending,
+    .card-pending .fu-card-date,
+    .card-pending .schedule-dot,
+    .card-pending .card-hero-content :is(h1, p, .mini-date),
+    .ring-fu.card-pending { color: var(--pending-ink); }
+    .card-pending .fu-card-mark { background: rgba(255,255,255,.13); border-color: rgba(255,255,255,.4); }
+    .card-hero.card-pending::after { color: rgba(255,255,255,.12); }
     .ring-fu:nth-child(1) { left: 10px; top: 75px; }
     .ring-fu:nth-child(2) { left: 62px; top: 15px; }
     .ring-fu:nth-child(3) { right: 62px; top: 15px; }
