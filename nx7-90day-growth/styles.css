@@ -69,11 +69,56 @@ a { color: inherit; }
 
 /* H5 */
 .h5-page { min-height: 100vh; background: #e6e8eb; }
-.owner-eligibility-dialog { width: min(360px, calc(100% - 40px)); padding: 26px 24px 22px; border: 0; border-radius: 16px; color: var(--ink); text-align: center; box-shadow: 0 16px 48px rgba(12,19,30,.2); }
-.owner-eligibility-dialog::backdrop { background: rgba(16,23,34,.56); }
-.owner-eligibility-dialog h2 { margin: 0; font-size: 20px; }
-.owner-eligibility-dialog p { margin: 12px 0 22px; color: #505966; line-height: 1.5; }
-.owner-eligibility-dialog button { width: 100%; min-height: 44px; }
+/* 非车主预览只展示静态封面，遮罩和提示卡均限制在手机屏幕内。 */
+.owner-eligibility-dialog {
+  --screen-height: min(832px, 200vw - 56px, 100dvh - 40px);
+  container-type: inline-size;
+  width: min(100vw - 28px, max(260px, var(--screen-height) * .49));
+  height: var(--screen-height);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: auto;
+  overflow: hidden;
+  border: clamp(6px, 1dvh, 9px) solid #111318;
+  border-radius: clamp(32px, 6dvh, 52px);
+  background: var(--navy);
+  box-shadow: 0 0 0 1px #777d86, 0 0 0 3px #34373d, 0 18px 40px -12px #11172250;
+}
+.owner-eligibility-dialog[open] { display: grid; place-items: center; }
+.owner-eligibility-dialog::backdrop { background: transparent; }
+.owner-eligibility-dialog::before { content: ""; position: absolute; inset: 0; z-index: 2; background: rgba(8,14,24,.54); }
+.eligibility-screen { position: absolute; inset: 0; color: #fff; background: linear-gradient(155deg, #24344b, #0f1724 54%, #111c2b); }
+.eligibility-screen::before, .eligibility-screen::after { content: ""; position: absolute; left: 50%; transform: translateX(-50%); border-radius: 99px; z-index: 2; }
+.eligibility-screen::before { top: 2.5cqw; width: 28cqw; height: 7.5cqw; background: #050608; }
+.eligibility-screen::after { bottom: 2.6cqw; width: 34cqw; height: 1.15cqw; background: #fff; }
+.eligibility-status { display: flex; align-items: center; justify-content: space-between; height: 12.5cqw; padding: 0 7cqw 0 9cqw; font-size: 3.8cqw; font-weight: 650; }
+.eligibility-status svg { width: 17cqw; }
+.eligibility-cover { padding: 5cqw 6cqw; font-size: 6cqw; line-height: 1.4; }
+.eligibility-cover .h5-logo { margin-bottom: 7cqw; }
+.eligibility-cover .h5-logo span { width: 7.5cqw; height: 7.5cqw; font-size: 3.3cqw; }
+.eligibility-cover .h5-logo b { display: block; font-size: 3.5cqw; }
+.eligibility-cover strong { display: block; font-size: 8.1cqw; }
+.eligibility-screen .vehicle-stage { position: absolute; inset: auto 0 8%; margin: 0; }
+.eligibility-panel {
+  position: relative;
+  z-index: 3;
+  width: 86cqw;
+  padding: 6.5cqw 5.5cqw 5.5cqw;
+  border-radius: 4.5cqw;
+  background: #fff;
+  color: var(--ink);
+  text-align: center;
+  box-shadow: 0 14px 40px #0003;
+}
+.eligibility-panel h2 { margin: 0; font-size: clamp(17px, 5.3cqw, 20px); }
+.eligibility-panel p { margin: 3cqw 0 6cqw; color: #505966; font-size: clamp(13px, 4.2cqw, 16px); line-height: 1.5; }
+.eligibility-panel button { width: 100%; min-height: clamp(40px, 12cqw, 46px); }
+.eligibility-panel button:focus-visible { outline: 2px solid #ffb5ac; outline-offset: 2px; }
+@media (max-height: 450px) {
+  .eligibility-cover { display: none; }
+  .eligibility-screen .vehicle-stage { bottom: 0; }
+}
 .h5-shell { width: min(100%, 540px); min-height: 100vh; margin: 0 auto; position: relative; overflow: hidden; background: #f5f6f7; box-shadow: 0 0 80px rgba(14,20,30,.14); }
 .h5-header { height: 64px; padding: env(safe-area-inset-top) 18px 0; display: flex; align-items: center; justify-content: space-between; color: #fff; background: var(--navy); }
 .h5-logo { display: flex; align-items: center; gap: 9px; text-decoration: none; }

@@ -7,7 +7,7 @@
   <meta name="description" content="NX7 车主 90 天成长计划 H5">
   <title>NX7 · 90 天成长计划</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./styles.css?v=32">
+  <link rel="stylesheet" href="./styles.css?v=33">
   <style>
     .activity-rules { margin-top: 32px; scroll-margin-top: 18px; }
     .activity-rules h2 { margin: 0 0 16px; font-size: 23px; }
@@ -151,11 +151,29 @@
   </div>
 
   <dialog class="owner-eligibility-dialog" id="ownerEligibilityDialog" aria-labelledby="ownerEligibilityTitle" aria-describedby="ownerEligibilityMessage">
-    <h2 id="ownerEligibilityTitle">温馨提示</h2>
-    <p id="ownerEligibilityMessage">本次活动仅限NX7车主</p>
-    <form method="dialog">
-      <button class="primary-action" type="submit" autofocus>知道了</button>
-    </form>
+    <div class="eligibility-screen" aria-hidden="true">
+      <div class="eligibility-status">
+        <span>11:08</span>
+        <svg viewBox="0 0 68 14" fill="currentColor">
+          <path d="M0 13V9h3v4zm5 0V7h3v6zm5 0V4h3v9zm5 0V1h3v12z"/>
+          <path d="M24 4q8-7 16 0l-2 2q-6-5-12 0zm3 4q5-5 10 0l-2 2q-3-3-6 0zm3 3q2-2 4 0l-2 2z"/>
+          <rect x="45" y="2" width="20" height="10" rx="3" fill="none" stroke="currentColor"/>
+          <rect x="47" y="4" width="15" height="6" rx="1.5"/><path d="M67 5q2 2 0 4z"/>
+        </svg>
+      </div>
+      <div class="eligibility-cover">
+        <div class="h5-logo"><span>N</span><b>NX7</b></div>
+        开启你的<strong>90 天车主成长计划</strong>
+      </div>
+      <div class="vehicle-stage"><img src="./nx7-hero-vehicle.jpg" alt="" width="1080" height="588"></div>
+    </div>
+    <div class="eligibility-panel">
+      <h2 id="ownerEligibilityTitle">温馨提示</h2>
+      <p id="ownerEligibilityMessage">本次活动仅限NX7车主</p>
+      <form method="dialog">
+        <button class="primary-action" type="submit" autofocus>知道了</button>
+      </form>
+    </div>
   </dialog>
 
   <dialog class="h5-guide-dialog" id="h5GuideDialog" aria-labelledby="h5GuideTitle">
