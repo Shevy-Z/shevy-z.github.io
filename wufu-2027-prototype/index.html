@@ -511,6 +511,7 @@
     </main>
   </div>
 
+  <script src="./membership-shots.js"></script>
   <script src="./demo-flows.js"></script>
   <script>
     const pages = [
@@ -885,7 +886,7 @@
         <div class="points-card"><small>新春活动到账积分（演示）</small><strong>${state.points}</strong><small>积分明细以正式账户记录为准</small></div>
         <div class="section-title"><div class="record-heading"><h2>中奖记录</h2><button type="button" class="points-help" data-action="points-help" aria-label="积分发放说明">?</button></div><span>${state.prizes.length} 项奖励记录</span></div>
         <div class="panel payout-card">
-          <p>${cardStatus}</p>
+          ${state.bound && !state.member ? '' : `<p>${cardStatus}</p>`}
           ${payoutAction}
         </div>
         <div class="panel">${records || '<div class="empty"><div class="empty-fu">福</div><strong>福气正在路上</strong><p>先去点亮一张福卡，<br>新春好礼会在这里等你。</p><button type="button" class="primary-btn" data-nav="home">去集福</button></div>'}</div>
@@ -967,6 +968,7 @@
       const renderers = { preheat: renderPreheat, home: renderHome, pingan: renderPingan, shengqian: renderShengqian, nianwei: renderNianwei, shouhu: renderShouhu, huanxin: renderHuanxin, final: renderFinal, invite: renderInvite, prizes: renderPrizes, rules: renderRules, notices: renderNotices, product: renderProductPreview, admin: renderAdmin, bind: renderBind, profile: renderMemberProfile };
       app.innerHTML = (renderers[state.page] || renderHome)();
       app.closest('.phone').classList.toggle('admin-mode', state.page === 'admin');
+      app.closest('.prototype-shell').classList.toggle('show-admin', state.page === 'admin');
       const dock = renderDock(state.page);
       actionDock.innerHTML = dock;
       actionDock.hidden = !dock;
