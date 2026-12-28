@@ -114,7 +114,8 @@ function filters(){
  if(page==='locks')fields=area()+lockTime;
  if(page==='list')fields=title+dates+(dealer?'':type);
  if(page==='reg'||(page==='detail'&&mode==='leads')){
-  fields=(page==='reg'?title+dates:'')+(dealer?input('code','线索编码','请输入完整或部分线索编码'):page==='reg'?storeSearch():shopInput())+input('phone','用户手机','请输入手机尾号')+input('customer','客户名称','请输入客户姓氏')+select('kind','线索类型',['首触','保客','意向'])+select('car','意向车系',cars)+range('r','留资时间')+lockTime
+  fields=(page==='reg'?title+dates:'')+(dealer?input('code','线索编码','请输入完整或部分线索编码'):page==='reg'?storeSearch():shopInput())+input('phone','用户手机','请输入手机尾号')+input('customer','客户名称',dealer?'请输入客户姓氏':'请输入客户名称')+select('kind','线索类型',['首触','保客','意向'])+select('car','意向车系',cars)+range('r','留资时间')+lockTime;
+  if(page==='reg'&&!dealer)fields+=input('aid','活动ID','请输入活动ID')
  }
  if(page==='detail'&&mode==='summary')fields=shopInput()+lockTime;
  return `<form id="filter" class="panel filters ${page}">${fields}<div class="actions">${btn('reset','重置','RotateCcw')}<button class="primary">${I('Search',16)}查询</button></div></form>`
@@ -194,24 +195,25 @@ function detail(){
  return intro+results('门店数据',h,rows.map(r=>r.slice(0,-1)),r=>[r[0]+'<small>'+r[1]+'</small>',r[2]+' · '+r[4]+'<small>'+r[3]+'</small>',...mCells(r.slice(5,13)),link('drill','留资明细',shops.find(s=>s.code===r[1]).id)],{labels:['专营店 / 编码','区域',...metricNames,'操作'],sticky:true,klass:'boardTable',foot:['合计','',...mCells(values),'']})
 }
 function matchLead(r){
- return (!q.code||r.code.toUpperCase().includes(q.code.toUpperCase()))&&(!q.kind||r.kind===q.kind)&&(!q.car||r.car===q.car)&&(!q.customer||r.customer.includes(q.customer))&&(!q.phone||r.phone.includes(q.phone))&&inside(r.time,'r')
+ return (!q.code||r.code.toUpperCase().includes(q.code.toUpperCase()))&&(!q.kind||r.kind===q.kind)&&(!q.car||r.car===q.car)&&(!q.customer||(dealer?r.maskedCustomer:r.customer).includes(q.customer))&&(!q.phone||r.phone.includes(q.phone))&&inside(r.time,'r')
 }
 function registration(){
- const list=leads.filter(r=>(dealer?r.s===own:allowed(shops[r.s],q)&&matchesStore(shops[r.s],q.storeTerm))&&isMatch(campaigns.find(a=>a.id===r.aid),q)&&matchLead(r)&&locked(r));
+ const list=leads.filter(r=>(!q.aid||String(r.aid)===q.aid)&&(dealer?r.s===own:allowed(shops[r.s],q)&&matchesStore(shops[r.s],q.storeTerm))&&isMatch(campaigns.find(a=>a.id===r.aid),q)&&matchLead(r)&&locked(r));
  return heading('报名信息')+filters()+leadTable(list,true)
 }
-function fields(reg){
- const map=reg?regFields:detailFields;
- const first=reg?['name','shop','customer','phone','car','time','step','code','kind']:['shop','code','kind','customer','phone','car','step','time'];
- return Object.fromEntries([...uniq([...first,...Object.keys(map)])].map(k=>[k,map[k]]).concat(dealer?[['front','前端展示']]:[]))
-}
 function leadTable(list,reg=false){
- const map=fields(reg),keys=Object.keys(map),h=Object.values(map);
- return results(reg?'报名记录':'留资明细',h,list.map(r=>keys.map(k=>r[k])),r=>[...r.map((v,i)=>keys[i]==='code'?link('view',esc(v),v):esc(v)),link('view','查看',r[keys.indexOf('code')])],{sticky:true,labels:[...h,'操作'],note:(dealer?'仅显示本店留资。':'')+'共 '+h.length+' 个字段，横向滚动或点击「查看」阅读完整记录。'})
+ const map=dealer?dealerFields:reg?regFields:detailFields;
+ const keys=Object.keys(map),headers=Object.values(map),codeIndex=keys.indexOf('code');
+ const rows=list.map((lead,index)=>keys.map(k=>k==='seq'?index+1:lead[k]));
+ return results(reg?'报名记录':'留资明细',headers,rows,row=>[
+  ...row.map((value,i)=>i===codeIndex?link('view',esc(value),value):esc(value)),
+  link('view','查看',row[codeIndex])
+ ],{sticky:true,labels:[...headers,'操作'],note:(dealer?'仅显示本店留资。':'')+'共 '+headers.length+' 个字段，横向滚动或点击「查看」阅读完整记录。'})
 }
 function record(code){
- const r=leads.find(r=>r.code===code&&(!dealer||r.s===own));if(!r)return;
- modal('留资记录 · '+r.code,'<dl>'+Object.entries(fields(page==='reg')).map(([k,l])=>`<div><dt>${l}</dt><dd>${esc(r[k])||'—'}</dd></div>`).join('')+'</dl>','','wide')
+ const {headers,rows}=current,codeIndex=headers.indexOf('线索编码');
+ const row=rows.find(r=>r[codeIndex]===code);if(!row)return;
+ modal('留资记录 · '+code,'<dl>'+headers.map((label,i)=>`<div><dt>${label}</dt><dd>${esc(row[i])||'—'}</dd></div>`).join('')+'</dl>','','wide')
 }
 function list(){
  const acts=campaigns.filter(a=>(!dealer||a.ids.includes(own))&&isMatch(a,q));
@@ -228,7 +230,7 @@ function exportData(){
  const blob=workbook(headers,rows,title);
  download(blob,name);
  const key='history'+dealer;
- const filters=Object.entries({...q,...(page==='detail'?{activeName:active.name}:{})}).filter(([,v])=>v?.length).map(([k,v])=>k==='stores'?v.map(i=>shops[i].name).join('、'):(({l1:'锁单起 ',l2:'锁单止 ',a1:'活动起 ',a2:'活动止 ',r1:'留资起 ',r2:'留资止 '})[k]||'')+v).join(' / ')||'全部';
+ const filters=Object.entries({...q,...(page==='detail'?{activeName:active.name}:{})}).filter(([,v])=>v?.length).map(([k,v])=>k==='stores'?v.map(i=>shops[i].name).join('、'):(({aid:'活动ID ',l1:'锁单起 ',l2:'锁单止 ',a1:'活动起 ',a2:'活动止 ',r1:'留资起 ',r2:'留资止 '})[k]||'')+v).join(' / ')||'全部';
  const entry={title,name,headers,filters,time:new Date().toLocaleString('zh-CN'),count:rows.length,rows:rows.length<400?rows:null};
  let history=[entry,...read(key,[])].slice(0,10);
  if(!save(key,history.map((x,i)=>i>2?{...x,rows:null}:x)))save(key,history.map(x=>({...x,rows:null})));

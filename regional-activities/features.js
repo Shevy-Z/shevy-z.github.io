@@ -1,6 +1,6 @@
 'use strict';
 const region='区域专员',dealerName='专营店',both='双角色';
-const revisions=new Set(['04','17','18','19']);
+const revisions=new Set(['04','09','10','11','17','18','19']);
 const data=[
 ['01','角色权限',both,'角色切换','调整','两个账号的菜单和可见数据不同。','区域专员可见活动列表、报名信息和数据看板。专营店仅见本店的活动列表和报名信息。','切换到专营店，看板入口消失，跨角色查询条件清空。', '2–7','region/board'],
 ['03','数据看板',region,'活动表现汇总','调整','活动表现与留资记录分散在两页。','按活动展示留资、线索、有效线索、到店、有效试驾、订单、锁单、成交八项指标，保留类型、区域、城市、时间和状态。','汇总覆盖筛选后的全部活动，显示每日更新时间。单场数字可与门店合计核对。','4、8–9','region/board'],
@@ -9,9 +9,9 @@ const data=[
 ['06','数据看板',region,'门店全渠道锁单','新增','单场活动无法反映门店整体锁单情况。','按区域、城市、专营店和锁单时间查询全部渠道。展示区域活动、其他渠道和全渠道锁单量。','切换活动名称不改变全渠道结果。每家门店全渠道量等于区域活动量加其他渠道量。','8、10','region/locks'],
 ['07','活动详情',region,'门店分层汇总','调整','留资总表没有区分门店。','点击「查看明细」保留当前范围，按专营店和编码汇总八项指标，显示大区、小区和城市。','同一活动按店分行，各店合计等于活动汇总。返回看板仍保留原查询。','5、9、11','region/detail'],
 ['08','活动详情',region,'单店留资明细','新增','从活动看板无法定位具体留资记录。','可进入全部留资明细，也可从指定门店下钻。支持门店、姓名、手机尾号、类型、车系、留资和锁单时间筛选。','点击任一门店的留资明细，默认只显示该店本次活动记录。','8–9、11','region/leads'],
-['09','活动详情',region,'线索全流程字段','新增','无法跟踪客户来源与转化节点。','提供 18 个字段，串联留资、到店、试驾、下单、锁单及成交，字段详见字段对照。','表格、单条查看和导出包含全部 18 项。未发生的节点页面显示横线，导出留空。','11','region/leads'],
-['10','报名信息',both,'检索报名记录','调整','需要保留原有查询入口。','支持活动名称、活动时间、手机尾号及线索条件。专员可跨店筛选，专营店仅显示本店。','筛选活动与手机尾号后结果同时满足条件。专营店保留前端展示字段。','3、7、12–13','region/reg'],
-['11','报名信息',both,'补齐线索字段','调整','缺少线索身份、类型、来源及状态信息。','以活动详情 18 项为基础，加入活动记录 ID、活动名称、状态、活动生效时间，门店列使用活动留资门店。','可区分报名状态与线索状态、当前渠道与首次渠道。专员显示 22 项，本店额外保留前端展示。','8、11–13','region/reg'],
+['09','活动详情',region,'线索全流程字段','新增','无法跟踪客户来源与转化节点。','共 19 列，先列序号、门店编码和名称，再列渠道、线索、客户信息与转化时间。客户名称完整显示，手机号码脱敏。','序号按查询结果跨页连续排列，列表、单条查看和导出列序一致。未发生的节点导出留空。','11','region/leads'],
+['10','报名信息',both,'检索报名记录','调整','需要保留原有查询入口。','区域专员可按活动ID精确查询，与活动名称、时间、门店、客户名称和手机尾号组合筛选。专营店仅显示本店。','活动ID与活动列表一致，未命中时显示空结果。重置清空条件，导出仅含命中记录。','3、7、12–13','region/reg'],
+['11','报名信息',both,'补齐线索字段','调整','缺少线索身份、类型、来源及状态信息。','专员报名信息在序号后列出活动ID、活动名称和活动生效时间，随后 18 列与留资明细相同。保留当前线索状态，移除独立的报名状态列。','专员端 22 列，客户名称完整显示，手机号码脱敏。专营店端保留原 23 列及姓名和手机号脱敏规则。','8、11–13','region/reg'],
 ['13','数据导出',both,'按筛选结果导出','修复','旧版直接导出整表，范围过大。','导出查询命中的全部分页，遵循角色、活动、门店和日期范围。支持看板、锁单、门店、留资和报名记录。','改变页码不影响导出条数。限定门店后不含其他店。空结果时禁用导出。','4–5、8–9、11','region/board'],
 ['14','数据导出',both,'导出历史','调整','需要核对以往导出内容。','按角色展示文件名、条件、时间、记录数与状态。原型保留最近 10 次记录。','切换角色后历史隔离。最近 3 次中少于 400 条的文件可再次下载。','4–5、8','region/board'],
 ['16','活动列表',dealerName,'活动推广物料','新增','参与店须取得本店的宣传入口。','按活动名称、活动时间查询，保留 ID、时间、创建者、演示链接及二维码。','复制链接和二维码包含对应活动与本店标识，可打开演示落地页。','2、6','dealer/list'],
@@ -24,9 +24,21 @@ const data=[
  'P'+pages+(revisions.has(id)?' · 评审修改':''),route
 ]);
 const head=['编号','模块','适用角色','功能点','修订类型','现状问题','方案说明','验收条件','状态','需求来源','原型入口'];
-const dictDesc={code:'同一线索在两页使用一致的编码',kind:'首触、保客或意向',channel:'本次留资的线索来源',step:'与报名状态独立展示',updated:'最近一次线索状态变更时间',customer:'演示使用脱敏姓名',phone:'前三位和后四位可见',car:'客户意向车型',time:'提交报名的时间',shop:'客户选择的留资门店',visit:'到店发生时间',test:'有效试驾发生时间',lock:'锁单时间筛选所用字段',order:'订单创建时间',deal:'成交发生时间',first:'该客户首次触达的来源渠道',shopCode:'与留资门店对应',kept:'是或否',rid:'唯一标识一条报名记录',name:'报名所属活动',state:'报名结果，区别于线索状态',period:'活动开始至结束日期',front:'保留专营店原有展示字段'};
-const dictionary=[...Object.keys(detailFields),'rid','name','state','period','front'].map((k,i)=>[String(i+1).padStart(2,'0'),detailFields[k]||'—',regFields[k]||'—',regFields[k]||'前端展示',dictDesc[k],k==='front'?'P7':detailFields[k]?'P11–12':'P12']);
-const dictHead=['编号','活动详情 · 18 项','专员报名 · 22 项','本店报名 · 23 项','说明','需求页码'];
+const dictDesc={code:'同一线索在两页使用一致的编码',kind:'首触、保客或意向',channel:'本次留资的线索来源',step:'线索最新跟进阶段',updated:'最近一次线索状态变更时间',seq:'查询结果跨页连续编号',aid:'与活动列表中的活动ID一致',customer:'完整显示模拟姓名',maskedCustomer:'仅显示姓氏',phone:'前三位和后四位可见',car:'客户意向车型',time:'提交报名的时间',shop:'客户选择的留资门店',visit:'到店发生时间',test:'有效试驾发生时间',lock:'锁单时间筛选所用字段',order:'订单创建时间',deal:'成交发生时间',first:'该客户首次触达的来源渠道',shopCode:'与留资门店对应',kept:'是或否',rid:'唯一标识一条报名记录',name:'报名所属活动',state:'报名结果，区别于线索状态',period:'活动开始至结束日期',front:'保留专营店原有展示字段'};
+const fieldSets=[detailFields,regFields,dealerFields].map(fields=>Object.entries(fields));
+const dictionary=Array.from({length:Math.max(...fieldSets.map(set=>set.length))},(_,i)=>{
+ const fields=fieldSets.map(set=>set[i]);
+ return [pad(i+1),...fields.map(entry=>entry?.[1]||'—'),...fields.map((entry,j)=>{
+  if(!entry)return '';
+  const key=entry[0],source=['序号','活动ID'].includes(entry[1])?'评审修改':j===0?'P11':j===1?'P12':'P7、12';
+  return dictDesc[key]+' · '+source
+ })]
+});
+const dictHead=['列序','留资明细 · 19 项','专员报名 · 22 项','本店报名 · 23 项'];
+const dictExport=[...dictHead,'留资明细说明','专员报名说明','本店报名说明'];
+function dictionaryCells(row){
+ return '<td>'+row[0]+'</td>'+row.slice(1,4).map((field,i)=>'<td><b>'+field+'</b><small>'+row[i+4]+'</small></td>').join('')
+}
 let dict=false,visible=[];
 const href=v=>'./index.html#'+v;
 $('#app').innerHTML=`<header class="featureTop"><div>${brand(false)}<b>区域配置活动</b></div><a href="index.html" class="button">${icon('ArrowLeft',16)}返回原型</a></header>
@@ -41,7 +53,7 @@ function draw(){
  $('#total').textContent='共 '+visible.length+' 项';$('#export').disabled=!visible.length;
  $('#tools').hidden=dict;
  const h=dict?dictHead:['编号','模块 / 角色','功能点','现状问题','方案说明','验收条件','状态 / 来源'];
- $('#grid').innerHTML='<div class="scroll"><table class="spec '+(dict?'dictionary':'')+'"><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+visible.map(r=>'<tr>'+(dict?r.map(x=>'<td>'+x+'</td>').join(''):`<td>${r[0]}</td><td><b>${r[1]}</b><small>${r[2]}</small></td><td><b>${r[3]}</b><small>${r[4]}　<a href="${href(r[10])}">原型${icon('ArrowUpRight',13)}</a></small></td><td>${r[5]}</td><td>${r[6]}</td><td>${r[7]}</td><td><span class="${r[1]==='传播资料'?'pending':'badge blue'}">${r[8]}</span><small>${r[9]}</small></td>`)+'</tr>').join('')+'</tbody></table></div>'+(!visible.length?'<div class="empty">没有匹配项，请重置筛选条件。</div>':'')
+ $('#grid').innerHTML='<div class="scroll"><table class="spec '+(dict?'dictionary':'')+'"><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+visible.map(r=>'<tr>'+(dict?dictionaryCells(r):`<td>${r[0]}</td><td><b>${r[1]}</b><small>${r[2]}</small></td><td><b>${r[3]}</b><small>${r[4]}　<a href="${href(r[10])}">原型${icon('ArrowUpRight',13)}</a></small></td><td>${r[5]}</td><td>${r[6]}</td><td>${r[7]}</td><td><span class="${r[1]==='传播资料'?'pending':'badge blue'}">${r[8]}</span><small>${r[9]}</small></td>`)+'</tr>').join('')+'</tbody></table></div>'+(!visible.length?'<div class="empty">没有匹配项，请重置筛选条件。</div>':'')
 }
 $('#tools').oninput=draw;
 $('#reset').onclick=()=>{$('#query').value='';document.querySelectorAll('#tools select').forEach(x=>x.selectedIndex=0);draw()};
@@ -51,7 +63,7 @@ for(const id of ['spec','dict'])$('#'+id).onclick=()=>{
 };
 $('#export').onclick=()=>{
  const title=dict?'字段对照':'功能清单';
- download(workbook(dict?dictHead:head,dict?visible:visible.map(r=>[...r.slice(0,10),new URL(href(r[10]),location.href).href]),title),'区域配置活动-'+title+'.xlsx')
+ download(workbook(dict?dictExport:head,dict?visible:visible.map(r=>[...r.slice(0,10),new URL(href(r[10]),location.href).href]),title),'区域配置活动-'+title+'.xlsx')
 };
 function openList(){
  if(location.hash==='#changes')history.replaceState(null,'',location.pathname+location.search);

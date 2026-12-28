@@ -18,8 +18,28 @@ const events=titles.map((name,i)=>{
  const ids=(i%4===3?[0,1]:i%3===0?[0,1,2,3]:[0,2,3]).map(x=>x+base);
  return {id:6208-i,name,start:dateOf(start),end:dateOf(start+[15,12,8,7,9][i%5]),ids,owner:ids[i%ids.length],type:types[[0,1,2,3,0,0,4,1,0,1,4,3,1,0,2][i]],created:dateOf(start-5),seed:i+1}
 });
-const detailFields={code:'线索编码',kind:'线索类型',channel:'渠道名称',step:'当前线索状态',updated:'当前线索状态更新时间',customer:'客户名称',phone:'手机号码（脱敏）',car:'意向车系',time:'留资时间',shop:'留资专营店',visit:'到店时间',test:'有效试驾时间',lock:'锁单时间',order:'订单时间',deal:'成交时间',first:'首次来源渠道名称',shopCode:'留资专营店编码',kept:'是否保客线索'};
-const regFields={code:'线索编码',kind:'线索类型',rid:'活动记录 ID',name:'活动名称',state:'状态',...detailFields,period:'活动生效时间',shop:'活动留资门店'};
+const leadFields={
+ shopCode:'留资专营店编码',shop:'留资专营店',first:'首次来源渠道名称',channel:'渠道名称',
+ code:'线索编码',kept:'是否保客线索',kind:'线索类型',time:'留资时间',
+ step:'当前线索状态',updated:'当前线索状态更新时间',customer:'客户名称（非脱敏）',
+ phone:'手机号码（脱敏）',car:'意向车系',visit:'到店时间',test:'有效试驾时间',
+ lock:'锁单时间',order:'订单时间',deal:'成交时间'
+};
+const detailFields={seq:'序号',...leadFields};
+const regFields={seq:'序号',aid:'活动ID',name:'活动名称',period:'活动生效时间',...leadFields};
+const dealerFields={
+ name:'活动名称',shop:'活动留资门店',maskedCustomer:'客户名称',phone:'手机号码（脱敏）',
+ car:'意向车系',time:'留资时间',step:'当前线索状态',code:'线索编码',kind:'线索类型',
+ rid:'活动记录 ID',state:'状态',channel:'渠道名称',updated:'当前线索状态更新时间',
+ visit:'到店时间',test:'有效试驾时间',lock:'锁单时间',order:'订单时间',deal:'成交时间',
+ first:'首次来源渠道名称',shopCode:'留资专营店编码',kept:'是否保客线索',period:'活动生效时间',front:'前端展示'
+};
+// Derive fictional given names without changing the seeded activity metrics.
+function mockGivenName(n){
+ const first='思文佳宇欣子若景明安梓晓晨家一雨博浩乐云语天诗志清心嘉舒泽星静雅俊林锦梦睿逸书';
+ const last='然宁婷轩辰妍宇航涵华杰彤欣远凯瑜悦阳岚琪洋成明乐辉慧昕萱铭琳文瑞凡泽安熙瑶珊涛怡';
+ return first[n%first.length]+last[Math.floor(n/first.length)%last.length]
+}
 const metricNames=['留资量','线索量','有效线索量','到店量','有效试驾量','订单量','锁单量','成交量'];
 function count(list){return [list.length,...['validLead','effective','visit','test','order','lock','deal'].map(k=>list.filter(x=>x[k]).length)]}
 const status=a=>a.start>snapshot?'未开始':a.end<snapshot?'已结束':'进行中';
@@ -38,7 +58,8 @@ function generate(a,s){
   const time=stamp(0),visit=k<49?stamp(1):'',test=k<35?stamp(2):'',order=k<24?stamp(3):'',lock=k<19?stamp(4):'',deal=k<12?stamp(5):'';
   const step=deal?'已成交':lock?'已锁单':order?'已下单':test?'已试驾':visit?'已到店':k<76?'跟进中':k<90?'无效线索':'待分配';
   const kind=['首触','意向','保客'][rand(3)],channel=channels[rand(5)];
-  return {aid:a.id,s,day,validLead:k<90,effective:k<76,code:'XS'+(800000+n),kind,channel,step,updated:deal||lock||order||test||visit||time,customer:'李陈林周赵孙张刘黄杨郑吴'[rand(12)]+'**',phone:['138','136','189','185'][rand(4)]+'****'+String((n*337)%10000).padStart(4,'0'),car:cars.find(c=>a.name.includes(c))||cars[rand(6)],time,shop:shops[s].name,visit,test,lock,order,deal,first:kind==='首触'?channel:channels[rand(5)],shopCode:shops[s].code,kept:kind==='保客'?'是':'否',rid:3200000+n,name:a.name,state:'报名成功',period:period(a),front:a.name};
+  const surname='李陈林周赵孙张刘黄杨郑吴'[rand(12)];
+  return {aid:a.id,s,day,validLead:k<90,effective:k<76,code:'XS'+(800000+n),kind,channel,step,updated:deal||lock||order||test||visit||time,customer:surname+mockGivenName(n),maskedCustomer:surname+'**',phone:['138','136','189','185'][rand(4)]+'****'+String((n*337)%10000).padStart(4,'0'),car:cars.find(c=>a.name.includes(c))||cars[rand(6)],time,shop:shops[s].name,visit,test,lock,order,deal,first:kind==='首触'?channel:channels[rand(5)],shopCode:shops[s].code,kept:kind==='保客'?'是':'否',rid:3200000+n,name:a.name,state:'报名成功',period:period(a),front:a.name};
  })
 }
 const brand=dealer=>`<div class="brand"><svg width="39" height="39" viewBox="0 0 42 42" fill="none" aria-hidden="true"><path d="M5 16a17 17 0 0 1 32 0M5 26a17 17 0 0 0 32 0" stroke="currentColor" stroke-width="2"/><text x="21" y="24" text-anchor="middle" fill="currentColor" font-family="Arial" font-weight="700" font-size="9.7" letter-spacing="0.4">NISSAN</text></svg><div>东风日产<small>${dealer?'专营店后台':'官网运营后台'}</small></div></div>`;
