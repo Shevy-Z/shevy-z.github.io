@@ -78,12 +78,16 @@ function renderMemberProfile() {
 }
 
 function openPointsHelp() {
+  const steps = [
+    ['我的', '成为会员享专属权益'],
+    ['入会提醒', '我还不是车主'],
+    ['确认手机号', '立即入会']
+  ];
   openModal(`<h2 id="points-help-title">积分发放说明</h2>
     <p>潜客绑车后需加入会员，才能收到积分红包。已绑车且已入会的用户，请选择并确认用于发放积分的会员卡号。</p>
     <figure class="membership-flow"><figcaption>入会流程示意</figcaption><ol>
-      <li><strong>01 · 我的</strong>成为会员享专属权益</li>
-      <li><strong>02 · 入会提醒</strong>我还不是车主</li>
-      <li><strong>03 · 确认手机号</strong>立即入会</li>
+      ${steps.map(([title, label], index) => `<li><strong>0${index + 1} · ${title}</strong><span>${label}</span>
+        <img src="${membershipScreenshots[index]}" alt="${title}页面的「${label}」位置"></li>`).join('')}
     </ol></figure>
     <button type="button" class="primary-btn" data-nav="profile">前往「我的」</button>`, 'points-help-title');
 }
@@ -146,31 +150,84 @@ function pointsStatus(reward) {
 
 function renderAdmin() {
   const tabs = [['records','积分发放用户明细'], ['config','积分奖励配置']];
-  return `<section class="view admin-view">${topbar('活动积分后台 · 演示', { back: true, light: true })}<div class="content">
-    <div class="segmented admin-tabs" role="group" aria-label="后台菜单">${tabs.map(([id,label]) => {
-      const active = state.adminTab === id;
-      return `<button type="button" class="${active ? 'active' : ''}" data-action="admin-tab" data-value="${id}" aria-pressed="${active}">${label}</button>`;
-    }).join('')}</div>
-    ${state.adminTab === 'records' ? renderPayoutRecords() : renderRewardConfig()}
-  </div></section>`;
+  const recordsPage = state.adminTab === 'records';
+  const title = recordsPage ? tabs[0][1] : tabs[1][1];
+  return `<section class="view admin-view">
+    <aside class="admin-sidebar">
+      <div class="admin-brand"><span aria-hidden="true">福</span><div><strong>五福活动后台</strong><small>积分运营</small></div></div>
+      <nav aria-label="后台菜单">${tabs.map(([id,label]) =>
+        `<button type="button" data-action="admin-tab" data-value="${id}" ${state.adminTab === id ? 'aria-current="page"' : ''}>${label}</button>`
+      ).join('')}</nav>
+      <button type="button" class="admin-return" data-nav="home">‹ 返回活动原型</button>
+    </aside>
+    <div class="admin-workspace">
+      <header class="admin-header"><div><p>活动运营 / 积分管理</p><h1>${title}</h1></div><span>演示数据</span></header>
+      <div class="admin-content">${recordsPage ? renderPayoutRecords() : renderRewardConfig()}</div>
+    </div>
+  </section>`;
+}
+
+const payoutColumns = ['手机号', 'VIN 码', '红包来源', '积分', '发放状态', '发放卡号'];
+
+function payoutRows() {
+  return [...state.prizes.filter(p => p.type === 'points').map(p => ({
+    ...p, phone: demoAccount.phone, vin: demoAccount.vin, status: pointsStatus(p)
+  })), ...samplePayouts.map(row => ({ ...row, status: row.issuedTo ? '已到账' : '待发放' }))];
+}
+
+function filterPayoutRows(rows) {
+  const { phone, vin } = state.filters;
+  return rows.filter(row => row.phone.includes(phone) && row.vin.includes(vin));
+}
+
+function issuedCardLabel(row) {
+  return row.issuedTo ? '尾号 ' + row.issuedTo.slice(-4) : '—';
+}
+
+function exportPayoutRecords() {
+  const rows = filterPayoutRows(payoutRows());
+  if (!rows.length) return;
+  const csvCell = value => {
+    const text = String(value);
+    const safe = /^[=+@-]/.test(text.trimStart()) ? "'" + text : text;
+    return '"' + safe.replaceAll('"', '""') + '"';
+  };
+  const table = [payoutColumns, ...rows.map(row => [row.phone, row.vin, row.name, row.amount, row.status, issuedCardLabel(row)])];
+  const csv = table.map(row => row.map(csvCell).join(',')).join('\r\n');
+  const blob = new Blob(['\uFEFF', csv], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = '五福活动-积分发放明细.csv';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function renderPayoutRecords() {
   const { phone, vin } = state.filters;
-  const rows = [...state.prizes.filter(p => p.type === 'points').map(p => ({ ...p, phone: demoAccount.phone, vin: demoAccount.vin })), ...samplePayouts]
-    .filter(row => row.phone.includes(phone) && row.vin.includes(vin));
-  return `<div class="panel">
+  const all = payoutRows();
+  const rows = filterPayoutRows(all);
+  const issued = all.filter(row => row.issuedTo);
+  const stats = [['发放记录', all.length], ['已到账积分', issued.reduce((sum, row) => sum + row.amount, 0)], ['待发放记录', all.length - issued.length]];
+  return `<div class="admin-stats">${stats.map(([label, value]) =>
+    `<div><span>${label}</span><strong>${value.toLocaleString('zh-CN')}</strong></div>`
+  ).join('')}</div>
+    <section class="admin-surface">
+    <div class="admin-surface-header"><div><h2>发放明细</h2><p>显示 ${rows.length} / ${all.length} 条记录</p></div>
+      <button type="button" class="admin-outline" data-action="export-admin-records" ${rows.length ? '' : 'disabled'}>导出明细 CSV</button>
+    </div>
     <form id="admin-filter-form" class="demo-form admin-filters">
       <label>手机号<input name="phone" inputmode="numeric" value="${esc(phone)}" placeholder="输入手机号筛选"></label>
       <label>VIN 码<input name="vin" value="${esc(vin)}" placeholder="输入 VIN 码筛选"></label>
-      <div class="button-row"><button type="button" class="secondary-btn" data-action="clear-admin-filter">清空筛选</button><button type="submit" class="primary-btn">查询</button></div>
+      <div class="admin-filter-actions"><button type="button" class="admin-outline" data-action="clear-admin-filter">清空筛选</button><button type="submit" class="admin-primary">查询</button></div>
     </form>
-    <div class="panel-title"><h2>发放明细</h2><span>${rows.length} 条演示记录</span></div>
     <div class="admin-table-wrap" role="region" tabindex="0" aria-label="积分发放明细"><table class="admin-table"><thead><tr>
-    <th scope="col">手机号</th><th scope="col">VIN 码</th><th scope="col">红包来源</th><th scope="col">积分</th><th scope="col">发放状态</th><th scope="col">发放卡号</th>
+    ${payoutColumns.map(label => `<th scope="col">${label}</th>`).join('')}
     </tr></thead><tbody>${rows.map(row => `<tr><td>${row.phone}</td><td>${row.vin}</td><td>${esc(row.name)}</td><td>${row.amount}</td>
-      <td>${samplePayouts.includes(row) ? row.issuedTo ? '已到账' : '待发放' : pointsStatus(row)}</td><td>${row.issuedTo ? '尾号 ' + esc(row.issuedTo.slice(-4)) : '—'}</td></tr>`).join('') || '<tr><td colspan="6">没有符合条件的记录</td></tr>'}</tbody></table></div>
-  </div>`;
+      <td><span class="admin-status ${row.issuedTo ? 'is-issued' : ''}">${row.status}</span></td><td>${esc(issuedCardLabel(row))}</td></tr>`).join('') || '<tr><td colspan="6">没有符合条件的记录</td></tr>'}</tbody></table></div>
+  </section>`;
 }
 
 function rewardConfigRow(id, label, { amount, stock, rate }) {
@@ -183,20 +240,22 @@ function renderRewardConfig() {
   const rates = final.reduce((sum, tier) => sum + Math.round(tier.rate * 100), 0) / 100;
   const quantity = final.reduce((sum, tier) => sum + tier.stock, 0);
   const headers = '<th scope="col">奖项</th><th scope="col">积分</th><th scope="col">份数</th>';
-  return `<div class="panel"><form id="reward-config-form" class="demo-form admin-form">
-    <h3>邀请红包与各福卡红包</h3>
+  return `<form id="reward-config-form" class="demo-form admin-form">
+    <section class="admin-surface">
+    <div class="admin-surface-header"><h2>邀请红包与各福卡红包</h2></div>
     <div class="admin-table-wrap"><table class="admin-table"><thead><tr>${headers}</tr></thead><tbody>
       ${rewardConfigRow('invite', '邀请红包', regular.invite)}
       ${cardDefs.map(c => rewardConfigRow(c.id, c.name + '红包', regular[c.id])).join('')}
-    </tbody></table></div>
-    <h3>五福积分红包</h3>
+    </tbody></table></div></section>
+    <section class="admin-surface">
+    <div class="admin-surface-header"><h2>五福积分红包</h2></div>
     <div class="admin-table-wrap"><table class="admin-table"><thead><tr>${headers}<th scope="col">中奖率（%）</th></tr></thead><tbody>
       ${final.map((tier,index) => rewardConfigRow('final-'+index, '档位 '+(index+1), tier)).join('')}
-    </tbody></table></div>
-    <output id="reward-totals">总份数 ${quantity.toLocaleString('zh-CN')} · 概率合计 ${rates}%</output>
-    <p class="hint">售罄档位停止参与抽取，剩余档位按相对概率抽取。保存后影响后续红包。</p>
-    <button class="primary-btn" type="submit">保存奖励配置</button>
-  </form></div>`;
+    </tbody></table></div></section>
+    <div class="admin-save"><div><output id="reward-totals">总份数 ${quantity.toLocaleString('zh-CN')} · 概率合计 ${rates}%</output>
+    <p>售罄档位停止参与抽取，剩余档位按相对概率抽取。保存后影响后续红包。</p></div>
+    <button class="admin-primary" type="submit">保存奖励配置</button></div>
+  </form>`;
 }
 
 function readRewardConfig(form) {
@@ -234,6 +293,7 @@ function handleDemoAction(action, button) {
       break;
     case 'admin-tab': state.adminTab = button.dataset.value; render(true); break;
     case 'clear-admin-filter': state.filters = { phone: '', vin: '' }; render(); break;
+    case 'export-admin-records': exportPayoutRecords(); break;
     default: return false;
   }
   return true;
