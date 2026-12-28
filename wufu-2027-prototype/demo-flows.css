@@ -1,0 +1,42 @@
+.demo-shortcuts { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; padding-bottom: 8px; }
+.demo-shortcuts button { flex: 1 0 auto; min-height: 30px; padding: 5px 8px; border: 1px solid #78645a; border-radius: 8px; background: #201b1a; color: #ffe9be; font-size: 12px; }
+.demo-shortcuts button:hover, .demo-shortcuts button[aria-current] { background: #44362f; }
+.demo-shortcuts + .prototype-tools { margin-top: 0; }
+.payout-form select, .demo-form input, .demo-form select { width: 100%; min-height: 40px; min-width: 0; padding: 7px 9px; border: 1px solid #b69371; border-radius: 8px; background: #fff; color: var(--ink); font: inherit; }
+.payout-form select:focus-visible, .demo-form :is(input, select):focus-visible { outline: 2px solid #31745a; outline-offset: 2px; }
+.demo-form { display: grid; gap: 10px; text-align: left; }
+.demo-form label { display: grid; gap: 5px; font-size: 13px; font-weight: 700; min-width: 0; }
+.record-heading { display: flex; align-items: center; gap: 6px; }
+.points-help { width: 26px; height: 26px; border: 1px solid #c59665; border-radius: 50%; background: #fff7e7; color: var(--red-deep); font-size: 13px; font-weight: 800; }
+.prize-state { color: #765349; font-size: 11px; text-align: right; }
+.account-view, .admin-view { background: #f6f3ee; }
+:is(.account-view, .admin-view) .panel { box-shadow: none; }
+:is(.account-view, .admin-view) h1 { font-size: 19px; }
+.avatar-mark { display: grid; place-items: center; width: 54px; height: 54px; margin-bottom: 12px; border-radius: 50%; background: #f3e3cc; color: var(--red-deep); font-weight: 800; }
+.license-sample { width: 100%; min-height: 112px; border: 1px dashed #b69371; border-radius: 12px; background: #fff7e8; color: #6e4333; font-size: 14px; font-weight: 750; }
+.license-sample[aria-pressed="true"] { border-color: var(--green); background: #eef7ec; color: #275442; }
+.membership-flow { margin: 12px 0 0; text-align: left; }
+.membership-flow figcaption { font-weight: 750; font-size: 13px; }
+.membership-flow ol { list-style: none; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; margin: 8px 0; padding: 0; }
+.membership-flow li { display: grid; align-content: start; gap: 4px; padding: 7px 5px; border: 1px solid var(--line); border-radius: 9px; background: #fff6e7; font-size: 11px; }
+.membership-flow strong { color: var(--red-deep); }
+.admin-tabs, .admin-filters { margin-bottom: 12px; }
+.admin-filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.admin-filters .button-row { grid-column: 1 / -1; }
+.admin-table-wrap { overflow: auto; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+.admin-table th, .admin-table td { padding: 8px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; text-align: left; }
+.admin-table th { color: #6e4333; background: #fff6e7; }
+.admin-table input { min-width: 57px; }
+.admin-form h3 { margin: 8px 0 0; font-size: 15px; }
+.admin-form output { display: block; color: #704636; font-size: 12px; }
+@media (min-width: 641px) {
+  .prototype-stage .phone.admin-mode { width: min(940px,100%); }
+  .admin-view:not(.home-view) > .content { width: 100%; }
+}
+@media (max-width: 640px) {
+  .prototype-shell .prototype-sidebar { display: grid; grid-template-columns: minmax(0,1fr) auto; column-gap: 5px; }
+  .demo-shortcuts { flex-wrap: nowrap; align-self: start; margin-top: 0; padding-bottom: 4px; }
+  .demo-shortcuts button { min-height: 24px; padding-block: 2px; font-size: 11px; }
+  .demo-shortcuts + .prototype-tools { grid-column: 1 / -1; }
+}
