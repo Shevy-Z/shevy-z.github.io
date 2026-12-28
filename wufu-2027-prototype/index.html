@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#a91420">
   <title>新春集五福H5交互原型</title>
   <link rel="stylesheet" href="./fu-card-patterns.css">
+  <link rel="stylesheet" href="./demo-flows.css">
   <style>
     :root {
       --red: #c9272c;
@@ -484,6 +485,10 @@
         <span>H5交互原型 · 开发评审版</span>
       </div>
       <nav class="prototype-nav" id="prototypeNav"></nav>
+      <div class="demo-shortcuts">
+        <button type="button" data-action="demo-settings">演示设置</button>
+        <button type="button" data-nav="admin">积分后台</button>
+      </div>
       <div class="prototype-tools">
         <button type="button" data-action="complete-all">一键集齐（演示）</button>
         <button type="button" class="secondary" data-action="reset">重置全部进度</button>
@@ -506,6 +511,7 @@
     </main>
   </div>
 
+  <script src="./demo-flows.js"></script>
   <script>
     const pages = [
       { id: 'preheat', name: '预热与攻略', index: 'P00' },
@@ -564,7 +570,8 @@
       const cards = {};
       cardDefs.forEach(c => cards[c.id] = { lit: false, redUsed: false });
       return {
-        page: 'home', reminderChannel: initialChannel, subscribed: false, music: false, vehicle: 'oil',
+        ...demoDefaults(),
+        page: 'home', reminderChannel: initialChannel, activityChannel: initialChannel, subscribed: false, music: false, vehicle: 'oil',
         cards, checks: [false, false, false, false], savingRevealed: false,
         payoutCard: '',
         quiz: { index: 0, selected: null, correct: 0 },
@@ -664,7 +671,7 @@
       const count = litCount();
       const finalStatus = state.finalOpened ? '查看奖励' : allLit() ? '领取好礼' : '查看进度';
       return `<section class="view view-red home-view">
-        ${topbar('车主关怀')}
+        ${topbar(state.activityChannel === 'mini' ? '活动主页 · 小程序' : '车主关怀')}
         <div class="hero">
           <div><h1>安心回家<br>开心纳五福</h1><p class="hero-date">2027 年 1 月 15 日 – 2 月 20 日</p></div>
           <div class="hero-seal" aria-hidden="true">福</div>
@@ -674,7 +681,7 @@
             <div class="progress-copy"><span>集福进度</span><strong>${count}/5</strong></div>
             <div class="progress-dots" aria-hidden="true">${cardDefs.map(c => `<span class="${state.cards[c.id].lit ? 'lit' : ''}"></span>`).join('')}</div>
           </div>
-          <div class="section-title"><h2>我的福卡</h2><span>演示均已开放</span></div>
+          <div class="section-title"><h2>我的福卡</h2><span>${state.openMode === 'all' ? '演示均已开放' : '仅平安福已开放'}</span></div>
           <div class="fu-grid">${cardDefs.map((c, index) => {
             const s = state.cards[c.id];
             const status = !s.lit ? '待点亮' : s.redUsed ? '已点亮' : '红包待开';
@@ -845,7 +852,7 @@
       }).join('');
       openModal(`<div class="share-preview"><h2>分享预览</h2>
         <div class="segmented share-channels" role="group" aria-label="分享渠道">${channels}</div>
-        ${card}</div><button type="button" class="secondary-btn" data-action="close-modal">返回邀请页</button>`);
+        ${card}</div><button type="button" class="primary-btn" data-action="open-shared-home">分享后打开小程序活动主页</button><button type="button" class="secondary-btn" data-action="close-modal">返回邀请页</button>`);
       modalRoot.querySelector('[aria-pressed="true"]')?.focus();
     }
 
@@ -863,17 +870,25 @@
     }
 
     function renderPrizes() {
-      const cardStatus = state.payoutCard
-        ? `会员卡号已确认${state.payoutCard.length > 4 ? ` · 尾号 ${esc(state.payoutCard.slice(-4))}` : ''}`
+      const cardStatus = canSelectPayout() && state.payoutCard
+        ? `会员卡号已确认 · 尾号 ${esc(state.payoutCard.slice(-4))}`
         : '请确认用于接收积分红包的会员卡号。';
+      const payoutAction = canSelectPayout()
+        ? '<button type="button" class="secondary-btn" data-action="payout-card">选择积分发放卡号</button>'
+        : state.bound
+          ? '<button type="button" class="secondary-btn" data-nav="profile">加入潜客会员立即获取积分红包</button>'
+          : '<button type="button" class="secondary-btn" data-action="prize-bind">去绑车</button>';
+      const records = state.prizes.map(p => `<div class="prize-item"><span class="prize-icon">${p.icon}</span>
+        <span><strong>${esc(p.name)}</strong><small>${p.type === 'points' ? p.amount + '积分 · 原型演示奖励' : esc(p.desc)}</small></span>
+        ${p.type === 'points' ? `<span class="prize-state">${pointsStatus(p)}</span>` : `<button type="button" data-action="service" data-name="${esc(p.name)}">查看</button>`}</div>`).join('');
       return `<section class="view">${topbar('我的奖品', { back: true, light: true })}<div class="content">
-        <div class="points-card"><small>新春活动积分（演示）</small><strong>${state.points}</strong><small>积分明细以正式账户记录为准</small></div>
-        <div class="section-title"><h2>中奖记录</h2><span>${state.prizes.length} 项奖励记录</span></div>
+        <div class="points-card"><small>新春活动到账积分（演示）</small><strong>${state.points}</strong><small>积分明细以正式账户记录为准</small></div>
+        <div class="section-title"><div class="record-heading"><h2>中奖记录</h2><button type="button" class="points-help" data-action="points-help" aria-label="积分发放说明">?</button></div><span>${state.prizes.length} 项奖励记录</span></div>
         <div class="panel payout-card">
           <p>${cardStatus}</p>
-          <button type="button" class="secondary-btn" data-action="payout-card">填写积分发放卡号</button>
+          ${payoutAction}
         </div>
-        <div class="panel">${state.prizes.length === 0 ? '<div class="empty"><div class="empty-fu">福</div><strong>福气正在路上</strong><p>先去点亮一张福卡，<br>新春好礼会在这里等你。</p><button type="button" class="primary-btn" data-nav="home">去集福</button></div>' : state.prizes.map(p => `<div class="prize-item"><span class="prize-icon">${p.icon}</span><span><strong>${esc(p.name)}</strong><small>${esc(p.desc)}</small></span><button type="button" data-action="service" data-name="${esc(p.name)}">${p.type === 'badge' ? '查看' : '去使用'}</button></div>`).join('')}</div>
+        <div class="panel">${records || '<div class="empty"><div class="empty-fu">福</div><strong>福气正在路上</strong><p>先去点亮一张福卡，<br>新春好礼会在这里等你。</p><button type="button" class="primary-btn" data-nav="home">去集福</button></div>'}</div>
         <p class="hint">奖励记录与发放卡号确认均为原型演示。</p>
       </div></section>`;
     }
@@ -949,14 +964,15 @@
     }
 
     function render(resetScroll = false) {
-      const renderers = { preheat: renderPreheat, home: renderHome, pingan: renderPingan, shengqian: renderShengqian, nianwei: renderNianwei, shouhu: renderShouhu, huanxin: renderHuanxin, final: renderFinal, invite: renderInvite, prizes: renderPrizes, rules: renderRules, notices: renderNotices, product: renderProductPreview };
+      const renderers = { preheat: renderPreheat, home: renderHome, pingan: renderPingan, shengqian: renderShengqian, nianwei: renderNianwei, shouhu: renderShouhu, huanxin: renderHuanxin, final: renderFinal, invite: renderInvite, prizes: renderPrizes, rules: renderRules, notices: renderNotices, product: renderProductPreview, admin: renderAdmin, bind: renderBind, profile: renderMemberProfile };
       app.innerHTML = (renderers[state.page] || renderHome)();
+      app.closest('.phone').classList.toggle('admin-mode', state.page === 'admin');
       const dock = renderDock(state.page);
       actionDock.innerHTML = dock;
       actionDock.hidden = !dock;
       app.classList.toggle('has-dock', Boolean(dock));
       app.classList.toggle('has-service-dock', state.page === 'shengqian');
-      document.querySelectorAll('#prototypeNav [data-nav]').forEach(el => {
+      document.querySelectorAll('.prototype-sidebar [data-nav]').forEach(el => {
         const active = el.dataset.nav === state.page;
         el.classList.toggle('active', active);
         if (active) el.setAttribute('aria-current', 'page');
@@ -973,7 +989,11 @@
     }
 
     function navigate(page) {
-      if (!pages.some(p => p.id === page)) return;
+      if (!pages.some(p => p.id === page) && !['admin', 'bind', 'profile'].includes(page)) return;
+      if (cardDef(page)) {
+        if (!isCardOpen(page)) { toast('敬请期待'); return; }
+        if (!state.bound) { promptBind(page); return; }
+      }
       state.page = page;
       closeModal();
       closeSubscription();
@@ -998,14 +1018,18 @@
     }
 
     function openPayoutCard() {
+      if (!canSelectPayout()) return;
       openModal(`<div class="payout-modal">
         <h2 id="payout-title">确认积分发放卡号</h2>
         <p>请确认用于接收积分红包的会员卡号。</p>
         <form id="payout-form" class="payout-form">
           <div class="payout-vin"><strong>车辆 VIN</strong><span>•••••••••••••2027（示例）</span></div>
           <label for="payout-number">会员卡号</label>
-          <input id="payout-number" type="text" value="${esc(state.payoutCard)}" maxlength="48" required pattern=".*\\S.*" autocomplete="off" spellcheck="false" aria-describedby="payout-help" placeholder="请输入测试会员卡号">
-          <p id="payout-help">演示期间请使用测试卡号。</p>
+          <select id="payout-number" required aria-describedby="payout-help">
+            <option value="">请选择会员卡号</option>
+            ${demoAccount.cards.map(card => `<option value="${card}" ${state.payoutCard === card ? 'selected' : ''}>尾号 ${card.slice(-4)}（演示会员卡）</option>`).join('')}
+          </select>
+          <p id="payout-help">确认后，待发放的积分将发送至所选卡号（演示）。</p>
           <div class="button-row">
             <button type="button" class="secondary-btn" data-action="close-modal">取消</button>
             <button type="submit" class="primary-btn">确认</button>
@@ -1058,6 +1082,8 @@
     function lightCard(id) {
       const def = cardDef(id);
       if (!def || state.cards[id].lit || lightRequirement(id)) return;
+      if (!isCardOpen(id)) { toast('敬请期待'); return; }
+      if (!state.bound) { promptBind(id); return; }
       state.cards[id].lit = true;
       burst();
       render();
@@ -1071,12 +1097,14 @@
     function openRed(id) {
       const card = state.cards[id];
       if (!card || !card.lit || card.redUsed) { toast('本次红包机会已使用或当前不可开启'); return; }
+      if (!isCardOpen(id)) { toast('敬请期待'); return; }
+      if (!state.bound) { promptBind(id); return; }
+      const reward = awardPoints(id, cardDef(id).name + '福气红包', '福');
+      if (!reward) return;
       card.redUsed = true;
-      state.points += 2;
-      state.prizes.unshift({ name: cardDef(id).name + '福气红包', desc: '2积分 · 原型演示奖励', icon: '福', type: 'points' });
       burst();
       render();
-      openModal(`<div class="modal-fu">福</div><h2>福气到啦</h2><div class="reward-number">2积分<small>原型演示结果 · 非正式奖励</small></div><p>积分已放入“我的奖品”演示记录。</p><button type="button" class="primary-btn" data-nav="prizes">查看我的奖品</button><button type="button" class="secondary-btn" data-action="close-modal">收下祝福</button>`);
+      openModal(`<div class="modal-fu">福</div><h2>福气到啦</h2><div class="reward-number">${reward.amount}积分<small>原型演示 · ${pointsStatus(reward)}</small></div><p>中奖结果已记录到「我的奖品」。</p><button type="button" class="primary-btn" data-nav="prizes">查看我的奖品</button><button type="button" class="secondary-btn" data-action="close-modal">收下祝福</button>`);
     }
 
     document.addEventListener('click', event => {
@@ -1118,6 +1146,8 @@
       if (action === 'toggle-check') { const i = Number(target.dataset.index); state.checks[i] = !state.checks[i]; render(); return; }
       if (action === 'reveal-saving') { state.savingRevealed = true; render(); toast('省心权益已揭晓，愿新一年省时又省心'); return; }
       if (action === 'payout-card') { openPayoutCard(); return; }
+      if (action === 'prize-bind') { promptBind('prizes'); return; }
+      if (handleDemoAction(action, target)) return;
       if (action === 'answer') {
         if (state.quiz.selected !== null) return;
         const i = Number(target.dataset.index);
@@ -1132,19 +1162,28 @@
       if (action === 'select-scene') { state.huanxinScene = target.dataset.value; render(); return; }
       if (action === 'light-card') { lightCard(target.dataset.id); return; }
       if (action === 'open-red') { openRed(target.dataset.id); return; }
-      if (action === 'compose') { if (!allLit()) return; state.composed = true; burst(); render(); toast('五福汇合，新岁好运已就位'); return; }
+      if (action === 'compose') {
+        if (!allLit()) return;
+        if (state.openMode !== 'all') { toast('敬请期待'); return; }
+        if (!state.bound) { promptBind('final'); return; }
+        state.composed = true; burst(); render(); toast('五福汇合，新岁好运已就位'); return;
+      }
       if (action === 'open-final') {
         if (!allLit() || !state.composed || state.finalOpened) return;
-        state.finalOpened = true; state.points += 88;
-        state.prizes.unshift({ name: '五福临门新春红包', desc: '88积分 · 原型演示结果', icon: '福', type: 'points' });
+        if (state.openMode !== 'all') { toast('敬请期待'); return; }
+        if (!state.bound) { promptBind('final'); return; }
+        const reward = awardPoints('final', '五福临门新春红包', '福');
+        if (!reward) return;
+        state.finalOpened = true;
         state.prizes.unshift({ name: '五福临门限定会员勋章', desc: '2027新春 · 原型演示勋章', icon: '章', type: 'badge' });
         burst(); render();
-        openModal('<div class="modal-fu">福</div><h2>五福临门，好运到家</h2><div class="reward-number">88积分<small>原型演示结果 · 正式面额待配置</small></div><p>限定会员勋章已同步点亮。<br>愿新一年，所行皆顺，所归皆安。</p><button type="button" class="gold-btn" data-action="show-poster">查看新春祝福</button><button type="button" class="secondary-btn" data-nav="prizes">查看我的奖品</button>');
+        openModal(`<div class="modal-fu">福</div><h2>五福临门，好运到家</h2><div class="reward-number">${reward.amount}积分<small>原型演示 · ${pointsStatus(reward)}</small></div><p>限定会员勋章已同步点亮。<br>愿新一年，所行皆顺，所归皆安。</p><button type="button" class="gold-btn" data-action="show-poster">查看新春祝福</button><button type="button" class="secondary-btn" data-nav="prizes">查看我的奖品</button>`);
         return;
       }
       if (action === 'show-poster') { openModal('<div class="blessing-poster"><div class="poster-fu">福</div><h2>五福已至，新岁顺遂</h2><p>平安有路，省钱有方，年味有家，<br>守护有你，焕新有你。<br>愿新一年，所行皆顺，所归皆安。</p><span class="status-pill red">五福临门限定会员勋章</span></div><button type="button" class="primary-btn" data-action="poster-saved">生成祝福海报（演示）</button>'); return; }
       if (action === 'poster-saved') { toast('祝福海报已生成（原型演示）'); return; }
       if (action === 'share-invite') { showInviteSharePreview(); return; }
+      if (action === 'open-shared-home') { state.activityChannel = 'mini'; state.reminderChannel = 'mini'; navigate('home'); return; }
       if (action === 'switch-share-channel') {
         shareChannel = target.dataset.value === 'mini' ? 'mini' : 'app';
         showInviteSharePreview();
@@ -1157,28 +1196,40 @@
       }
       if (action === 'open-extra') {
         if (state.invited - state.inviteUsed <= 0) return;
-        state.inviteUsed += 1; state.points += 2;
-        state.prizes.unshift({ name: '邀请好友福气红包', desc: '2积分 · 原型演示奖励', icon: '友', type: 'points' });
+        if (!state.bound) { promptBind('invite'); return; }
+        const reward = awardPoints('invite', '邀请好友福气红包', '友');
+        if (!reward) return;
+        state.inviteUsed += 1;
         burst(); render();
-        openModal('<div class="modal-fu">友</div><h2>好友接福，好运同享</h2><div class="reward-number">2积分<small>原型演示结果 · 非正式奖励</small></div><button type="button" class="primary-btn" data-action="close-modal">收下福气</button>');
+        openModal(`<div class="modal-fu">友</div><h2>好友接福，好运同享</h2><div class="reward-number">${reward.amount}积分<small>原型演示 · ${pointsStatus(reward)}</small></div><button type="button" class="primary-btn" data-action="close-modal">收下福气</button>`);
         return;
       }
       if (action === 'service') { toast('即将跳转“' + target.dataset.name + '”（原型演示）'); return; }
       if (action === 'complete-all') {
+        if (state.openMode !== 'all') { toast('请在演示设置中开启全部福卡'); return; }
+        if (!state.bound) { promptBind('home'); return; }
         cardDefs.forEach(c => state.cards[c.id].lit = true);
         if (!state.finalOpened) state.composed = false;
         navigate('final'); toast(state.finalOpened ? '已集齐五福，可查看已领取的新春好礼' : '已集齐五福，可体验合成与开奖'); return;
       }
-      if (action === 'reset') { state = freshState(); closeModal(); navigate('home'); toast('全部演示进度已重置'); return; }
+      if (action === 'reset') { state = freshState(); shareChannel = initialChannel; closeModal(); navigate('home'); toast('全部演示进度已重置'); return; }
     });
 
     modalRoot.addEventListener('submit', event => {
       if (event.target.id !== 'payout-form') return;
       event.preventDefault();
-      state.payoutCard = event.target.querySelector('#payout-number').value.trim();
+      const card = event.target.querySelector('#payout-number').value;
+      if (!canSelectPayout() || !demoAccount.cards.includes(card)) return;
+      state.payoutCard = card;
+      settleRewards();
       render();
       closeModal();
       toast('积分发放卡号已确认');
+    });
+    document.addEventListener('submit', handleDemoSubmit);
+    app.addEventListener('input', event => {
+      const form = event.target.closest('#reward-config-form');
+      if (form) updateRewardTotals(form);
     });
 
     document.addEventListener('keydown', event => {
@@ -1187,7 +1238,7 @@
         closeSubscription();
         app.querySelector('[data-action="subscribe"]')?.focus({preventScroll: true});
       }
-      if (modalRoot.querySelector('#payout-form')) closeModal();
+      if (modalRoot.firstElementChild) closeModal();
     });
     buildNav();
     if (previewProduct) state.page = 'product';
