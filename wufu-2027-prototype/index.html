@@ -136,7 +136,6 @@
     .preheat-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; gap: 6px; }
     .preheat-actions .primary-btn { min-height: clamp(43px,6dvh,50px); padding: 6px; font-size: 14px; }
     .preheat-actions .text-btn { padding: 5px 8px; border: 1px solid var(--line); border-radius: 10px; background: #fff7e8; color: var(--red-deep); font-weight: 700; white-space: nowrap; }
-    .preheat-view .reminder-note { margin-top: 4px; text-align: left; line-height: 1.4; }
     .preheat-view .schedule { flex: 1; gap: 4px; grid-auto-rows: 1fr; }
     .preheat-view .schedule-item { min-height: 43px; grid-template-columns: 28px minmax(0,1fr) auto; gap: 7px; padding: 4px 7px; border-radius: 8px; }
     .preheat-view .schedule-dot { width: 28px; height: 28px; border-radius: 7px; font-size: 17px; }
@@ -659,14 +658,12 @@
           <div class="panel reminder-panel">
             <div class="panel-title"><h2>到点接福，不错过</h2><span>一次预约即可</span></div>
             <div class="preheat-actions">
-              <button type="button" class="primary-btn subscription-button" data-action="subscribe" aria-describedby="subscribe-flow" ${state.subscribed ? 'disabled' : ''}>${state.subscribed ? '已预约 · 福气到点提醒你' : '预约开五福提醒'}</button>
+              <button type="button" class="primary-btn subscription-button" data-action="subscribe" ${state.subscribed ? 'disabled' : ''}>${state.subscribed ? '已预约 · 福气到点提醒你' : '预约开五福提醒'}</button>
               <button type="button" class="text-btn" data-action="show-guide">查看集福攻略</button>
             </div>
-            <p class="hint reminder-note" id="subscribe-flow">${inMini ? '点击后打开小程序订阅通知。' : 'APP 内点击后跳转至「东风日产 人车生活」小程序，唤起订阅通知。'}</p>
-            <p class="hint reminder-note">预约后可在福卡开启时收到提醒，未预约也可参与。</p>
           </div>
           <div class="panel">
-            <div class="panel-title"><h2>五福分批到</h2><span>点击查看预告</span></div>
+            <div class="panel-title"><h2>五福分批到</h2></div>
             <div class="schedule">${cardDefs.map(c => {
               const [day, hour] = c.date.split(' ');
               return `<button type="button" class="schedule-item ${cardAppearance(c.id)}" data-nav="${c.id}" style="--card:${c.color}" title="${c.blessing}">
