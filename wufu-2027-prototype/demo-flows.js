@@ -86,7 +86,7 @@ function openPointsHelp() {
   openModal(`<h2 id="points-help-title">积分发放说明</h2>
     <p>潜客绑车后需加入会员，才能收到积分红包。已绑车且已入会的用户，请选择并确认用于发放积分的会员卡号。</p>
     <figure class="membership-flow"><figcaption>入会流程示意</figcaption><ol>
-      ${steps.map(([title, label], index) => `<li><strong>0${index + 1} · ${title}</strong><span>${label}</span>
+      ${steps.map(([title, label], index) => `<li><strong>0${index + 1} · ${title}</strong><span>点击${label}</span>
         <img src="${membershipScreenshots[index]}" alt="${title}页面的「${label}」位置"></li>`).join('')}
     </ol></figure>
     <button type="button" class="primary-btn" data-nav="profile">前往「我的」</button>`, 'points-help-title');
