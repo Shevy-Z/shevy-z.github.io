@@ -99,6 +99,7 @@
     .h5-app.has-dock { scroll-padding-bottom: calc(78px + var(--dock-extra, 0px) + env(safe-area-inset-bottom)); }
     .h5-app.has-service-dock { --dock-extra: 51px; }
     .dock-services { margin-bottom: 7px; }
+    .dock-services:last-child { margin-bottom: 0; }
     .dock-services button { min-height: 44px; padding-block: 6px; }
     .action-dock .gold-btn:disabled { opacity: .7; }
     .hint { margin: 9px 0 0; color: var(--muted); font-size: 11px; line-height: 1.65; text-align: center; }
@@ -225,15 +226,24 @@
     .segmented { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 12px; background: #f1e6d6; margin-bottom: 12px; }
     .segmented button { padding: 8px; border-radius: 9px; background: transparent; color: var(--muted); font-size: 12px; }
     .segmented button.active { background: #fff; color: var(--red-deep); font-weight: 700; box-shadow: 0 2px 8px rgba(90,40,20,.08); }
-    .checklist { display: grid; gap: 9px; }
-    .check-item { display: grid; grid-template-columns: 29px 1fr auto; align-items: center; gap: 10px; padding: 11px; background: #fff9ef; border: 1px solid #f0dfc8; border-radius: 12px; text-align: left; color: var(--ink); }
-    .check-item .check-num { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #f1dfc1; color: #8b4f2d; font-size: 11px; font-weight: 800; }
+    .checklist { display: grid; gap: 9px; list-style: none; margin: 0; padding: 0; }
+    .check-item { display: grid; grid-template-columns: 29px minmax(0,1fr); align-items: center; gap: 10px; padding: 11px; background: #fff9ef; border: 1px solid #f0dfc8; border-radius: 12px; text-align: left; color: var(--ink); }
+    .check-num { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #f1dfc1; color: #8b4f2d; font-size: 11px; font-weight: 800; }
     .check-item strong { display: block; font-size: 13px; }
     .check-item small { display: block; color: var(--muted); margin-top: 3px; font-size: 10px; }
-    .check-item .check-state { color: #ad8c76; font-size: 10px; }
-    .check-item.checked { background: #f0f7ee; border-color: #c8dfc9; }
-    .check-item.checked .check-num { background: var(--green); color: #fff; }
-    .check-item.checked .check-state { color: var(--green); }
+    .checklist-more { flex: none; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff7e8; color: var(--red-deep); font-size: 12px; font-weight: 700; }
+    .check-poster { overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #fffaf0; }
+    .check-poster header { padding: 23px 16px; color: #fff4d3; background: var(--festival-art, none) center / 100% 100% no-repeat #8e111c; }
+    .check-poster header span { font-size: 12px; }
+    .check-poster h1 { margin: 7px 0 0; font: 800 25px/1.25 "KaiTi", serif; }
+    .check-poster > ol { display: grid; gap: 12px; margin: 0; padding: 15px; list-style: none; }
+    .check-poster > ol > li { padding: 14px; border: 1px solid var(--line); border-radius: 13px; background: var(--paper); }
+    .check-poster h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 16px; }
+    .check-poster h2 .check-num { flex: none; }
+    .check-poster ul { margin: 0; padding-inline-start: 19px; color: #68493e; font-size: 13px; line-height: 1.7; }
+    .check-poster ul li + li { margin-top: 6px; }
+    .check-poster footer { padding: 0 15px 15px; color: #68493e; font-size: 11px; line-height: 1.65; }
+    .check-poster footer a { color: var(--red-deep); }
     .service-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
     .service-grid button { background: #fff9ef; border: 1px solid var(--line); color: var(--red-deep); border-radius: 12px; padding: 12px 6px; font-size: 12px; }
     .coupon-reveal { width: 100%; min-height: 150px; border-radius: 17px; padding: 18px; background: #a81420; color: #fff4d4; text-align: center; position: relative; overflow: hidden; }
@@ -530,10 +540,10 @@
     ];
 
     const cardDefs = [
-      { id: 'pingan', name: '平安福', char: '安', date: '1月15日 10:00', color: '#f6c8a9', blessing: '一路平安，团圆到家', intro: '勾一份返乡安心，让每一次出发都更有底气。' },
+      { id: 'pingan', name: '平安福', char: '安', date: '1月15日 10:00', color: '#f6c8a9', redPacket: true, blessing: '一路平安，团圆到家', intro: '看一份返乡自检清单，让每一次出发都更有底气。' },
       { id: 'shengqian', name: '省钱福', char: '省', date: '1月20日 10:00', color: '#f4d58c', blessing: '少走弯路，多省心', intro: '揭开新春省心权益，把更多时间留给团圆。' },
       { id: 'nianwei', name: '年味福', char: '年', date: '1月25日 10:00', color: '#f2b8aa', blessing: '所念皆团圆，所行皆坦途', intro: '浏览限量新春好礼，即可点亮年味福。' },
-      { id: 'shouhu', name: '守护福', char: '守', date: '1月30日 10:00', color: '#c6d8bd', blessing: '路上有守护，平安到万家', intro: '完成三道出行小题，把安心带在身边。' },
+      { id: 'shouhu', name: '守护福', char: '守', date: '1月30日 10:00', color: '#c6d8bd', redPacket: true, blessing: '路上有守护，平安到万家', intro: '完成三道出行小题，把安心带在身边。' },
       { id: 'huanxin', name: '焕新福', char: '新', date: '2月2日 10:00', color: '#c9dce3', blessing: '拂去风尘，新一年顺顺当当', intro: '选择你的过年用车场景，给爱车一份返程关怀。' }
     ];
 
@@ -573,7 +583,7 @@
       return {
         ...demoDefaults(),
         page: 'home', reminderChannel: initialChannel, activityChannel: initialChannel, subscribed: false, music: false, vehicle: 'oil',
-        cards, checks: [false, false, false, false], savingRevealed: false,
+        cards, pinganBrowseLeft: 5000, savingRevealed: false,
         payoutCard: '',
         quiz: { index: 0, selected: null, correct: 0 },
         huanxinScene: '', composed: false, finalOpened: false,
@@ -583,6 +593,8 @@
 
     let state = freshState();
     let toastTimer;
+    let pinganTimer;
+    let pinganBrowseStarted = null;
     const app = document.getElementById('app');
     const modalRoot = document.getElementById('modalRoot');
     const subscriptionRoot = document.getElementById('subscriptionRoot');
@@ -598,8 +610,9 @@
 
     function topbar(title, options = {}) {
       const light = options.light ? ' light' : '';
+      const backTarget = options.back === 'pingan' ? 'pingan' : 'home';
       const left = options.back
-        ? '<button class="icon-btn back-btn" type="button" data-nav="home" aria-label="返回集福主页">‹</button>'
+        ? `<button class="icon-btn back-btn" type="button" data-nav="${backTarget}" aria-label="${backTarget === 'pingan' ? '返回平安福' : '返回集福主页'}">‹</button>`
         : '<div class="brand">NISSAN<small>东风日产</small></div>';
       return `<div class="topbar${light}">
         <div class="topbar-side">${left}</div>
@@ -622,7 +635,7 @@
             <span class="mini-date">${def.date} 开放</span>
             <h1>${def.name}</h1>
             <p>${def.intro}</p>
-            <div style="margin-top:10px"><span class="status-pill ${card.lit ? 'on' : 'red'}">${card.lit ? '已点亮 · ' + def.blessing : id === 'nianwei' ? '待点亮' : '完成小互动即可点亮'}</span></div>
+            <div style="margin-top:10px"><span class="status-pill ${card.lit ? 'on' : 'red'}">${card.lit ? '已点亮 · ' + def.blessing : id === 'pingan' ? '浏览 5 秒自动点亮' : id === 'nianwei' ? '待点亮' : '完成小互动即可点亮'}</span></div>
           </div>
         </div>
         <div class="content">${body}</div>
@@ -684,7 +697,7 @@
           <div class="section-title"><h2>我的福卡</h2><span>${state.openMode === 'all' ? '演示均已开放' : '仅平安福已开放'}</span></div>
           <div class="fu-grid">${cardDefs.map((c, index) => {
             const s = state.cards[c.id];
-            const status = !s.lit ? '待点亮' : s.redUsed ? '已点亮' : '红包待开';
+            const status = !s.lit ? '待点亮' : c.redPacket && !s.redUsed ? '红包待开' : '已点亮';
             return `<button type="button" class="fu-card ${cardAppearance(c.id)}" data-nav="${c.id}" style="--card:${c.color};--pattern-x:${index * 25}%">
               <span class="fu-card-mark" aria-hidden="true">${c.char}</span>
               <span class="fu-card-name">${c.name}</span>
@@ -702,21 +715,61 @@
       </section>`;
     }
 
+    const tireCheck = {
+      name: '轮胎与胎压', summary: '看胎面和胎侧，核对冷胎压力',
+      detail: ['检查有无扎钉、裂纹、鼓包或异常磨损，发现问题先请专业人员检查。', '轮胎冷却时，按驾驶员侧门框标签或随车手册核对胎压。']
+    };
+    const brakeCheck = {
+      name: '制动系统', summary: '留意制动警告和制动时的异常',
+      detail: ['出发前留意仪表上的制动系统提示。', '若制动踏板脚感异常、制动距离变长或车辆制动时跑偏，联系专业人员检查。']
+    };
+    const travelChecks = {
+      oil: [tireCheck, brakeCheck, {
+        name: '蓄电池状态', summary: '留意启动情况和电池警告',
+        detail: ['留意启动是否比平时迟缓，以及仪表是否出现蓄电池或充电系统提示。', '如近期反复出现启动困难，请门店检查蓄电池和充电系统。']
+      }, {
+        name: '灯光与油液', summary: '查看车灯和常用油液',
+        detail: ['确认前照灯、转向灯、制动灯正常，雨刮和玻璃清洗装置可用。', '按车型手册核对机油、冷却液和玻璃清洗液等项目，如发现渗漏或异常提示，先安排检查。']
+      }],
+      electric: [tireCheck, brakeCheck, {
+        name: '动力电池与充电', summary: '确认余量，提前规划补能点',
+        detail: ['确认出发电量和仪表续航，结合低温、路况和路程预留补能余量。', '提前查看沿途充电站位置与接口是否适配，并准备备用站点。']
+      }, {
+        name: '灯光与冷却液', summary: '确认灯光并留意冷却系统提示',
+        detail: ['确认前照灯、转向灯、制动灯正常，雨刮和玻璃清洗装置可用。', '若车型配有适用的冷却回路，按随车手册检查。出现温度或冷却液警告时，请联系专业人员。']
+      }]
+    };
+
     function renderPingan() {
-      const items = state.vehicle === 'oil'
-        ? ['轮胎与胎压', '制动系统', '蓄电池状态', '灯光与油液']
-        : ['轮胎与胎压', '制动系统', '动力电池与充电', '灯光与冷却液'];
-      const done = state.checks.filter(Boolean).length;
+      const items = travelChecks[state.vehicle];
       const body = `<div class="panel">
-        <div class="panel-title"><h2>返乡安心自检</h2><span>${done}/4 项已了解</span></div>
-        <div class="segmented"><button type="button" class="${state.vehicle === 'oil' ? 'active' : ''}" data-action="set-vehicle" data-value="oil">油车车主</button><button type="button" class="${state.vehicle === 'electric' ? 'active' : ''}" data-action="set-vehicle" data-value="electric">电车车主</button></div>
-        <div class="checklist">${items.map((item, i) => `<button type="button" class="check-item ${state.checks[i] ? 'checked' : ''}" data-action="toggle-check" data-index="${i}">
-          <span class="check-num">${state.checks[i] ? '✓' : i + 1}</span><span><strong>${item}</strong><small>点一下，记下这一项</small></span><span class="check-state">${state.checks[i] ? '已了解' : '待查看'}</span>
-        </button>`).join('')}</div>
-        <p class="hint">本清单用于新春知识互动，具体检测建议以专业检查结果为准。</p>
+        <div class="panel-title"><h2>返乡安心自检</h2><button type="button" class="checklist-more" data-nav="pingan-guide">查看更多 <span aria-hidden="true">›</span></button></div>
+        <div class="segmented" role="group" aria-label="车辆类型"><button type="button" class="${state.vehicle === 'oil' ? 'active' : ''}" aria-pressed="${state.vehicle === 'oil'}" data-action="set-vehicle" data-value="oil">油车车主</button><button type="button" class="${state.vehicle === 'electric' ? 'active' : ''}" aria-pressed="${state.vehicle === 'electric'}" data-action="set-vehicle" data-value="electric">电车车主</button></div>
+        <ol class="checklist">${items.map(({name,summary}, i) => `<li class="check-item">
+          <span class="check-num" aria-hidden="true">${i + 1}</span><span><strong>${name}</strong><small>${summary}</small></span>
+        </li>`).join('')}</ol>
+        <p class="hint">具体检查方法以随车手册和专业检查结果为准。</p>
       </div>
       <div class="panel"><div class="panel-title"><h3>需要更多安心？</h3><span>服务直达</span></div><div class="service-grid"><button type="button" data-action="service" data-name="保养建议">查看保养建议</button><button type="button" data-action="service" data-name="预约维保">预约维保</button></div></div>`;
       return cardPage('pingan', body);
+    }
+
+    function renderPinganGuide() {
+      const isOil = state.vehicle === 'oil';
+      const vehicle = isOil ? '油车' : '电车';
+      return `<section class="view">${topbar('返乡安心自检长图', { back: 'pingan', light: true })}<div class="content">
+        <article class="check-poster">
+          <header><span>平安福 · 出发前自检</span><h1>${vehicle}返乡自检指南</h1></header>
+          <ol>${travelChecks[state.vehicle].map(({name,detail}, i) => `<li>
+            <h2><span class="check-num" aria-hidden="true">${i+1}</span>${name}</h2>
+            <ul>${detail.map(line => `<li>${line}</li>`).join('')}</ul>
+          </li>`).join('')}</ol>
+          <footer>按随车手册检查适用项目，遇到故障提示请联系专业人员。参考
+            <a href="https://www.nhtsa.gov/summer-driving-tips" target="_blank" rel="noopener">出行检查指南</a>
+            ${isOil ? '' : '<a href="https://www.nhtsa.gov/equipment/electric-and-hybrid-vehicles" target="_blank" rel="noopener">电车与充电指南</a>'}
+          </footer>
+        </article>
+      </div></section>`;
     }
 
     function renderShengqian() {
@@ -896,7 +949,7 @@
     function renderRules() {
       return `<section class="view">${topbar('活动规则', { back: true, light: true })}<div class="content"><div class="panel rules-body">
         <h2 style="margin-top:0">参与对象</h2><p>已登录并完成绑车认证的东风日产车主可集卡、抽奖及领取权益；潜客可浏览页面。</p>
-        <h2>集福方式</h2><ol><li>福卡按页面节点开放。年味福浏览商品后即可点亮，其余福卡按页面提示完成互动。</li><li>每张福卡仅点亮一次，对应基础红包机会按正式配置发放。</li><li>五福全部点亮后，可合成并开启一次五福红包。</li></ol>
+        <h2>集福方式</h2><ol><li>福卡按页面节点开放。平安福浏览 5 秒自动点亮，年味福浏览商品后即可点亮，其余福卡按页面提示完成互动。</li><li>平安福和守护福点亮后各可开一次单福红包，每张福卡仅可点亮一次。</li><li>五福全部点亮后，可合成并开启一次五福红包。</li></ol>
         <h2>邀请规则</h2><p>好友通过邀请链接进入并首次点亮任一福卡，记为一位有效好友。每位有效好友增加一次额外机会，最多五次。</p>
         <h2>奖励说明</h2><p>积分、卡券、实物和勋章分类型发放，奖励、概率、库存、有效期及使用限制以正式上线配置和奖品详情为准。限量奖励先到先得。</p>
         <h2>特别说明</h2><p>本页面为交互原型，展示的时间、积分、库存、邀请记录和业务跳转均为演示数据，不作为正式活动承诺。</p>
@@ -920,12 +973,32 @@
         </div></section>`;
     }
 
+    function pinganCountdownLabel() {
+      return `浏览中 · ${Math.ceil(state.pinganBrowseLeft / 1000)} 秒后自动点亮`;
+    }
+
+    function pausePinganBrowse() {
+      clearTimeout(pinganTimer);
+      if (pinganBrowseStarted === null) return;
+      state.pinganBrowseLeft = Math.max(0, state.pinganBrowseLeft - (performance.now() - pinganBrowseStarted));
+      pinganBrowseStarted = null;
+    }
+
+    function syncPinganBrowse() {
+      pausePinganBrowse();
+      if (state.page !== 'pingan' || !state.bound || state.cards.pingan.lit || document.hidden || modalRoot.firstElementChild) return;
+      if (state.pinganBrowseLeft === 0) { lightCard('pingan'); return; }
+      const button = actionDock.querySelector('[data-action="light-card"][data-id="pingan"]');
+      if (!button) return;
+      button.textContent = pinganCountdownLabel();
+      const untilNextSecond = state.pinganBrowseLeft - (Math.ceil(state.pinganBrowseLeft / 1000) - 1) * 1000;
+      pinganBrowseStarted = performance.now();
+      pinganTimer = setTimeout(syncPinganBrowse, untilNextSecond);
+    }
+
     function lightRequirement(id) {
       switch (id) {
-        case 'pingan': {
-          const remaining = state.checks.filter(checked => !checked).length;
-          return remaining ? `完成自检后点亮 · 还差${remaining}项` : '';
-        }
+        case 'pingan': return state.pinganBrowseLeft > 0 ? pinganCountdownLabel() : '';
         case 'shengqian': return state.savingRevealed ? '' : '揭晓权益后点亮';
         case 'shouhu': return state.quiz.index >= quizData.length ? '' : '完成3题后点亮';
         case 'huanxin': return state.huanxinScene ? '' : '选择用车场景后点亮';
@@ -945,6 +1018,7 @@
     function renderPrimaryAction(page) {
       const card = state.cards[page];
       if (card) {
+        if (card.lit && !cardDef(page).redPacket) return '';
         if (card.redUsed) return '<button type="button" class="gold-btn" data-nav="prizes">红包已开启 · 查看奖品</button>';
         if (card.lit) return `<button type="button" class="gold-btn" data-action="open-red" data-id="${page}">开福气红包</button>`;
         const requirement = lightRequirement(page);
@@ -964,7 +1038,7 @@
     }
 
     function render(resetScroll = false) {
-      const renderers = { preheat: renderPreheat, home: renderHome, pingan: renderPingan, shengqian: renderShengqian, nianwei: renderNianwei, shouhu: renderShouhu, huanxin: renderHuanxin, final: renderFinal, invite: renderInvite, prizes: renderPrizes, rules: renderRules, notices: renderNotices, product: renderProductPreview, admin: renderAdmin, bind: renderBind, profile: renderMemberProfile };
+      const renderers = { preheat: renderPreheat, home: renderHome, pingan: renderPingan, 'pingan-guide': renderPinganGuide, shengqian: renderShengqian, nianwei: renderNianwei, shouhu: renderShouhu, huanxin: renderHuanxin, final: renderFinal, invite: renderInvite, prizes: renderPrizes, rules: renderRules, notices: renderNotices, product: renderProductPreview, admin: renderAdmin, bind: renderBind, profile: renderMemberProfile };
       app.innerHTML = (renderers[state.page] || renderHome)();
       app.closest('.phone').classList.toggle('admin-mode', state.page === 'admin');
       app.closest('.prototype-shell').classList.toggle('show-admin', state.page === 'admin');
@@ -972,7 +1046,7 @@
       actionDock.innerHTML = dock;
       actionDock.hidden = !dock;
       app.classList.toggle('has-dock', Boolean(dock));
-      app.classList.toggle('has-service-dock', state.page === 'shengqian');
+      app.classList.toggle('has-service-dock', state.page === 'shengqian' && !state.cards.shengqian.lit);
       document.querySelectorAll('.prototype-sidebar [data-nav]').forEach(el => {
         const active = el.dataset.nav === state.page;
         el.classList.toggle('active', active);
@@ -983,6 +1057,7 @@
         app.scrollTop = 0;
         document.querySelector('#prototypeNav .active')?.scrollIntoView({block: 'nearest', inline: 'nearest'});
       }
+      syncPinganBrowse();
     }
 
     function buildNav() {
@@ -990,7 +1065,7 @@
     }
 
     function navigate(page) {
-      if (!pages.some(p => p.id === page) && !['admin', 'bind', 'profile'].includes(page)) return;
+      if (!pages.some(p => p.id === page) && !['admin', 'bind', 'profile', 'pingan-guide'].includes(page)) return;
       if (cardDef(page)) {
         if (!isCardOpen(page)) { toast('敬请期待'); return; }
         if (!state.bound) { promptBind(page); return; }
@@ -1011,11 +1086,13 @@
 
     function openModal(html, titleId) {
       modalRoot.innerHTML = `<div class="modal-backdrop" data-action="close-modal"><div class="modal" role="dialog" aria-modal="true"${titleId ? ` aria-labelledby="${titleId}"` : ''} data-modal-panel><button type="button" class="modal-close" data-action="close-modal" aria-label="关闭">×</button>${html}</div></div>`;
+      syncPinganBrowse();
     }
     function closeModal() {
       const restorePayoutFocus = modalRoot.querySelector('#payout-form');
       modalRoot.innerHTML = '';
       if (restorePayoutFocus) app.querySelector('[data-action="payout-card"]')?.focus({preventScroll: true});
+      syncPinganBrowse();
     }
 
     function openPayoutCard() {
@@ -1091,16 +1168,17 @@
       if (allLit()) {
         openModal(`<div class="modal-fu">福</div><h2>五福已集齐</h2><p>${def.name}已点亮，五份新春祝福都到齐了。<br>现在去合成五福，开启新春好礼。</p><button type="button" class="gold-btn" data-nav="final">去五福临门</button><button type="button" class="secondary-btn" data-action="close-modal">先看看本页</button>`);
       } else {
-        toast(`${def.name}已点亮，可在底部开福气红包`);
+        toast(def.redPacket ? `${def.name}已点亮，可在底部开福气红包` : `${def.name}已点亮`);
       }
     }
 
     function openRed(id) {
       const card = state.cards[id];
-      if (!card || !card.lit || card.redUsed) { toast('本次红包机会已使用或当前不可开启'); return; }
+      const def = cardDef(id);
+      if (!def?.redPacket || !card.lit || card.redUsed) { toast('本次红包机会已使用或当前不可开启'); return; }
       if (!isCardOpen(id)) { toast('敬请期待'); return; }
       if (!state.bound) { promptBind(id); return; }
-      const reward = awardPoints(id, cardDef(id).name + '福气红包', '福');
+      const reward = awardPoints(id, def.name + '福气红包', '福');
       if (!reward) return;
       card.redUsed = true;
       burst();
@@ -1143,8 +1221,7 @@
         openModal('<h2>安心回家·开心纳五福攻略</h2><div class="guide-steps"><div class="guide-step"><span>1</span><div><strong>绑车登录</strong><small>在东风日产APP或人车生活小程序完成绑车认证。</small></div></div><div class="guide-step"><span>2</span><div><strong>到点点亮</strong><small>按节点进入福卡，完成一次轻互动即可点亮。</small></div></div><div class="guide-step"><span>3</span><div><strong>集齐开奖</strong><small>五福集齐后合成，开启五福红包和新春祝福。</small></div></div></div><button type="button" class="primary-btn" data-action="close-modal">我知道啦</button>');
         return;
       }
-      if (action === 'set-vehicle') { state.vehicle = target.dataset.value; state.checks = [false, false, false, false]; render(); return; }
-      if (action === 'toggle-check') { const i = Number(target.dataset.index); state.checks[i] = !state.checks[i]; render(); return; }
+      if (action === 'set-vehicle') { state.vehicle = target.dataset.value; render(); return; }
       if (action === 'reveal-saving') { state.savingRevealed = true; render(); toast('省心权益已揭晓，愿新一年省时又省心'); return; }
       if (action === 'payout-card') { openPayoutCard(); return; }
       if (action === 'prize-bind') { promptBind('prizes'); return; }
@@ -1213,7 +1290,7 @@
         if (!state.finalOpened) state.composed = false;
         navigate('final'); toast(state.finalOpened ? '已集齐五福，可查看已领取的新春好礼' : '已集齐五福，可体验合成与开奖'); return;
       }
-      if (action === 'reset') { state = freshState(); shareChannel = initialChannel; closeModal(); navigate('home'); toast('全部演示进度已重置'); return; }
+      if (action === 'reset') { pausePinganBrowse(); state = freshState(); shareChannel = initialChannel; navigate('home'); toast('全部演示进度已重置'); return; }
     });
 
     modalRoot.addEventListener('submit', event => {
@@ -1228,6 +1305,7 @@
       toast('积分发放卡号已确认');
     });
     document.addEventListener('submit', handleDemoSubmit);
+    document.addEventListener('visibilitychange', syncPinganBrowse);
     app.addEventListener('input', event => {
       const form = event.target.closest('#reward-config-form');
       if (form) updateRewardTotals(form);
