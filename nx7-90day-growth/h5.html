@@ -7,7 +7,7 @@
   <meta name="description" content="NX7 车主 90 天成长计划 H5">
   <title>NX7 · 90 天成长计划</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./styles.css?v=36">
+  <link rel="stylesheet" href="./styles.css?v=37">
 </head>
 <body class="h5-page" data-page="h5">
   <div class="h5-shell" hidden>
@@ -48,6 +48,11 @@
           <details class="h5-preview-controls">
             <summary>演示设置</summary>
             <div class="h5-preview-options">
+              <label for="h5LoginOptions">是否登录</label>
+              <select id="h5LoginOptions">
+                <option value="loggedIn">已登录</option>
+                <option value="guest">未登录</option>
+              </select>
               <label for="h5WeekOptions">周状态</label>
               <select id="h5WeekOptions">
                 <option value="binding">仅开启第一周第一个任务</option>
@@ -130,6 +135,16 @@
       <p id="ownerEligibilityMessage">本次活动仅限NX7车主参与</p>
       <form method="dialog">
         <button class="primary-action" type="submit" autofocus>知道了</button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="owner-eligibility-dialog" id="h5LoginDialog" aria-labelledby="h5LoginTitle" aria-describedby="h5LoginMessage">
+    <div class="eligibility-panel">
+      <h2 id="h5LoginTitle">温馨提示</h2>
+      <p id="h5LoginMessage">亲，您还未登录，<span>请登录后参加，谢谢</span></p>
+      <form method="dialog">
+        <button class="primary-action" type="submit" autofocus>去登录</button>
       </form>
     </div>
   </dialog>
@@ -217,6 +232,6 @@
     </div>
   </div>
   <div class="toast" id="toast" role="status"></div>
-  <script src="./app.js?v=38"></script>
+  <script src="./app.js?v=41"></script>
 </body>
 </html>

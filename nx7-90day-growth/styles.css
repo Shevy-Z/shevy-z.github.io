@@ -69,7 +69,7 @@ a { color: inherit; }
 
 /* H5 */
 .h5-page { min-height: 100vh; background: #e6e8eb; }
-/* 非车主预览只展示静态封面，遮罩和提示卡均限制在手机屏幕内。 */
+/* 登录和车主资格提示共用手机框，遮罩仅覆盖手机屏幕。 */
 .owner-eligibility-dialog {
   --screen-height: min(832px, 200vw - 56px, 100dvh - 40px);
   container-type: inline-size;
@@ -87,6 +87,12 @@ a { color: inherit; }
 }
 .owner-eligibility-dialog[open] { display: grid; place-items: center; }
 .owner-eligibility-dialog::backdrop { background: transparent; }
+#h5LoginDialog::backdrop { background: #e6e8eb; }
+html:has(#h5LoginDialog[open]) { overflow: hidden; }
+#h5LoginMessage span { display: block; }
+/* 未登录时，让置灰按钮的点击交给任务卡片处理。 */
+.h5-guest .task-card button:disabled { pointer-events: none; }
+.h5-guest :is(.task-card, .h5-target-screen) { cursor: pointer; }
 .owner-eligibility-dialog::before { content: ""; position: absolute; inset: 0; z-index: 2; background: rgba(8,14,24,.54); }
 .eligibility-screen { position: absolute; inset: 0; color: #fff; background: linear-gradient(155deg, #24344b, #0f1724 54%, #111c2b); }
 .eligibility-screen::before, .eligibility-screen::after { content: ""; position: absolute; left: 50%; transform: translateX(-50%); border-radius: 99px; z-index: 2; }

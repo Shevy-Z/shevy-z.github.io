@@ -243,6 +243,7 @@ const CONFIRMATIONS = [
 ];
 
 const H5_GENERAL_FEATURES = [
+  ['车主端 H5', '活动首页', '车主认证', '登录提示', '未登录时可浏览活动页。点击任务、周次、奖励、规则和其他活动入口时提示登录，登录后留在当前页面，由用户再次操作。'],
   ['车主端 H5', '活动首页', '车主认证', '绑车认证状态', '非 NX7 车主收到活动限制提示，点击「知道了」退出活动。未绑车时仅开放「绑定 APP · 首见礼」，达标后解锁已开放周次的其他任务，并同步「我的」页认证状态。'],
   ['车主端 H5', '活动首页', '进度与奖励', '成长进度总览', '展示活动天数、当前阶段、任务完成进度、累计积分及成长值。'],
   ['车主端 H5', '活动首页', '进度与奖励', '活动结束提示', '从个人首次进入活动页起计时 90 天，展示截止时间。到期后天数停在第 90 天，关闭做任务、提交和补交入口，期内已达标的奖励仍可领取。'],
@@ -287,6 +288,7 @@ const storageKeys = {
   h5FirstVisit: 'nx7-90day-h5-first-visit-v1',
   h5StarterDeadline: 'nx7-90day-h5-starter-deadline-v1',
   h5Preview: 'nx7-90day-h5-preview-v1',
+  h5LoggedIn: 'nx7-90day-h5-logged-in-v1',
   h5Version: 'nx7-90day-h5-version'
 };
 const REVIEW_IMAGE_MAX_MB = 3;
@@ -585,10 +587,15 @@ function initH5() {
 
   const params = new URLSearchParams(window.location.search);
   const vehicleModel = params.get('vehicleModel')?.trim().toUpperCase();
-  if (vehicleModel && vehicleModel !== 'NX7') {
+  const nonOwner = vehicleModel && vehicleModel !== 'NX7';
+  let loggedIn = readJSON(storageKeys.h5LoggedIn, true);
+  if (nonOwner && loggedIn) {
     const eligibilityDialog = $('#ownerEligibilityDialog');
     eligibilityDialog.addEventListener('cancel', event => event.preventDefault());
     eligibilityDialog.addEventListener('close', () => window.location.replace('./index.html'));
+    window.addEventListener('storage', event => {
+      if (event.key === storageKeys.h5LoggedIn && !readJSON(storageKeys.h5LoggedIn, true)) window.location.reload();
+    });
     eligibilityDialog.showModal();
     return;
   }
@@ -739,7 +746,7 @@ function initH5() {
     const review = reviews[key];
     const status = taskState(SAMPLE_OWNERS[0], task, state, reviews);
     const samplePending = status === 'pending' && !state.reviews[key] && Boolean(review);
-    const canSubmit = !hasEnded() && !starterExpired(task.id) && isUnlocked(task.id) &&
+    const canSubmit = loggedIn && !hasEnded() && !starterExpired(task.id) && isUnlocked(task.id) &&
       (status === 'todo' || (status === 'rejected' && !noRetriesLeft(review)) || (allowSampleReplacement && samplePending));
     return { state, key, review, status, samplePending, canSubmit };
   };
@@ -873,6 +880,58 @@ function initH5() {
     dialog.setAttribute('aria-hidden', 'true');
     openedTaskId = null;
   };
+
+  // 登录状态单独保存，切换登录不改变绑车、倒计时、审核或领奖进度。
+  const loginOptions = $('#h5LoginOptions');
+  const loginDialog = $('#h5LoginDialog');
+  const applyLogin = value => {
+    loggedIn = value;
+    loginOptions.value = loggedIn ? 'loggedIn' : 'guest';
+    document.body.classList.toggle('h5-guest', !loggedIn);
+    if (!loggedIn) {
+      if (rulesDialog.open) rulesDialog.close();
+      if (guideDialog.open) guideDialog.close();
+      if (openedTaskId) closeTask();
+      guideProofForm.reset();
+    } else {
+      if (loginDialog.open) loginDialog.close();
+      // 直接访问非 NX7 演示链接时，先完成登录，再按原流程检查车型。
+      if (nonOwner) window.location.reload();
+    }
+  };
+  const setLogin = value => {
+    writeJSON(storageKeys.h5LoggedIn, value);
+    applyLogin(value);
+  };
+  applyLogin(loggedIn);
+  loginOptions.addEventListener('change', () => {
+    setLogin(loginOptions.value === 'loggedIn');
+    previewControls.open = false;
+  });
+  $('form', loginDialog).addEventListener('submit', event => {
+    event.preventDefault();
+    setLogin(true);
+    if (!nonOwner) showToast('模拟登录成功');
+  });
+  loginDialog.addEventListener('click', event => {
+    if (event.target === loginDialog) loginDialog.close();
+  });
+  // 在各个按钮与链接处理事件之前统一拦截，保留浏览、滚动和演示设置。
+  const requireLogin = event => {
+    if (loggedIn || previewControls.contains(event.target) || loginDialog.contains(event.target)) return;
+    if (event.type === 'auxclick' && event.button !== 1) return;
+    if (event.type !== 'submit' && !event.target.closest('a, button, label, input, select, textarea, .task-card, .h5-target-screen')) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    previewControls.open = false;
+    if (!loginDialog.open) {
+      if (!$('.eligibility-screen', loginDialog)) {
+        loginDialog.prepend($('#ownerEligibilityDialog .eligibility-screen').cloneNode(true));
+      }
+      loginDialog.showModal();
+    }
+  };
+  for (const type of ['click', 'auxclick', 'submit']) document.addEventListener(type, requireLogin, true);
 
   const openTask = id => {
     if (hasEnded()) return render();
@@ -1178,6 +1237,10 @@ function initH5() {
     closeTask();
   });
   window.addEventListener('storage', event => {
+    if (event.key === storageKeys.h5LoggedIn || !event.key) {
+      applyLogin(readJSON(storageKeys.h5LoggedIn, true));
+      return;
+    }
     if (event.key === storageKeys.h5StarterDeadline) {
       const deadline = readJSON(storageKeys.h5StarterDeadline, null);
       if (Number.isFinite(deadline)) {
@@ -1205,6 +1268,7 @@ function initH5() {
   };
   window.addEventListener('pageshow', event => {
     if (!event.persisted) return;
+    applyLogin(readJSON(storageKeys.h5LoggedIn, true));
     preview = readH5Preview();
     day = elapsedDay();
     renderOnEntry();
