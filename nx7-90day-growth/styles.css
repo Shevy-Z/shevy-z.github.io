@@ -191,6 +191,9 @@ a { color: inherit; }
 .h5-content { padding: 30px 18px calc(28px + env(safe-area-inset-bottom, 0px)); }
 .section-intro { display: flex; align-items: end; justify-content: space-between; gap: 12px; }
 .section-intro h2 { margin: 0; font-size: 23px; }
+.h5-rules-link { flex: none; margin-left: auto; padding: 0 3px; min-height: 32px; border: 0; background: none; color: #a32d25; font-size: 14px; font-weight: 650; scroll-margin-top: 56px; }
+.h5-rules-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.h5-rules-link:focus-visible { outline: 2px solid #a32d25; outline-offset: 2px; border-radius: 5px; }
 .h5-preview-controls { position: relative; flex: 0 0 auto; }
 .h5-preview-controls summary { display: flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 5px; border-radius: 6px; color: #626c7b; cursor: pointer; font-size: 12px; list-style: none; }
 .h5-preview-controls summary::-webkit-details-marker { display: none; }
@@ -206,8 +209,28 @@ a { color: inherit; }
 .h5-task-destination h1 { margin: 8px 0; font-size: 23px; }
 .h5-task-destination p { color: #505966; line-height: 1.6; }
 .h5-task-destination .primary-action { width: 100%; margin-top: 8px; }
-.h5-guide-dialog { width: min(440px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 18px; color: var(--ink); box-shadow: 0 24px 70px rgba(12,19,30,.3); }
-.h5-guide-dialog::backdrop { background: rgba(16,23,34,.63); }
+.h5-guide-dialog, .h5-rules-dialog { width: min(440px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 18px; color: var(--ink); box-shadow: 0 24px 70px rgba(12,19,30,.3); }
+.h5-guide-dialog::backdrop, .h5-rules-dialog::backdrop { background: rgba(16,23,34,.63); }
+html:has(.h5-rules-dialog[open]) { overflow: hidden; }
+.h5-rules-dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: min(82vh, 760px);
+  height: min(82dvh, 760px);
+  overflow: hidden;
+}
+.h5-rules-dialog h2 span { display: block; margin-bottom: 4px; font-size: 13px; color: #9d2821; }
+.h5-rules-body { padding: 18px 20px 24px; overflow: auto; overscroll-behavior: contain; overflow-wrap: anywhere; color: #3e4855; font-size: 15px; line-height: 1.75; }
+.h5-rules-body h3 { margin: 0; font-size: 17px; color: var(--navy); }
+.h5-rules-body p + h3 { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.h5-rules-body p { margin: 10px 0 0; }
+.h5-rules-body .rule-number, .h5-rules-body strong { font-weight: 650; color: #283244; }
+.h5-rules-body mark { background: #ffedb3; color: #9d2821; font-weight: 700; }
+.h5-rules-body a { color: #9d2821; font-weight: 700; }
+@media (max-height: 480px) {
+  .h5-rules-dialog[open] { height: calc(100dvh - 32px); }
+  .h5-rules-dialog .h5-guide-header, .h5-rules-dialog .h5-guide-footer { padding-block: 9px; }
+}
 .h5-guide-header { position: relative; padding: 20px 58px 16px 20px; border-bottom: 1px solid #e6e9ee; }
 .h5-guide-header > p { margin: 0 0 5px; color: #9d2821; font-size: 14px; font-weight: 700; }
 .h5-guide-header h2 { margin: 0; font-size: 21px; white-space: pre-line; }

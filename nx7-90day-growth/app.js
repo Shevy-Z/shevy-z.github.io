@@ -583,13 +583,21 @@ function initH5() {
     for (const button of versionButtons) {
       button.setAttribute('aria-pressed', String(button.dataset.h5Version === version));
     }
-    for (const rule of $$('[data-rule-version]')) rule.hidden = rule.dataset.ruleVersion !== version;
   };
   const requestedVersion = params.get('version') || readJSON(storageKeys.h5Version, '2');
   applyVersion(requestedVersion === '1' ? '1' : '2');
   const h5TaskWeeks = new Map([...h5Tasks].map(([id, task]) => [id, h5TaskWeek(task)]));
   const weekButtons = $$('#stageTabs [data-week]');
   const previewControls = $('.h5-preview-controls');
+  const rulesDialog = $('#activityRulesDialog');
+  $('#activity-rules').addEventListener('click', () => {
+    previewControls.open = false;
+    rulesDialog.showModal();
+    $('.h5-rules-body', rulesDialog).scrollTop = 0;
+  });
+  rulesDialog.addEventListener('click', event => {
+    if (event.target === rulesDialog) rulesDialog.close();
+  });
   const weekOptions = $('#h5WeekOptions');
   const taskOptions = $('#h5TaskOptions');
   const countdownOptions = $('#h5CountdownOptions');
