@@ -590,10 +590,22 @@ function initH5() {
   const weekButtons = $$('#stageTabs [data-week]');
   const previewControls = $('.h5-preview-controls');
   const rulesDialog = $('#activityRulesDialog');
-  $('#activity-rules').addEventListener('click', () => {
+  const rulesBody = $('.h5-rules-body', rulesDialog);
+  const rulesPreview = $('#activity-rules .h5-rules-body');
+  const showFullRules = $('#showFullRules');
+  // 页底节选和弹窗共用同一份正文，截到「虚拟奖励」条款末尾。
+  for (const paragraph of rulesBody.children) {
+    const copy = paragraph.cloneNode(true);
+    rulesPreview.append(copy);
+    if (paragraph.hasAttribute('data-preview-end')) {
+      copy.append(showFullRules);
+      break;
+    }
+  }
+  showFullRules.addEventListener('click', () => {
     previewControls.open = false;
     rulesDialog.showModal();
-    $('.h5-rules-body', rulesDialog).scrollTop = 0;
+    rulesBody.scrollTop = 0;
   });
   rulesDialog.addEventListener('click', event => {
     if (event.target === rulesDialog) rulesDialog.close();

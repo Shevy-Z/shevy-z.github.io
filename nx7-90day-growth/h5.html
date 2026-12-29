@@ -7,7 +7,7 @@
   <meta name="description" content="NX7 车主 90 天成长计划 H5">
   <title>NX7 · 90 天成长计划</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./styles.css?v=34">
+  <link rel="stylesheet" href="./styles.css?v=35">
 </head>
 <body class="h5-page" data-page="h5">
   <div class="h5-shell" hidden>
@@ -45,7 +45,6 @@
       <section class="h5-content">
         <div class="section-intro">
           <div><p class="eyebrow">成长地图</p><h2 id="weeklyTasksHeading">每周任务</h2></div>
-          <button type="button" class="h5-rules-link" id="activity-rules" aria-haspopup="dialog" aria-controls="activityRulesDialog">活动规则</button>
           <details class="h5-preview-controls">
             <summary>演示设置</summary>
             <div class="h5-preview-options">
@@ -85,6 +84,13 @@
         </div>
 
         <div class="task-list" id="h5TaskList" role="region" aria-labelledby="weeklyTasksHeading" aria-live="polite"></div>
+
+        <section class="h5-rules-preview" id="activity-rules" aria-labelledby="rulesPreviewHeading">
+          <h2 id="rulesPreviewHeading">活动规则</h2>
+          <div class="h5-rules-body">
+            <button type="button" class="h5-rules-link" id="showFullRules" aria-haspopup="dialog" aria-controls="activityRulesDialog">查看完整活动规则</button>
+          </div>
+        </section>
       </section>
     </main>
     <main class="h5-task-destination" id="h5TaskDestination" hidden>
@@ -139,7 +145,7 @@
       <p><span class="rule-number">（3）、</span><strong>凭证审核</strong>（座舱基础设置、能耗得分、远程开空调、平均电耗达标、驾驶行为得分、驾驶辅助学习、组合驾驶辅助体验等）：上传清晰可辨的车机设置或东风日产APP界面照片，格式限JPG／PNG／WebP，单张不超过3MB；照片模糊、与任务无关、使用网图或重复凭证、篡改拼接、遮挡关键信息的，不予通过。东风日产在收到凭证后7个工作日内完成审核；审核被驳回的，可在任务期结束前补交1次，逾期或补交后仍未通过视为未达标；</p>
       <p><span class="rule-number">（4）、</span><strong>首保提醒</strong>：点击查看即算任务完成，对应的积分将在用户实际到店完成首保后发放；首保有效期为购车后6个月或行驶里程5000公里（以先到者为准）。</p>
       <h3>三、奖励发放</h3>
-      <p><span class="rule-number">1. </span><strong>虚拟奖励</strong>（积分、成长值、电子勋章等）：于达标或审核通过后30个工作日内发放至车主账号，可在东风日产APP／人车生活小程序【我的】页面查询；</p>
+      <p data-preview-end><span class="rule-number">1. </span><strong>虚拟奖励</strong>（积分、成长值、电子勋章等）：于达标或审核通过后30个工作日内发放至车主账号，可在东风日产APP／人车生活小程序<span class="rules-query">【我的】页面查询；</span></p>
       <p><span class="rule-number">2. </span>积分有效期、使用范围及兑换规则按东风日产会员积分规则执行，逾期未使用的按该规则失效；</p>
       <p><span class="rule-number">3. </span><strong>商城订单类奖励</strong>：通过积分在商城下单的车品、保养套餐所对应的活动奖励，于订单确认收货后7天内发放；订单后续发生退货、退款或交易取消的，对应奖励不予发放，已发放的，东风日产有权收回；</p>
       <p><span class="rule-number">4. </span>奖励不可转赠、不可兑换现金、不可倒卖套现；每位用户限领取1次，领取后不可重置、不可延期；</p>
@@ -201,6 +207,6 @@
     </div>
   </div>
   <div class="toast" id="toast" role="status"></div>
-  <script src="./app.js?v=36"></script>
+  <script src="./app.js?v=37"></script>
 </body>
 </html>
