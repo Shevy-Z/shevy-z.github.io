@@ -15,7 +15,7 @@ function demoDefaults() {
     openMode: 'all', bound: true, member: true, bindTarget: 'home',
     adminTab: 'records', filters: { phone: '', vin: '' },
     rewards: {
-      regular: Object.fromEntries(['invite', ...cardDefs.map(card => card.id)].map(id => [id, { amount: 2, stock: 1000 }])),
+      regular: Object.fromEntries(['invite', ...cardDefs.filter(card => card.redPacket).map(card => card.id)].map(id => [id, { amount: 2, stock: 1000 }])),
       final: [
         [1, 114310, 70], [8, 32660, 20], [18, 8165, 5], [28, 4899, 3],
         [68, 2450, 1.5], [88, 817, .49], [8888, 2, .01]
@@ -242,10 +242,10 @@ function renderRewardConfig() {
   const headers = '<th scope="col">奖项</th><th scope="col">积分</th><th scope="col">份数</th>';
   return `<form id="reward-config-form" class="demo-form admin-form">
     <section class="admin-surface">
-    <div class="admin-surface-header"><h2>邀请红包与各福卡红包</h2></div>
+    <div class="admin-surface-header"><h2>邀请红包与单福红包</h2></div>
     <div class="admin-table-wrap"><table class="admin-table"><thead><tr>${headers}</tr></thead><tbody>
       ${rewardConfigRow('invite', '邀请红包', regular.invite)}
-      ${cardDefs.map(c => rewardConfigRow(c.id, c.name + '红包', regular[c.id])).join('')}
+      ${cardDefs.filter(c => c.redPacket).map(c => rewardConfigRow(c.id, c.name + '红包', regular[c.id])).join('')}
     </tbody></table></div></section>
     <section class="admin-surface">
     <div class="admin-surface-header"><h2>五福积分红包</h2></div>
