@@ -125,7 +125,7 @@ const H5_TASK_COPY = {
     condition: '上传组合驾驶辅助统计截图，组合驾驶时长大于10分钟或5公里，审核通过后发放'
   },
   'co-maintenance': {
-    title: '首保提醒', desc: '首保回厂提醒信息查看后发放', reward: '+300积分',
+    title: '首保提醒', desc: '首保回厂提醒信息查看并到店首保后发放', reward: '+300积分',
     guide: '查看首保回厂提醒信息，并按建议时间或里程（购车6个月或行驶5000公里，以先到者为准）完成首保',
     condition: '首保回厂提醒信息查看且到店完成首保后发放奖励（到店首保不限于90天内完成）'
   },
@@ -145,7 +145,7 @@ const H5_TASK_COPY = {
     condition: '好友到店购车'
   },
   'co-shop': {
-    title: '积分首购任务', desc: '使用积分下单后发放', reward: '购物100积分+套餐300积分',
+    title: '积分首购任务', desc: '在商城使用积分下单车品或保养套餐', reward: '购物100积分+套餐300积分',
     guide: '在商城使用积分下单车品或保养套餐',
     condition: '订单支付完成、积分消耗成功'
   },
@@ -172,7 +172,6 @@ const H5_NO_JUMP_TASKS = new Set([
 const H5_VERSION_ONE_TASKS = {
   'd3-energy': { type: '首次充电', modeKey: 'auto', action: '查看进度' },
   'd4-adas': { type: '遥控泊车', modeKey: 'auto', action: '体验功能' },
-  'd5-voice': { type: 'APP 远控', modeKey: 'auto', action: '打开远控' },
   'remote-unlock': { type: 'APP 远控', modeKey: 'auto', action: '查看指引' },
   'd6-custom': { type: '个性化', modeKey: 'auto', action: '查看指引' }
 };
@@ -183,7 +182,6 @@ function needsImageProof(task) {
 const H5_MINI_JUMP_RULES = {
   'd0-bind': 'app-toast',
   'd4-adas': 'mini-unavailable',
-  'd5-voice': 'mini-unavailable',
   'remote-unlock': 'mini-unavailable',
   'd6-custom': 'mini-unavailable'
 };
@@ -192,14 +190,15 @@ const H5_COMMUNITY_TARGETS = {
   app: { title: '社区发帖', image: 'guide-community-app.jpg', alt: 'APP 社区发帖页面截图，含标题、正文和提交按钮。' },
   mini: { title: '社区发帖', image: 'guide-community-mini.jpg', alt: '小程序社区发帖页面截图，含推荐话题和提交按钮。' }
 };
+const H5_SHOP_TARGET = { title: '商城首页', image: 'guide-shop.png', alt: '东风日产商城首页，车品和保养套餐购物入口' };
 const H5_TARGETS = {
+  'co-shop': { app: H5_SHOP_TARGET, mini: H5_SHOP_TARGET },
   'd0-bind': { app: { title: '绑定车辆', image: 'guide-bind-app.jpg', alt: 'APP 绑定车辆页，提供扫码绑车和手动填写两种方式' } },
   'd0-profile': {
     app: { title: '个人信息', image: 'guide-profile-app.jpg', alt: 'APP 个人信息页截图，含昵称、性别、我的地址入口。账号资料已遮盖。' },
     mini: { title: '用户信息', image: 'guide-profile-mini.jpg', alt: '小程序用户信息页截图，含昵称、性别、收货地址入口和保存按钮。账号资料已遮盖。' }
   },
   'd4-adas': { app: { title: '遥控泊车', image: 'guide-parking-app.jpg', alt: 'APP 遥控泊车页面截图，含遥控泊车和遥控直行入口。' } },
-  'd5-voice': { app: { title: '远程空调', image: 'guide-climate-app.jpg', alt: 'APP 远程空调页面截图，含温度设置和开启空调入口。' } },
   'remote-unlock': { app: { title: '远程解锁', image: 'guide-unlock-app.jpg', alt: '东风日产 APP「爱车」页，显示车门解锁入口。' } },
   'd6-custom': { app: { title: '哨兵模式', image: 'guide-sentry-app.jpg', alt: 'APP 哨兵模式页面截图，含哨兵模式开关。' } },
   'week3-ugc': H5_COMMUNITY_TARGETS,
@@ -246,12 +245,12 @@ const CONFIRMATIONS = [
 const H5_GENERAL_FEATURES = [
   ['车主端 H5', '活动首页', '车主认证', '绑车认证状态', '非 NX7 车主收到活动限制提示，点击「知道了」退出活动。未绑车时仅开放「绑定 APP · 首见礼」，达标后解锁已开放周次的其他任务，并同步「我的」页认证状态。'],
   ['车主端 H5', '活动首页', '进度与奖励', '成长进度总览', '展示活动天数、当前阶段、任务完成进度、累计积分及成长值。'],
-  ['车主端 H5', '活动首页', '进度与奖励', '活动结束提示', '活动天数最多显示 90 天，第 91 天起进入活动页时提示活动已结束。'],
+  ['车主端 H5', '活动首页', '进度与奖励', '活动结束提示', '从个人首次进入活动页起计时 90 天，展示截止时间。到期后天数停在第 90 天，关闭做任务、提交和补交入口，期内已达标的奖励仍可领取。'],
   ['车主端 H5', '每周任务', '成长地图', '切换任务周次', '展示五周任务标签，选择已开放周次可切换任务列表，点击未开放周次时提示敬请期待。'],
   ['车主端 H5', '每周任务', '成长地图', '本周目的', '根据当前所选周次展示一句话的任务目标。'],
   ['车主端 H5', '每周任务', '任务交互', '查看任务说明', '从任务卡片点击「去完成」，查看操作指引和达标条件，有可用截图时可预览对应的 APP 或小程序页面。'],
   ['车主端 H5', '每周任务', '任务交互', '上传凭证并提交审核', '人工审核任务支持上传 JPG、PNG 或 WebP 图片，单张最大 3 MB，提交后进入待审核。'],
-  ['车主端 H5', '每周任务', '任务交互', '驳回反馈与重新提交', '审核驳回后展示原因，车主可重新上传凭证并提交审核。'],
+  ['车主端 H5', '每周任务', '任务交互', '驳回反馈与重新提交', '展示驳回原因。每项任务仅可在个人活动结束前补交 1 次，补交仍未通过或逾期均视为未达标。'],
   ['车主端 H5', '每周任务', '任务交互', '领取任务奖励', '待领取任务可点击「立即领取」，领取后展示完成状态并更新奖励。']
 ];
 
@@ -276,7 +275,7 @@ const ADMIN_FEATURES = [
   ['运营后台', '人工审核', '审核记录', '审核记录列表', '展示车主脱敏信息、任务名称、提交日期、提交次数和审核状态，待审核记录优先展示。'],
   ['运营后台', '人工审核', '审核记录', '查看任务凭证', '打开凭证弹窗查看提交说明、图片和已有驳回原因。'],
   ['运营后台', '人工审核', '审核处理', '通过审核', '通过待审核凭证后，将对应任务更新为已完成并计入任务进度。'],
-  ['运营后台', '人工审核', '审核处理', '填写原因并驳回', '填写驳回原因后提交，审核记录更新为已驳回，原因同步展示在车主端及后台任务明细。'],
+  ['运营后台', '人工审核', '审核处理', '填写原因并驳回', '区分首次提交和唯一一次补交。填写驳回原因后同步给车主，补交被驳回或活动到期后无法再次提交。'],
   ['运营后台', '后台导航', '页面切换', '切换后台页面', '在数据概览、人工审核和待确认事项之间切换。']
 ];
 
@@ -395,8 +394,8 @@ const TASK_STATES = {
 const shanghaiDate = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit'
 });
-function todayInShanghai() {
-  const parts = Object.fromEntries(shanghaiDate.formatToParts(new Date()).map(part => [part.type, part.value]));
+function todayInShanghai(at = new Date()) {
+  const parts = Object.fromEntries(shanghaiDate.formatToParts(at).map(part => [part.type, part.value]));
   return `${parts.year}-${parts.month}-${parts.day}`;
 }
 const formatNumber = new Intl.NumberFormat('zh-CN');
@@ -490,10 +489,28 @@ function saveActivity(state, message, onSuccess) {
 }
 
 const H5_ACTIVITY_DAYS = 90;
+const DAY_MS = 86_400_000;
+const REVIEW_LIMIT_TEXT = '每项任务被驳回后，仅可在活动结束前补交 1 次。';
+const noRetriesLeft = review => review?.attempt >= 2;
 const H5_BIND_TASK = 'd0-bind';
 const H5_STARTER_TASKS = new Set([H5_BIND_TASK, 'd0-profile']);
 const H5_STARTER_DURATION = 7 * 24 * 60 * 60 * 1000;
 const H5_STARTER_CLOSED = '已过7天时效，任务已关闭';
+
+function firstActivityVisit(starterDeadline) {
+  const saved = readJSON(storageKeys.h5FirstVisit, null);
+  // 旧版只存上海日期，优先从原始 7 天截止时间还原首次进入时刻。
+  const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(saved);
+  let start = Date.parse(dateOnly ? saved + 'T00:00:00+08:00' : saved);
+  if (dateOnly && Number.isFinite(starterDeadline)) {
+    const inferred = starterDeadline - H5_STARTER_DURATION;
+    if (todayInShanghai(inferred) === saved) start = inferred;
+  }
+  if (!Number.isFinite(start)) start = Date.now();
+  const timestamp = new Date(start).toISOString();
+  if (timestamp !== saved) writeJSON(storageKeys.h5FirstVisit, timestamp);
+  return start;
+}
 
 function starterCountdown(milliseconds) {
   const seconds = Math.ceil(Math.max(0, milliseconds) / 1000);
@@ -613,19 +630,26 @@ function initH5() {
   const weekOptions = $('#h5WeekOptions');
   const taskOptions = $('#h5TaskOptions');
   const countdownOptions = $('#h5CountdownOptions');
+  const periodOptions = $('#h5PeriodOptions');
   let preview = readH5Preview();
   const savePreview = () => writeJSON(storageKeys.h5Preview, preview);
-  // DAY 只按上海日期计数。限时任务单独保存精确到毫秒的截止时间，两个版本共用。
   let starterDeadline = readJSON(storageKeys.h5StarterDeadline, null);
+  const startedAt = firstActivityVisit(starterDeadline);
+  const endsAt = startedAt + H5_ACTIVITY_DAYS * DAY_MS;
+  const deadlineText = new Intl.DateTimeFormat('zh-CN', {
+    timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+  }).format(endsAt);
+  const hasEnded = () => Date.now() >= endsAt || preview.simulateEnd === true;
   if (!Number.isFinite(starterDeadline)) {
-    starterDeadline = Date.now() + H5_STARTER_DURATION;
+    starterDeadline = startedAt + H5_STARTER_DURATION;
     writeJSON(storageKeys.h5StarterDeadline, starterDeadline);
   }
   // 演示只覆盖当前预览的截止时间，保留首次进入活动页时记录的期限。
   const countdownDeadline = () => preview.countdownDeadline ?? starterDeadline;
   const starterExpired = id => H5_STARTER_TASKS.has(id) && Date.now() >= countdownDeadline();
   const isBound = () => hasCompletedBinding(preview, countdownDeadline());
-  const lastUnlockedWeek = () => isBound() && preview.weeks === 'all' ? weekButtons.length : 1;
+  const lastUnlockedWeek = () => isBound() && (preview.weeks === 'all' || hasEnded()) ? weekButtons.length : 1;
   const isUnlocked = id => id === H5_BIND_TASK || (isBound() && h5TaskWeeks.get(id) <= lastUnlockedWeek());
   // 原型中的「待领取」表示已经达标。切换演示状态不能让超时任务获得新奖励。
   if (preview.taskMode !== 'todo' && !preview.taskModeAt) {
@@ -633,7 +657,7 @@ function initH5() {
     savePreview();
   }
   const deadlineHint = (id, status) => {
-    if (!H5_STARTER_TASKS.has(id)) return '';
+    if (hasEnded() || !H5_STARTER_TASKS.has(id)) return '';
     if (status === 'expired') return `<span class="task-closed">${H5_STARTER_CLOSED}</span>`;
     if (status !== 'todo' && status !== 'locked') return '';
     return `<span class="task-countdown" role="timer" aria-live="off">
@@ -641,11 +665,7 @@ function initH5() {
       <span><b data-starter-clock>${starterCountdown(countdownDeadline() - Date.now())}</b> 后任务即将关闭</span>
     </span>`;
   };
-  const today = todayInShanghai();
-  const savedVisit = readJSON(storageKeys.h5FirstVisit, null);
-  const firstVisit = Number.isFinite(Date.parse(savedVisit)) ? savedVisit : today;
-  if (firstVisit !== savedVisit) writeJSON(storageKeys.h5FirstVisit, firstVisit);
-  const elapsedDay = () => 1 + Math.max(0, Math.floor((Date.parse(todayInShanghai()) - Date.parse(firstVisit)) / 86400000));
+  const elapsedDay = () => hasEnded() ? H5_ACTIVITY_DAYS + 1 : 1 + Math.max(0, Math.floor((Date.now() - startedAt) / DAY_MS));
   let day = elapsedDay();
   const dialog = $('#taskDialog');
   const guideDialog = $('#h5GuideDialog');
@@ -667,13 +687,22 @@ function initH5() {
     return ownerSnapshot(SAMPLE_OWNERS[0], state, reviewRecords(state));
   };
 
-  const taskAction = ({ task, status }) => {
+  const reviewHint = review => {
+    if (noRetriesLeft(review)) return '补交次数已用完，任务未达标。';
+    if (hasEnded()) return '活动已结束，无法补交。';
+    return '仅剩 1 次补交机会，请在活动结束前提交。';
+  };
+  const taskAction = ({ task, status, review }) => {
+    if (status === 'completed') return '<span class="task-done">已完成</span>';
+    if (status === 'claim') return `<button class="task-card-action" type="button" data-claim-task="${task.id}">立即领取</button>`;
+    if (hasEnded() || (status === 'rejected' && noRetriesLeft(review))) {
+      const label = { pending: '待审核', rejected: '补交已关闭' }[status] || '活动已结束';
+      return `<button class="task-card-action" type="button" disabled>${label}</button>`;
+    }
     if (status === 'locked') return `<button class="task-card-action" type="button" disabled>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>绑车后解锁</button>`;
     if (status === 'expired') return `<button class="task-card-action" type="button" data-guide-task="${task.id}" disabled>去完成</button>`;
-    if (status === 'completed') return '<span class="task-done">已完成</span>';
-    if (status === 'claim') return `<button class="task-card-action" type="button" data-claim-task="${task.id}">立即领取</button>`;
-    const action = { pending: '待审核', rejected: '重新提交' }[status] || '去完成';
+    const action = { pending: '待审核', rejected: '补交凭证' }[status] || '去完成';
     return `<button class="task-card-action" type="button" data-guide-task="${task.id}">${action}</button>`;
   };
 
@@ -685,10 +714,10 @@ function initH5() {
   };
 
   const updateGuideAction = () => {
-    guideAction.disabled = starterExpired(guideTask.id);
+    guideAction.disabled = hasEnded() || starterExpired(guideTask.id);
     if (guideAction.disabled) {
       guideAction.textContent = '去完成';
-      guideNotice.textContent = H5_STARTER_CLOSED;
+      guideNotice.textContent = hasEnded() ? '活动已结束，无法继续做任务。' : H5_STARTER_CLOSED;
       guideNotice.hidden = false;
       return;
     }
@@ -710,7 +739,8 @@ function initH5() {
     const review = reviews[key];
     const status = taskState(SAMPLE_OWNERS[0], task, state, reviews);
     const samplePending = status === 'pending' && !state.reviews[key] && Boolean(review);
-    const canSubmit = ['todo', 'rejected'].includes(status) || (allowSampleReplacement && samplePending);
+    const canSubmit = !hasEnded() && !starterExpired(task.id) && isUnlocked(task.id) &&
+      (status === 'todo' || (status === 'rejected' && !noRetriesLeft(review)) || (allowSampleReplacement && samplePending));
     return { state, key, review, status, samplePending, canSubmit };
   };
 
@@ -719,7 +749,12 @@ function initH5() {
     guideProofForm.elements.image.disabled = !canSubmit;
     const submit = $('button[type="submit"]', guideProofForm);
     submit.disabled = !canSubmit;
-    submit.textContent = status === 'rejected' ? '重新提交审核' : '提交审核';
+    $('#h5ProofLimit').textContent = hasEnded() ? '活动已结束，提交和补交入口已关闭。'
+      : status === 'rejected' ? reviewHint(review)
+      : noRetriesLeft(review) ? '本次为补交凭证，已使用 1 次补交机会。' : REVIEW_LIMIT_TEXT;
+    submit.textContent = hasEnded() ? '活动已结束' : status === 'rejected'
+      ? (canSubmit ? '确认补交（仅 1 次）' : '补交已关闭')
+      : (status === 'pending' && !samplePending ? '待审核' : '提交审核');
     const notices = {
       pending: samplePending ? '当前为示例待审核记录，可上传图片替换示例凭证。' : '图片已提交，等待审核。',
       rejected: `审核未通过：${review?.reason || '请重新上传图片。'}`,
@@ -732,7 +767,7 @@ function initH5() {
   const openGuide = id => {
     const task = h5Tasks.get(id);
     if (!task || !isUnlocked(id)) return;
-    if (starterExpired(id)) return render();
+    if (hasEnded() || starterExpired(id)) return render();
     guideTask = task;
     $('#h5GuideTitle').textContent = task.title;
     $('#h5GuideInstructions').textContent = task.guide;
@@ -752,6 +787,7 @@ function initH5() {
 
   guidePlatform.addEventListener('change', updateGuideAction);
   guideAction.addEventListener('click', () => {
+    if (hasEnded()) return render();
     if (!isUnlocked(guideTask.id)) return guideDialog.close();
     if (starterExpired(guideTask.id)) return syncStarterClock();
     const jump = guideJump();
@@ -773,20 +809,34 @@ function initH5() {
   });
 
   const render = () => {
+    const ended = hasEnded();
+    day = elapsedDay();
     if (guideDialog.open && !isUnlocked(guideTask.id)) guideDialog.close();
-    if (openedTaskId && !isUnlocked(openedTaskId)) closeTask();
+    if (guideDialog.open) {
+      $('#h5GuideDeadline').innerHTML = deadlineHint(guideTask.id, 'todo');
+      if (needsImageProof(guideTask)) refreshGuideProof();
+      else updateGuideAction();
+    }
+    if (openedTaskId && (ended || !isUnlocked(openedTaskId))) closeTask();
+    periodOptions.value = preview.simulateEnd ? 'ended' : 'actual';
+    periodOptions.disabled = Date.now() >= endsAt;
+    for (const control of [weekOptions, taskOptions, countdownOptions, $('#resetProgress')]) control.disabled = ended;
+    $('#h5Period').classList.toggle('ended', ended);
+    $('#h5PeriodTitle').textContent = ended ? '活动已结束' : '活动截止时间（北京时间） ' + deadlineText;
+    $('#h5PeriodHint').textContent = ended ? '做任务、提交及补交入口已关闭。期内已达标的奖励仍可领取。' : REVIEW_LIMIT_TEXT;
     const bound = isBound();
     const displayDay = Math.min(day, H5_ACTIVITY_DAYS);
     const selectedWeek = Math.max(1, Math.min(lastUnlockedWeek(), preview.week));
     const { reviews } = activity();
     const visibleTasks = [...h5Tasks.values()].map(task => {
       let status = h5TaskStatus(task.id, preview, countdownDeadline());
+      const review = reviews[reviewKey(DEMO_OWNER, task.id)];
       if (!bound && task.id !== H5_BIND_TASK && status !== 'expired') {
         status = 'locked';
       } else if (task.requiresPhoto && status === 'todo') {
-        status = reviews[reviewKey(DEMO_OWNER, task.id)]?.status || status;
+        status = review?.status || status;
       }
-      return { task, status };
+      return { task, status, review };
     });
     const rows = visibleTasks.filter(({ task }) => h5TaskWeeks.get(task.id) === selectedWeek);
     const weekName = weekButtons[selectedWeek - 1].textContent;
@@ -802,11 +852,13 @@ function initH5() {
     $('#h5CurrentWeek').textContent = weekName;
     const purpose = H5_WEEK_PURPOSES[selectedWeek];
     if (weeklyPurpose.textContent !== purpose) weeklyPurpose.textContent = purpose;
-    list.innerHTML = rows.map(({ task, status }) => `
+    list.innerHTML = rows.map(({ task, status, review }) => `
       <article class="task-card ${status}" data-task-id="${task.id}">
         <div class="task-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="${TASK_ICON_PATHS[task.icon]}"/></svg></div>
-        <div class="task-card-copy"><h3>${escapeHTML(task.title)}</h3><p>${escapeHTML(task.desc)}</p>${deadlineHint(task.id, status)}</div>
-        <div class="task-reward">${task.reward ? `<strong>${escapeHTML(task.reward)}</strong>` : ''}${taskAction({ task, status })}</div>
+        <div class="task-card-copy"><h3>${escapeHTML(task.title)}</h3><p>${escapeHTML(task.desc)}</p>${deadlineHint(task.id, status)}
+          ${status === 'rejected' ? `<p class="task-review-hint">驳回原因：${escapeHTML(review.reason)}<br>${reviewHint(review)}</p>` : ''}
+          ${status === 'pending' && noRetriesLeft(review) ? '<p class="task-review-hint">已补交 1 次，等待审核。</p>' : ''}</div>
+        <div class="task-reward">${task.reward ? `<strong>${escapeHTML(task.reward)}</strong>` : ''}${taskAction({ task, status, review })}</div>
       </article>`).join('');
     const completed = visibleTasks.filter(({ status }) => status === 'completed');
     const rewards = rewardTotals(completed);
@@ -823,6 +875,7 @@ function initH5() {
   };
 
   const openTask = id => {
+    if (hasEnded()) return render();
     if (starterExpired(id)) return syncStarterClock();
     const week = h5TaskWeeks.get(id);
     if (!isUnlocked(id)) return;
@@ -844,10 +897,10 @@ function initH5() {
         <div><span>任务状态</span><strong>${TASK_STATES[status]}</strong></div>
         <div><span>任务阶段</span><strong>${weekName}</strong></div>
       </div>
-      ${status === 'rejected' ? `<div class="rejection-note"><strong>审核未通过</strong><p>${escapeHTML(review.reason)}</p><small>请按原因补充材料，并重新提交审核。</small></div>` : ''}
-      <button class="task-dialog-action ${status === 'completed' ? 'completed' : ''}" id="toggleTaskComplete" type="button" ${manual && ['pending', 'completed'].includes(status) ? 'disabled' : ''}>${manual ? manualAction : (status === 'completed' ? '已完成，点击取消' : escapeHTML(task.action))}</button>`;
+      ${status === 'rejected' ? `<div class="rejection-note"><strong>审核未通过</strong><p>${escapeHTML(review.reason)}</p><small>${reviewHint(review)}</small></div>` : ''}
+      <button class="task-dialog-action ${status === 'completed' ? 'completed' : ''}" id="toggleTaskComplete" type="button" ${manual && !getReviewSubmissionState(task).canSubmit ? 'disabled' : ''}>${manual ? (status === 'rejected' && noRetriesLeft(review) ? '补交已关闭' : manualAction) : (status === 'completed' ? '已完成，点击取消' : escapeHTML(task.action))}</button>`;
     $('#toggleTaskComplete').addEventListener('click', () => {
-      if (!isUnlocked(id)) return closeTask();
+      if (hasEnded() || !isUnlocked(id)) return closeTask();
       if (starterExpired(id)) return syncStarterClock();
       if (manual) {
         renderSubmission(task, status === 'rejected');
@@ -872,9 +925,11 @@ function initH5() {
   };
 
   const renderSubmission = (task, retry) => {
+    if (!getReviewSubmissionState(task).canSubmit) return openTask(task.id);
     $('#taskDialogBody').innerHTML = `
       <h2 id="taskDialogTitle">${retry ? '重新做任务' : '提交任务凭证'}</h2>
       <p>${escapeHTML(task.title)} · 请填写凭证说明或上传图片（最大 ${REVIEW_IMAGE_MAX_MB} MB）。</p>
+      <p>${retry ? '本次是唯一一次补交机会，请确认凭证无误。' : REVIEW_LIMIT_TEXT}</p>
       <form class="review-form" id="taskSubmission">
         <label>凭证说明<textarea name="proof" rows="3" maxlength="500" placeholder="填写完成情况或提供作品链接"></textarea></label>
         <label>照片或截图<input name="image" type="file" accept="image/jpeg,image/png,image/webp"></label>
@@ -895,6 +950,8 @@ function initH5() {
     const form = event.currentTarget;
     const submit = $('button[type="submit"]', form);
     if (submit.disabled) return;
+    const initial = getReviewSubmissionState(task, options.allowSampleReplacement);
+    if (!initial.canSubmit) return options.onBlocked();
     const formData = new FormData(form);
     const proof = String(formData.get('proof') || '').trim();
     const file = formData.get('image');
@@ -917,12 +974,12 @@ function initH5() {
         await reviewImageTransaction('readwrite', images => images.put(file, key));
         imageKey = key;
       }
-      const { state, key, review, canSubmit } = getReviewSubmissionState(task, options.allowSampleReplacement);
-      if (!isUnlocked(task.id)) return;
-      if (!canSubmit) return options.onBlocked();
+      // 保存图片期间可能跨过截止时间，也可能有其他标签页先提交了凭证。
+      const { state, key, review, canSubmit, samplePending } = getReviewSubmissionState(task, options.allowSampleReplacement);
+      if (!canSubmit || review?.attempt !== initial.review?.attempt || review?.status !== initial.review?.status) return options.onBlocked();
       const date = todayInShanghai();
       state.reviews[key] = { ownerId: DEMO_OWNER, taskId: task.id, status: 'pending', text: proof,
-        imageKey, submittedDate: date, attempt: (review?.attempt || 0) + 1 };
+        imageKey, submittedDate: date, activityEndsAt: endsAt, attempt: samplePending ? 1 : (review?.attempt || 0) + 1 };
       state.visits = [...new Set([...state.visits, date])];
       if (!saveActivity(state, '任务已提交，等待审核', () => {
         saved = true;
@@ -935,7 +992,7 @@ function initH5() {
       fail('无法保存图片，请确认浏览器存储可用后重试。');
     } finally {
       if (!saved) removeReviewImage(imageKey);
-      submit.disabled = false;
+      submit.disabled = !getReviewSubmissionState(task, options.allowSampleReplacement).canSubmit;
       options.onSettled?.();
     }
   }
@@ -950,21 +1007,27 @@ function initH5() {
         if (isCurrentProof()) guideDialog.close();
         render();
       },
-      onBlocked: () => { if (isCurrentProof()) refreshGuideProof(); },
+      onBlocked: render,
       onSettled: () => { if (isCurrentProof()) refreshGuideProof(); }
     });
   });
 
+  let expiryTimer;
   const syncCalendar = () => {
+    clearTimeout(expiryTimer);
+    const remaining = endsAt - Date.now();
+    if (remaining > 0) expiryTimer = setTimeout(syncCalendar, Math.min(remaining, DAY_MS));
     const nextDay = elapsedDay();
     if (nextDay === day) return;
     day = nextDay;
     render();
+    if (hasEnded()) showToast('活动已结束');
   };
 
   let starterTick;
   function syncStarterClock() {
     clearTimeout(starterTick);
+    if (hasEnded()) return syncCalendar();
     const remaining = countdownDeadline() - Date.now();
     const mode = remaining > 0 ? 'start' : 'end';
     if (countdownOptions.value !== mode) {
@@ -1005,6 +1068,7 @@ function initH5() {
 
   // 单独模拟绑车达标，不改变其他任务的完成状态，也不自动领取奖励。
   const completeBinding = () => {
+    if (hasEnded()) return false;
     if (isBound()) return true;
     const now = Date.now();
     if (now >= countdownDeadline()) return false;
@@ -1019,7 +1083,16 @@ function initH5() {
     preview.weeks = 'first';
     preview.week = 1;
   };
+  periodOptions.addEventListener('change', () => {
+    if (Date.now() >= endsAt) return render();
+    preview.simulateEnd = periodOptions.value === 'ended';
+    savePreview();
+    render();
+    syncStarterClock();
+    if (hasEnded()) showToast('活动已结束');
+  });
   weekOptions.addEventListener('change', () => {
+    if (hasEnded()) return render();
     if (weekOptions.value === 'binding') {
       resetBinding();
     } else if (completeBinding()) {
@@ -1033,6 +1106,7 @@ function initH5() {
     render();
   });
   taskOptions.addEventListener('change', () => {
+    if (hasEnded()) return render();
     delete preview.bindingCompletedAt;
     preview.taskMode = taskOptions.value;
     preview.taskModeAt = Date.now();
@@ -1041,6 +1115,7 @@ function initH5() {
     render();
   });
   countdownOptions.addEventListener('change', () => {
+    if (hasEnded()) return render();
     preview.countdownDeadline = Date.now() + (countdownOptions.value === 'start' ? H5_STARTER_DURATION : 0);
     savePreview();
     render();
@@ -1083,6 +1158,7 @@ function initH5() {
   $('#taskDialogClose').addEventListener('click', closeTask);
   dialog.addEventListener('click', event => { if (event.target === dialog) closeTask(); });
   $('#resetProgress')?.addEventListener('click', () => {
+    if (hasEnded()) return render();
     const state = activity();
     state.automatic = {};
     state.legacy = state.legacy.filter(id => TASKS.some(task => task.id === id && task.modeKey === 'manual'));
@@ -1119,11 +1195,11 @@ function initH5() {
     }
     if (event.key !== storageKeys.ownerActivity) return;
     render();
-    if (guideDialog.open && needsImageProof(guideTask)) refreshGuideProof();
     if (openedTaskId && !$('#taskSubmission')) openTask(openedTaskId);
   });
   const renderOnEntry = () => {
     render();
+    syncCalendar();
     syncStarterClock();
     if (day > H5_ACTIVITY_DAYS) showToast('活动已结束');
   };
@@ -1148,6 +1224,10 @@ function initH5() {
     $('a', destination).href = returnURL.href;
     $('#h5ActivityView').hidden = true;
     destination.hidden = false;
+    if (hasEnded()) {
+      content.innerHTML = '<h1>活动已结束</h1><p>任务和补交入口已关闭，期内已达标的奖励仍可返回任务列表领取。</p>';
+      return;
+    }
     if (starterExpired(id)) {
       content.innerHTML = '<h1>任务已关闭</h1><p>超时完成不发放奖励。</p>';
       return;
@@ -1166,7 +1246,7 @@ function initH5() {
         <h1>${targetPage.title}</h1>
         ${id === H5_BIND_TASK && !isBound() ? '<button type="button" class="primary-action" id="simulateBinding">模拟完成绑车认证</button>' : ''}
         <img class="h5-target-screen" src="./${targetPage.image}" alt="${targetPage.alt}">
-        <p>正式跳转链接待提供。</p>`;
+        <p>${id === 'co-shop' ? '请在商城使用积分下单车品或保养套餐。' : '正式跳转链接待提供。'}</p>`;
       $('#simulateBinding')?.addEventListener('click', () => {
         if (!completeBinding()) return syncStarterClock();
         savePreview();
@@ -1328,8 +1408,13 @@ function initOwnerDashboard() {
     const owner = owners.find(item => item.id === record.ownerId);
     const task = TASKS.find(item => item.id === record.taskId);
     const title = reject ? '驳回任务' : '查看凭证';
+    const ended = Date.now() >= record.activityEndsAt || (record.ownerId === DEMO_OWNER && readH5Preview().simulateEnd);
+    const limit = noRetriesLeft(record)
+      ? (record.status === 'pending' ? '本次为唯一一次补交。若驳回，任务将判定为未达标，车主无法再次补交。' : '已使用 1 次补交机会，不能再次补交。')
+      : ended ? '该车主的活动已结束，驳回后无法补交。' : REVIEW_LIMIT_TEXT;
     dialogBody.innerHTML = `<h2 id="adminDialogTitle">${title}</h2>
       <p class="owner-detail-meta">${escapeHTML(owner.maskedName)} · ${escapeHTML(task.title)} · 第 ${record.attempt} 次提交</p>
+      <p class="proof-limit">${limit}</p>
       ${task.requiresPhoto ? `<p class="proof-text">完成指引：${escapeHTML(task.guide)}</p>` : ''}
       <p class="proof-text">${escapeHTML(record.text || '已提交图片凭证')}</p>
       ${record.imageKey ? '<p class="review-image-error" role="status" hidden>图片暂不可读取。</p>' : ''}
@@ -1366,7 +1451,7 @@ function initOwnerDashboard() {
   const decideReview = (key, status, reason, expected) => {
     const state = activity();
     const current = reviewRecords(state)[key];
-    if (!current || current.status !== 'pending' || current.attempt !== expected.attempt) {
+    if (!current || current.status !== 'pending' || current.attempt !== expected.attempt || current.imageKey !== expected.imageKey) {
       if (dialog.open) dialog.close();
       refresh();
       return showToast('审核记录已更新，请重新查看。');
@@ -1392,7 +1477,7 @@ function initOwnerDashboard() {
       return `<div class="review-row" data-review-key="${key}">
         <span class="review-avatar" aria-hidden="true">${escapeHTML(owner.maskedName[0])}</span>
         <div><strong>${escapeHTML(owner.maskedName)}${owner.id === DEMO_OWNER ? ' <span class="demo-owner-tag">H5 体验车主</span>' : ''}</strong><small>${owner.maskedPhone} · ${owner.vin}</small></div>
-        <div><strong>${escapeHTML(task.title)}</strong><small>${record.submittedDate} · 第 ${record.attempt} 次提交</small></div>
+        <div><strong>${escapeHTML(task.title)}</strong><small>${record.submittedDate} · ${noRetriesLeft(record) ? '补交 1/1' : '首次提交'}</small></div>
         <button class="table-action review-proof" data-review-action="proof" type="button">查看凭证</button>
         <div class="review-actions">${record.status === 'pending'
           ? '<button class="review-pass" data-review-action="approve" type="button">通过</button><button class="review-reject" data-review-action="reject" type="button">驳回</button>'
@@ -1531,7 +1616,9 @@ function initFeatures() {
     const limit = H5_STARTER_TASKS.has(task.id) ? '首次进入活动页后限时 7 天，实时倒计时，到期后未完成的任务关闭，超时完成不发放奖励。' : '';
     const flow = H5_TARGETS[task.id] === H5_COMMUNITY_TARGETS
       ? `点击「${task.action}」进入社区，无需上传图片凭证。`
-      : task.id === 'week1-energy' ? '直接上传截图并提交审核，无需发帖。' : '';
+      : task.id === 'week1-energy' ? '直接上传截图并提交审核，无需发帖。'
+      : task.id === 'd5-voice' ? '两个版本均需上传 APP 开空调照片并通过审核。'
+      : task.id === 'co-shop' ? '可查看 APP 和小程序的商城首页。' : '';
     const description = `${condition}。${flow}${limit}${task.reward ? `任务奖励 ${task.reward}。` : ''}`;
     return ['车主端 H5', '活动任务', weekNames[h5TaskWeek(task) - 1], task.title, description];
   });

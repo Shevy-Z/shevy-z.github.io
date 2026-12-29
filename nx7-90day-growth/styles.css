@@ -194,7 +194,8 @@ a { color: inherit; }
 .h5-rules-preview { margin-top: 32px; scroll-margin-top: 18px; }
 .h5-rules-preview .h5-rules-body { margin-top: 16px; padding: 18px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; font-size: 14px; overflow: visible; }
 .h5-rules-preview .rules-query { white-space: nowrap; }
-.h5-rules-link { display: inline-block; padding: 0 2px; min-height: 32px; border: 0; background: none; color: #a32d25; font-size: 14px; font-weight: 650; white-space: nowrap; }
+.h5-rules-link { display: inline-flex; align-items: center; gap: 4px; padding: 0 2px; min-height: 32px; border: 0; background: none; color: #a32d25; font-size: 14px; font-weight: 700; white-space: nowrap; }
+.h5-rules-link svg { flex: none; }
 .h5-rules-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .h5-rules-link:focus-visible { outline: 2px solid #a32d25; outline-offset: 2px; border-radius: 5px; }
 .h5-preview-controls { position: relative; flex: 0 0 auto; }
@@ -204,6 +205,8 @@ a { color: inherit; }
 .h5-preview-controls[open] summary { background: #eef0f3; }
 .h5-preview-options { position: absolute; z-index: 5; top: calc(100% + 6px); right: 0; width: min(236px, calc(100vw - 36px)); display: grid; gap: 5px; padding: 12px; border: 1px solid #e0e4ea; border-radius: 12px; background: #fff; box-shadow: 0 8px 26px rgba(16,23,34,.14); }
 .h5-preview-options label { color: #283244; font-size: 14px; font-weight: 700; }
+.h5-preview-options { max-height: min(78dvh, 450px); overflow-y: auto; overscroll-behavior: contain; }
+.h5-preview-options :disabled { opacity: .6; cursor: not-allowed; }
 .h5-preview-options select { min-height: 38px; padding: 5px 28px 5px 9px; border: 1px solid #dce0e5; border-radius: 7px; background: #f8f9fb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5' fill='none' stroke='%23505a68' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") right 8px center / 12px no-repeat; color: #283244; font-size: 14px; appearance: none; }
 .h5-preview-options select + label { margin-top: 6px; }
 .h5-preview-options .quiet-button { justify-self: end; min-height: 32px; padding: 0 5px; font-size: 12px; }
@@ -248,6 +251,9 @@ html:has(.h5-rules-dialog[open]) { overflow: hidden; }
 .h5-guide-proof-form h3 { margin: 0; }
 .h5-guide-body .h5-guide-proof-hint { margin: -5px 0 0; font-size: 13px; }
 .h5-guide-proof-form .primary-action { min-height: 44px; }
+.h5-guide-proof-form .primary-action:disabled, .task-dialog-action:disabled { color: #657180; border-color: #dfe3e8; background: #eef0f2; box-shadow: none; cursor: not-allowed; }
+.h5-guide-body .proof-limit, .admin-dialog .proof-limit { padding: 10px 12px; margin: 0; background: #fff6e8; color: #84501f; border-radius: 9px; font-size: 13px; line-height: 1.6; }
+.h5-guide-body .h5-guide-notice { overflow-wrap: anywhere; }
 .h5-guide-body .h5-guide-notice { margin: 12px 0 0; padding: 9px 11px; border-radius: 8px; background: #f5f6f8; color: #485264; font-size: 14px; }
 .h5-guide-actions { display: flex; align-items: end; gap: 12px; }
 .h5-guide-footer { position: sticky; bottom: 0; padding: 12px 20px 18px; border-top: 1px solid #e6e9ee; background: #fff; }
@@ -264,6 +270,11 @@ html:has(.h5-rules-dialog[open]) { overflow: hidden; }
 .stage-tabs button[aria-current="true"] { color: #9d2821; border-color: #df817a; background: #fff2f0; font-weight: 800; }
 .stage-tabs button[aria-pressed="true"] { color: #fff; border-color: var(--navy); background: var(--navy); font-weight: 800; }
 .stage-tabs button[aria-disabled="true"] { color: #6a7280; border-color: #e2e5e9; background: #edf0f3; }
+.task-period { margin: 6px 0 12px; padding: 11px 13px; border-radius: 10px; background: #eaf0f5; color: #465a70; font-size: 13px; line-height: 1.6; }
+.task-period strong { display: block; color: #27384c; margin-bottom: 2px; }
+.task-period.ended { background: #fbeedd; color: #734719; }
+.task-period.ended strong { color: inherit; }
+.task-card-copy .task-review-hint { margin-top: 7px; color: #88541f; font-size: 13px; overflow-wrap: anywhere; }
 .task-list { display: grid; gap: 12px; margin-top: 10px; }
 .task-card { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: start; gap: 10px 12px; padding: 16px; border: 1px solid #e4e6ea; border-radius: 16px; background: #fff; box-shadow: 0 7px 20px rgba(24,31,42,.045); }
 .task-card.completed { background: #fafbf9; }

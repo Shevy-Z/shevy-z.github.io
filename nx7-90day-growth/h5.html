@@ -7,7 +7,7 @@
   <meta name="description" content="NX7 车主 90 天成长计划 H5">
   <title>NX7 · 90 天成长计划</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./styles.css?v=35">
+  <link rel="stylesheet" href="./styles.css?v=36">
 </head>
 <body class="h5-page" data-page="h5">
   <div class="h5-shell" hidden>
@@ -65,6 +65,11 @@
                 <option value="start">倒计时开始</option>
                 <option value="end">倒计时结束</option>
               </select>
+              <label for="h5PeriodOptions">活动状态</label>
+              <select id="h5PeriodOptions">
+                <option value="actual">按首次进入时间</option>
+                <option value="ended">模拟活动已结束</option>
+              </select>
               <button class="quiet-button" id="resetProgress" type="button">重置自动任务</button>
             </div>
           </details>
@@ -83,12 +88,16 @@
           <button data-week="5" type="button" aria-controls="h5TaskList">第五周</button>
         </div>
 
+        <div class="task-period" id="h5Period" role="status">
+          <strong id="h5PeriodTitle"></strong>
+          <span id="h5PeriodHint"></span>
+        </div>
         <div class="task-list" id="h5TaskList" role="region" aria-labelledby="weeklyTasksHeading" aria-live="polite"></div>
 
         <section class="h5-rules-preview" id="activity-rules" aria-labelledby="rulesPreviewHeading">
           <h2 id="rulesPreviewHeading">活动规则</h2>
           <div class="h5-rules-body">
-            <button type="button" class="h5-rules-link" id="showFullRules" aria-haspopup="dialog" aria-controls="activityRulesDialog">查看完整活动规则</button>
+            <button type="button" class="h5-rules-link" id="showFullRules" aria-haspopup="dialog" aria-controls="activityRulesDialog">查看完整活动规则<svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
           </div>
         </section>
       </section>
@@ -118,7 +127,7 @@
     </div>
     <div class="eligibility-panel">
       <h2 id="ownerEligibilityTitle">温馨提示</h2>
-      <p id="ownerEligibilityMessage">本次活动仅限NX7车主</p>
+      <p id="ownerEligibilityMessage">本次活动仅限NX7车主参与</p>
       <form method="dialog">
         <button class="primary-action" type="submit" autofocus>知道了</button>
       </form>
@@ -183,7 +192,8 @@
       <div id="h5GuideDeadline"></div>
       <p class="h5-guide-notice" id="h5GuideNotice" role="status" hidden></p>
       <form class="review-form h5-guide-proof-form" id="h5GuideProofForm" hidden>
-        <label>上传图片<input name="image" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="h5GuideProofHint"></label>
+        <p class="proof-limit" id="h5ProofLimit"></p>
+        <label>上传图片<input name="image" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="h5GuideProofHint h5ProofLimit"></label>
         <p id="h5GuideProofHint" class="h5-guide-proof-hint">支持 JPG、PNG 或 WebP，最大 3 MB。</p>
         <p class="form-error" role="alert" hidden></p>
         <button class="primary-action" type="submit">提交审核</button>
@@ -207,6 +217,6 @@
     </div>
   </div>
   <div class="toast" id="toast" role="status"></div>
-  <script src="./app.js?v=37"></script>
+  <script src="./app.js?v=38"></script>
 </body>
 </html>
