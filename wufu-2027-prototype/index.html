@@ -125,7 +125,7 @@
     .preheat-view .hero p { font-size: 11px; line-height: 1.4; }
     .preheat-view .hero-date { margin-top: 4px; }
     .preheat-view .hero-seal { flex: none; width: clamp(49px,17cqw,70px); height: auto; aspect-ratio: 1; margin: 0 3px 4px 0; font-size: clamp(32px,10.5cqw,45px); }
-    .preheat-view .preheat-content { flex: 2 0 auto; display: grid; grid-template-rows: minmax(min-content,.48fr) minmax(min-content,1fr) auto auto; gap: clamp(8px,1.3dvh,12px); padding: clamp(8px,1.3dvh,12px) clamp(10px,4cqw,18px) 0; }
+    .preheat-view .preheat-content { flex: 2 0 auto; display: grid; grid-template-rows: minmax(min-content,.48fr) minmax(min-content,1fr) auto; gap: clamp(8px,1.3dvh,12px); padding: clamp(8px,1.3dvh,12px) clamp(10px,4cqw,18px) 0; }
     .preheat-view .panel { display: flex; flex-direction: column; padding: clamp(9px,1.6dvh,14px) 11px; border-radius: 13px; box-shadow: none; }
     .preheat-view .reminder-panel { justify-content: center; }
     .preheat-view .panel + .panel { margin-top: 0; }
@@ -133,7 +133,7 @@
     .preheat-view .panel-title h2 { font-size: 15px; }
     .preheat-view .panel-title span, .preheat-view .hint { color: #705044; }
     .preheat-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; gap: 6px; }
-    .preheat-actions .primary-btn, .preheat-entry { min-height: clamp(43px,6dvh,50px); padding: 6px; font-size: 14px; }
+    .preheat-actions .primary-btn { min-height: clamp(43px,6dvh,50px); padding: 6px; font-size: 14px; }
     .preheat-actions .text-btn { padding: 5px 8px; border: 1px solid var(--line); border-radius: 10px; background: #fff7e8; color: var(--red-deep); font-weight: 700; white-space: nowrap; }
     .preheat-view .reminder-note { margin-top: 4px; text-align: left; line-height: 1.4; }
     .preheat-view .schedule { flex: 1; gap: 4px; grid-auto-rows: 1fr; }
@@ -453,7 +453,7 @@
     }
     @media (max-height: 760px) {
       .preheat-view .hero { min-height: 110px; }
-      .preheat-view .preheat-content { grid-template-rows: auto minmax(min-content,1fr) auto; }
+      .preheat-view .preheat-content { grid-template-rows: auto minmax(min-content,1fr); }
       .preheat-view .schedule { grid-template-columns: repeat(5,minmax(0,1fr)); }
       .preheat-view .schedule-item { grid-template-columns: minmax(0,1fr); justify-items: center; align-content: center; min-height: 80px; padding: 6px 1px; gap: 3px; text-align: center; }
       .preheat-view .schedule-item small { display: none; }
@@ -662,7 +662,6 @@
               </button>`;
             }).join('')}</div>
           </div>
-          <button type="button" class="secondary-btn preheat-entry" data-nav="home">进入集福主页（演示）</button>
           <p class="hint preheat-closing">新的一年，愿每一次出发都有好兆头，每一段归途都有安心相伴。</p>
         </div>
       </section>`;
