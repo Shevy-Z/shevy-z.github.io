@@ -11,11 +11,17 @@ const samplePayouts = [
 ];
 
 function demoDefaults() {
+  const singleCardTiers = () => [
+    { amount: 1, stock: 700, rate: 70 },
+    { amount: 2, stock: 250, rate: 25 },
+    { amount: 5, stock: 50, rate: 5 }
+  ];
   return {
     openMode: 'all', bound: true, member: true, bindTarget: 'home',
     adminTab: 'records', filters: { phone: '', vin: '' },
     rewards: {
-      regular: Object.fromEntries(['invite', ...cardDefs.filter(card => card.redPacket).map(card => card.id)].map(id => [id, { amount: 2, stock: 1000 }])),
+      ...Object.fromEntries(cardDefs.filter(card => card.redPacket).map(card => [card.id, singleCardTiers()])),
+      invite: [{ amount: 2, stock: 1000 }],
       final: [
         [1, 114310, 70], [8, 32660, 20], [18, 8165, 5], [28, 4899, 3],
         [68, 2450, 1.5], [88, 817, .49], [8888, 2, .01]
@@ -34,6 +40,10 @@ function openDemoSettings() {
     <label>福卡开放范围<select name="openMode">
       <option value="all" ${state.openMode === 'all' ? 'selected' : ''}>全部福开启</option>
       <option value="first" ${state.openMode === 'first' ? 'selected' : ''}>仅开启第一个福</option>
+    </select></label>
+    <label>订阅通知版本<select name="subscriptionVersion">
+      <option value="one" ${state.subscriptionVersion === 'one' ? 'selected' : ''}>一键版本</option>
+      <option value="five" ${state.subscriptionVersion === 'five' ? 'selected' : ''}>五键版本</option>
     </select></label>
     <label>是否已绑车<select name="bound">${yesNo(state.bound)}</select></label>
     <label>是否已入会<select name="member">${yesNo(state.member)}</select></label>
@@ -123,19 +133,17 @@ function awardPoints(pool, name, icon) {
   for (const reward of state.prizes) {
     if (reward.pool === pool) spent.set(reward.tier, (spent.get(reward.tier) || 0) + 1);
   }
-  let tier = 0;
-  let entry = state.rewards.regular[pool];
-  if (pool === 'final') {
-    const available = state.rewards.final.map((row, index) => ({ row, index }))
-      .filter(({ row, index }) => row.rate > 0 && row.stock > (spent.get(index) || 0));
-    if (!available.length) { toast('红包已领完'); return null; }
-    let pick = Math.random() * available.reduce((sum, item) => sum + item.row.rate, 0);
-    const chosen = available.find(item => (pick -= item.row.rate) < 0) || available.at(-1);
-    tier = chosen.index;
-    entry = chosen.row;
+  const available = state.rewards[pool]
+    .map((row, tier) => ({ row, tier, weight: Math.round((row.rate ?? 100) * 100) }))
+    .filter(({ row, tier, weight }) => weight > 0 && row.stock > (spent.get(tier) || 0));
+  if (!available.length) {
+    toast('红包已领完');
+    return null;
   }
-  if (entry.stock <= (spent.get(tier) || 0)) { toast('红包已领完'); return null; }
-  const reward = { pool, tier, name, icon, type: 'points', amount: entry.amount, issuedTo: '' };
+  const totalWeight = available.reduce((sum, item) => sum + item.weight, 0);
+  let pick = Math.floor(Math.random() * totalWeight);
+  const { row, tier } = available.find(item => (pick -= item.weight) < 0);
+  const reward = { pool, tier, name, icon, type: 'points', amount: row.amount, issuedTo: '' };
   state.prizes.unshift(reward);
   settleRewards();
   return reward;
@@ -230,41 +238,56 @@ function renderPayoutRecords() {
   </section>`;
 }
 
-function rewardConfigRow(id, label, { amount, stock, rate }) {
-  const number = (field, text, value, max, min = 0, step = 1) => `<td><input required type="number" name="${id}-${field}" aria-label="${label}${text}" min="${min}" max="${max}" step="${step}" value="${value}"></td>`;
+function rewardConfigRow(id, title, label, { amount, stock, rate }) {
+  const description = rate === undefined ? title : title + ' ' + label;
+  const number = (field, text, value, max, min = 0, step = 1) => `<td><input required type="number" name="${id}-${field}" aria-label="${description}${text}" min="${min}" max="${max}" step="${step}" value="${value}"></td>`;
   return `<tr><th scope="row">${label}</th>${number('amount', '积分', amount, 1000000, 1)}${number('stock', '份数', stock, 10000000)}${rate === undefined ? '' : number('rate', '概率', rate, 100, 0, .01)}</tr>`;
 }
 
+function rewardPoolName(id) {
+  if (id === 'invite') return '邀请红包';
+  if (id === 'final') return '五福积分红包';
+  return cardDef(id).name + '红包';
+}
+
+function rewardTotals(tiers) {
+  const stock = tiers.reduce((sum, tier) => sum + tier.stock, 0).toLocaleString('zh-CN');
+  const rate = tiers[0].rate === undefined ? '' : ' · 概率合计 ' + probabilityTotal(tiers) + '%';
+  return '总份数 ' + stock + rate;
+}
+
 function renderRewardConfig() {
-  const { regular, final } = state.rewards;
-  const rates = final.reduce((sum, tier) => sum + Math.round(tier.rate * 100), 0) / 100;
-  const quantity = final.reduce((sum, tier) => sum + tier.stock, 0);
-  const headers = '<th scope="col">奖项</th><th scope="col">积分</th><th scope="col">份数</th>';
+  const headers = '<th scope="col">档位</th><th scope="col">积分</th><th scope="col">份数</th>';
+  const sections = Object.entries(state.rewards).map(([id, tiers]) => {
+    const title = rewardPoolName(id);
+    const tiered = tiers[0].rate !== undefined;
+    return `<section class="admin-surface">
+      <div class="admin-surface-header"><h2>${title}</h2></div>
+      <div class="admin-table-wrap"><table class="admin-table"><thead><tr>
+        ${headers}${tiered ? '<th scope="col">中奖率（%）</th>' : ''}
+      </tr></thead><tbody>
+        ${tiers.map((tier, index) => rewardConfigRow(id + '-' + index, title, tiered ? '第 ' + (index + 1) + ' 档' : '固定奖励', tier)).join('')}
+      </tbody></table></div>
+      <output class="reward-pool-totals" data-reward-pool="${id}">${rewardTotals(tiers)}</output>
+    </section>`;
+  });
   return `<form id="reward-config-form" class="demo-form admin-form">
-    <section class="admin-surface">
-    <div class="admin-surface-header"><h2>邀请红包与单福红包</h2></div>
-    <div class="admin-table-wrap"><table class="admin-table"><thead><tr>${headers}</tr></thead><tbody>
-      ${rewardConfigRow('invite', '邀请红包', regular.invite)}
-      ${cardDefs.filter(c => c.redPacket).map(c => rewardConfigRow(c.id, c.name + '红包', regular[c.id])).join('')}
-    </tbody></table></div></section>
-    <section class="admin-surface">
-    <div class="admin-surface-header"><h2>五福积分红包</h2></div>
-    <div class="admin-table-wrap"><table class="admin-table"><thead><tr>${headers}<th scope="col">中奖率（%）</th></tr></thead><tbody>
-      ${final.map((tier,index) => rewardConfigRow('final-'+index, '档位 '+(index+1), tier)).join('')}
-    </tbody></table></div></section>
-    <div class="admin-save"><div><output id="reward-totals">总份数 ${quantity.toLocaleString('zh-CN')} · 概率合计 ${rates}%</output>
-    <p>售罄档位停止参与抽取，剩余档位按相对概率抽取。保存后影响后续红包。</p></div>
+    ${sections.join('')}
+    <div class="admin-save"><p>每个梯度奖池的中奖率合计须为 100%。售罄档位退出抽取，剩余档位按相对概率抽取。保存后影响后续红包。</p>
     <button class="admin-primary" type="submit">保存奖励配置</button></div>
   </form>`;
 }
 
 function readRewardConfig(form) {
   const fields = new FormData(form);
-  const read = id => ({ amount: Number(fields.get(id + '-amount')), stock: Number(fields.get(id + '-stock')) });
-  return {
-    regular: Object.fromEntries(Object.keys(state.rewards.regular).map(id => [id, read(id)])),
-    final: state.rewards.final.map((_, i) => ({ ...read('final-' + i), rate: Number(fields.get('final-' + i + '-rate')) }))
-  };
+  return Object.fromEntries(Object.entries(state.rewards).map(([id, tiers]) => [
+    id, tiers.map((tier, index) => {
+      const prefix = id + '-' + index;
+      const row = { amount: Number(fields.get(prefix + '-amount')), stock: Number(fields.get(prefix + '-stock')) };
+      if (tier.rate !== undefined) row.rate = Number(fields.get(prefix + '-rate'));
+      return row;
+    })
+  ]));
 }
 
 function probabilityTotal(tiers) {
@@ -272,13 +295,15 @@ function probabilityTotal(tiers) {
 }
 
 function updateRewardTotals(form) {
-  const { final } = readRewardConfig(form);
-  form.querySelector('#reward-totals').textContent = '总份数 ' + final.reduce((sum, tier) => sum + tier.stock, 0).toLocaleString('zh-CN') + ' · 概率合计 ' + probabilityTotal(final) + '%';
+  const rewards = readRewardConfig(form);
+  form.querySelectorAll('[data-reward-pool]').forEach(output => {
+    output.textContent = rewardTotals(rewards[output.dataset.rewardPool]);
+  });
 }
 
 function handleDemoAction(action, button) {
   switch (action) {
-    case 'demo-settings': openDemoSettings(); break;
+    case 'demo-settings': closeSubscription(); openDemoSettings(); break;
     case 'start-bind': state.bindTarget = button.dataset.page; navigate('bind'); break;
     case 'sample-license': button.setAttribute('aria-pressed','true'); button.textContent = '已添加示例行驶证'; break;
     case 'points-help': openPointsHelp(); break;
@@ -305,6 +330,7 @@ function handleDemoSubmit(event) {
   switch (form.id) {
     case 'demo-settings-form':
       state.openMode = fields.get('openMode');
+      state.subscriptionVersion = fields.get('subscriptionVersion') === 'five' ? 'five' : 'one';
       state.bound = fields.get('bound') === 'yes';
       state.member = fields.get('member') === 'yes';
       settleRewards();
@@ -326,7 +352,11 @@ function handleDemoSubmit(event) {
       break;
     case 'reward-config-form': {
       const updated = readRewardConfig(form);
-      if (probabilityTotal(updated.final) !== 100) { toast('五福红包中奖率合计须为 100%'); break; }
+      const invalid = Object.entries(updated).find(([, tiers]) => tiers[0].rate !== undefined && probabilityTotal(tiers) !== 100);
+      if (invalid) {
+        toast(rewardPoolName(invalid[0]) + '中奖率合计须为 100%');
+        break;
+      }
       state.rewards = updated;
       toast('奖励配置已保存');
       break;
