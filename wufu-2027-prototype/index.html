@@ -134,12 +134,19 @@
     .preheat-view .panel-title h2 { font-size: 15px; }
     .preheat-view .panel-title span, .preheat-view .hint { color: #705044; }
     .preheat-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; gap: 6px; }
+    .preheat-actions.individual { grid-template-columns: minmax(0, 1fr); }
     .preheat-actions .primary-btn { min-height: clamp(43px,6dvh,50px); padding: 6px; font-size: 14px; }
     .preheat-actions .text-btn { padding: 5px 8px; border: 1px solid var(--line); border-radius: 10px; background: #fff7e8; color: var(--red-deep); font-weight: 700; white-space: nowrap; }
     .preheat-view .schedule { flex: 1; gap: 4px; grid-auto-rows: 1fr; }
     .preheat-view .schedule-item { min-height: 43px; grid-template-columns: 28px minmax(0,1fr) auto; gap: 7px; padding: 4px 7px; border-radius: 8px; }
     .preheat-view .schedule-dot { width: 28px; height: 28px; border-radius: 7px; font-size: 17px; }
     .preheat-view .schedule-item small { margin-top: 1px; }
+    .preheat-view .schedule.with-subscriptions { grid-template-columns: minmax(0, 1fr); }
+    .schedule-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding-inline-end: 6px; border-radius: 8px; background: #fff8ec; }
+    .preheat-view .schedule-row .schedule-item { grid-template-columns: 28px minmax(0, 1fr) auto; justify-items: stretch; gap: 6px; min-height: 43px; padding: 3px 6px; text-align: start; background: transparent; }
+    .preheat-view .schedule-row .schedule-date { display: flex; align-items: center; gap: 3px; white-space: nowrap; }
+    .schedule-subscribe { min-height: 32px; padding: 3px 6px; border: 1px solid #edd3ac; border-radius: 7px; background: #fffaf0; color: var(--red-deep); font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .schedule-subscribe:disabled { border-color: #d8e7d8; background: #edf5ed; color: #366343; }
     .preheat-view .preheat-closing { margin: 0; line-height: 1.4; }
     .progress-wrap { margin: 13px 16px 0; padding: 12px 14px; border-radius: 15px; background: rgba(255,250,236,.96); box-shadow: var(--shadow); }
     .progress-copy { display: flex; align-items: center; justify-content: space-between; font-size: 12px; }
@@ -363,7 +370,8 @@
     .subscription-sheet p { margin: 0; color: #705044; font-size: 13px; }
     .notification-brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13px; }
     .notification-brand .share-brand-icon { width: 30px; border-radius: 50%; font-size: 5px; }
-    .subscription-topic { margin: 14px 0 16px; padding: 11px 10px; border: 1px solid #efdec6; border-radius: 11px; background: #fff5e5; font-size: 14px; }
+    .subscription-topics { display: grid; gap: 6px; list-style: none; margin: 14px 0 16px; padding: 0; }
+    .subscription-topic { padding: 9px 10px; border: 1px solid #efdec6; border-radius: 10px; background: #fff5e5; font-size: 14px; }
     .subscription-topic span { margin-inline-end: 5px; color: var(--green); }
     .notice-view { background: #f5eee4; }
     .notice-view .notice-card { margin-top: 14px; }
@@ -480,6 +488,7 @@
       .preheat-view .preheat-content { gap: 6px; }
       .preheat-view .schedule-item { min-height: 72px; padding-block: 4px; gap: 2px; }
       .preheat-view .schedule-dot { width: 25px; height: 25px; }
+      .preheat-view .schedule-row .schedule-item { min-height: 36px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
@@ -539,11 +548,11 @@
     ];
 
     const cardDefs = [
-      { id: 'pingan', name: '平安福', char: '安', date: '1月15日 10:00', color: '#f6c8a9', redPacket: true, blessing: '一路平安，团圆到家', intro: '看一份返乡自检清单，让每一次出发都更有底气。' },
-      { id: 'shengqian', name: '省钱福', char: '省', date: '1月20日 10:00', color: '#f4d58c', blessing: '少走弯路，多省心', intro: '揭开新春省心权益，把更多时间留给团圆。' },
-      { id: 'nianwei', name: '年味福', char: '年', date: '1月25日 10:00', color: '#f2b8aa', blessing: '所念皆团圆，所行皆坦途', intro: '浏览限量新春好礼，即可点亮年味福。' },
-      { id: 'shouhu', name: '守护福', char: '守', date: '1月30日 10:00', color: '#c6d8bd', redPacket: true, blessing: '路上有守护，平安到万家', intro: '完成三道出行小题，把安心带在身边。' },
-      { id: 'huanxin', name: '焕新福', char: '新', date: '2月2日 10:00', color: '#c9dce3', blessing: '拂去风尘，新一年顺顺当当', intro: '选择你的过年用车场景，给爱车一份返程关怀。' }
+      { id: 'pingan', name: '平安福', char: '安', date: '1月15日 10:00', reminderTitle: '预约订阅通知', color: '#f6c8a9', redPacket: true, blessing: '一路平安，团圆到家', intro: '看一份返乡自检清单，让每一次出发都更有底气。' },
+      { id: 'shengqian', name: '省钱福', char: '省', date: '1月20日 10:00', reminderTitle: '活动开始提醒', color: '#f4d58c', blessing: '少走弯路，多省心', intro: '揭开新春省心权益，把更多时间留给团圆。' },
+      { id: 'nianwei', name: '年味福', char: '年', date: '1月25日 10:00', reminderTitle: '活动开始通知', color: '#f2b8aa', blessing: '所念皆团圆，所行皆坦途', intro: '浏览限量新春好礼，即可点亮年味福。' },
+      { id: 'shouhu', name: '守护福', char: '守', date: '1月30日 10:00', reminderTitle: '参与活动提醒', color: '#c6d8bd', redPacket: true, blessing: '路上有守护，平安到万家', intro: '完成三道出行小题，把安心带在身边。' },
+      { id: 'huanxin', name: '焕新福', char: '新', date: '2月2日 10:00', reminderTitle: '预约通知', color: '#c9dce3', blessing: '拂去风尘，新一年顺顺当当', intro: '选择你的过年用车场景，给爱车一份返程关怀。' }
     ];
 
     const newYearProducts = [
@@ -581,7 +590,7 @@
       cardDefs.forEach(c => cards[c.id] = { lit: false, redUsed: false });
       return {
         ...demoDefaults(),
-        page: 'home', reminderChannel: initialChannel, activityChannel: initialChannel, subscribed: false, music: false, vehicle: 'oil',
+        page: 'home', reminderChannel: initialChannel, activityChannel: initialChannel, subscriptionVersion: 'one', subscribedCards: new Set(), music: false, vehicle: 'oil',
         cards, pinganBrowseLeft: 5000, savingRevealed: false,
         payoutCard: '',
         quiz: { index: 0, selected: null, correct: 0 },
@@ -594,6 +603,7 @@
     let toastTimer;
     let pinganTimer;
     let pinganBrowseStarted = null;
+    let subscriptionRequest = null;
     const app = document.getElementById('app');
     const modalRoot = document.getElementById('modalRoot');
     const subscriptionRoot = document.getElementById('subscriptionRoot');
@@ -643,6 +653,8 @@
 
     function renderPreheat() {
       const inMini = state.reminderChannel === 'mini';
+      const individual = state.subscriptionVersion === 'five';
+      const allSubscribed = cardDefs.every(card => state.subscribedCards.has(card.id));
       return `<section class="view view-red preheat-view">
         ${topbar(inMini ? '活动预热 · 小程序' : '活动预热')}
         <div class="hero">
@@ -656,20 +668,24 @@
         </div>
         <div class="content preheat-content">
           <div class="panel reminder-panel">
-            <div class="panel-title"><h2>到点接福，不错过</h2><span>一次预约即可</span></div>
-            <div class="preheat-actions">
-              <button type="button" class="primary-btn subscription-button" data-action="subscribe" ${state.subscribed ? 'disabled' : ''}>${state.subscribed ? '已预约 · 福气到点提醒你' : '预约开五福提醒'}</button>
+            <div class="panel-title"><h2>到点接福，不错过</h2><span>${individual ? '按福卡订阅' : '一次预约即可'}</span></div>
+            <div class="preheat-actions${individual ? ' individual' : ''}">
+              ${individual ? '' : `<button type="button" class="primary-btn subscription-button" data-action="subscribe" ${allSubscribed ? 'disabled' : ''}>${allSubscribed ? '已预约 · 福气到点提醒你' : '预约开五福提醒'}</button>`}
               <button type="button" class="text-btn" data-action="show-guide">查看集福攻略</button>
             </div>
           </div>
           <div class="panel">
             <div class="panel-title"><h2>五福分批到</h2></div>
-            <div class="schedule">${cardDefs.map(c => {
+            <div class="schedule${individual ? ' with-subscriptions' : ''}">${cardDefs.map(c => {
               const [day, hour] = c.date.split(' ');
-              return `<button type="button" class="schedule-item ${cardAppearance(c.id)}" data-nav="${c.id}" style="--card:${c.color}" title="${c.blessing}">
+              const card = `<button type="button" class="schedule-item ${cardAppearance(c.id)}" data-nav="${c.id}" style="--card:${c.color}" title="${c.blessing}">
                 <span class="schedule-dot" aria-hidden="true">${c.char}</span><span><strong>${c.name}</strong><small>${c.blessing}</small></span>
                 <span class="schedule-date"><span>${day}</span> <span>${hour}</span></span>
               </button>`;
+              if (!individual) return card;
+              const subscribed = state.subscribedCards.has(c.id);
+              const label = subscribed ? '已订阅' : '订阅通知';
+              return `<div class="schedule-row">${card}<button type="button" class="schedule-subscribe" data-action="subscribe" data-card="${c.id}" aria-label="${c.name} ${label}" ${subscribed ? 'disabled' : ''}>${label}</button></div>`;
             }).join('')}</div>
           </div>
           <p class="hint preheat-closing">新的一年，愿每一次出发都有好兆头，每一段归途都有安心相伴。</p>
@@ -1114,23 +1130,31 @@
       modalRoot.querySelector('#payout-number').focus({preventScroll: true});
     }
 
-    function closeSubscription() {
+    function closeSubscription(restoreFocus = false) {
+      const request = subscriptionRequest;
+      subscriptionRequest = null;
       subscriptionRoot.innerHTML = '';
       app.inert = false;
+      if (restoreFocus && request) {
+        const triggers = app.querySelectorAll('[data-action="subscribe"]');
+        Array.from(triggers).find(button => (button.dataset.card || '') === request.cardId)?.focus({preventScroll: true});
+      }
     }
 
-    function previewSubscription() {
-      if (state.subscribed) return;
+    function previewSubscription(cardId = '') {
+      const cards = cardId ? cardDefs.filter(card => card.id === cardId) : cardDefs;
+      if (state.page !== 'preheat' || cards.every(card => state.subscribedCards.has(card.id))) return;
       if (state.reminderChannel === 'app') {
         state.reminderChannel = 'mini';
         render(true);
       }
+      subscriptionRequest = { cardId, cards };
       subscriptionRoot.innerHTML = `<div class="subscription-shade" data-action="subscribe-backdrop">
         <section class="subscription-sheet" role="dialog" aria-modal="true" aria-labelledby="subscription-title">
           <div class="notification-brand"><span class="share-brand-icon" aria-hidden="true">NISSAN</span>东风日产 人车生活</div>
           <h2 id="subscription-title">小程序订阅通知</h2>
           <p>申请发送以下消息</p>
-          <div class="subscription-topic"><span aria-hidden="true">✓</span>预约开五福提醒</div>
+          <ul class="subscription-topics">${cards.map(card => `<li class="subscription-topic"><span aria-hidden="true">✓</span>${card.reminderTitle}</li>`).join('')}</ul>
           <div class="button-row">
             <button type="button" class="secondary-btn" data-action="subscribe-decline">取消</button>
             <button type="button" class="primary-btn" data-action="subscribe-accept">允许</button>
@@ -1194,18 +1218,19 @@
         closeModal(); return;
       }
       if (action === 'toggle-music') { state.music = !state.music; render(); toast(state.music ? '背景音乐已开启（原型不播放音频）' : '背景音乐及音效已关闭'); return; }
-      if (action === 'subscribe') { previewSubscription(); return; }
+      if (action === 'subscribe') { previewSubscription(target.dataset.card); return; }
       if (action === 'subscribe-accept') {
-        state.subscribed = true;
+        if (!subscriptionRequest) return;
+        const { cardId, cards } = subscriptionRequest;
+        cards.forEach(card => state.subscribedCards.add(card.id));
         closeSubscription();
         render();
-        toast('预约成功，福气到点提醒你');
+        toast(cardId ? cardDef(cardId).name + '订阅成功' : '预约成功，福气到点提醒你');
         return;
       }
       if (action === 'subscribe-decline' || action === 'subscribe-backdrop') {
         if (action === 'subscribe-backdrop' && event.target !== target) return;
-        closeSubscription();
-        app.querySelector('[data-action="subscribe"]')?.focus({preventScroll: true});
+        closeSubscription(true);
         toast('本次未预约，仍可参与集福');
         return;
       }
@@ -1310,10 +1335,7 @@
 
     document.addEventListener('keydown', event => {
       if (event.key !== 'Escape') return;
-      if (subscriptionRoot.firstElementChild) {
-        closeSubscription();
-        app.querySelector('[data-action="subscribe"]')?.focus({preventScroll: true});
-      }
+      if (subscriptionRoot.firstElementChild) closeSubscription(true);
       if (modalRoot.firstElementChild) closeModal();
     });
     buildNav();
