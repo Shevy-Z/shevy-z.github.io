@@ -80,10 +80,10 @@
 .admin-form { align-items: start; }
 .admin-form .admin-table th, .admin-form .admin-table td { padding: 8px 12px; }
 .admin-save { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 0; }
-.admin-save output { font-weight: 700; font-size: 13px; }
+.reward-pool-totals { display: block; padding: 10px 12px; border-top: 1px solid var(--admin-border); color: var(--admin-muted); font-size: 12px; }
 .admin-save p { margin: 5px 0 0; color: var(--admin-muted); font-size: 12px; }
 @media (min-width: 1120px) {
-  .admin-form { grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr); }
+  .admin-form { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .admin-save { grid-column: 1 / -1; }
 }
 @media (max-width: 840px) {
